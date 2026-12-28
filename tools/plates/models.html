@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8" /><link rel="icon" href="data:," />
+<style>
+  * {
+    margin: 0;
+  }
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+  }</style
+><canvas></canvas>
+<script type="module">
+  import { Viewer } from '/src/viewer.js'
+  import { specimen } from '/src/models/index.js'
+  const v = new Viewer(document.querySelector('canvas'))
+  v.onScreen = false
+  v.tick = () => {}
+  let id
+  window.renderPlate = ([z, yaw = 0, pitch = 0, roll = 0, zoom = 1, light = 0, state = 0, alpha = false]) => {
+    if (id !== z) {
+      v.show(specimen(z))
+      id = z
+      v.renderer.setPixelRatio(1)
+      v.renderer.setSize(innerWidth, innerHeight, false)
+      v.camera.aspect = innerWidth / innerHeight
+      v.fit()
+    }
+    v.look = false
+    v.pivot.rotation.set(pitch, yaw, roll)
+    v.relight(light)
+    v.camera.zoom = zoom
+    v.camera.updateProjectionMatrix()
+    v.target = v.amount = state
+    v.model.update?.(1.26, state, { x: 0, y: 0 })
+    v.render()
+    return v.canvas.toDataURL('image/webp', 0.935).split(',')[1]
+  }
+</script>

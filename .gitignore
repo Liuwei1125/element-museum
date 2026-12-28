@@ -21,6 +21,4 @@ __pycache__/
 tools/film/*.jpg
 tools/film/*.webm
 tools/film/*.mp4
-press/video/portrait.mp4
-press/video/zh/portrait.mp4
 tools/film/.cache-museum-film/
