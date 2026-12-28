@@ -11,14 +11,14 @@ const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
 const engine = executablePath
   ? { executablePath }
   : existsSync(chromium.executablePath())
-    ? {}
+    ? { channel: 'chromium' }
     : { channel: 'chrome' }
 const browser = await chromium.launch({
   ...engine,
   args: [
     '--ignore-gpu-blocklist',
     '--mute-audio',
-    '--disable-crashpad-for-testing',
+    ...(process.platform === 'darwin' ? ['--disable-crashpad-for-testing'] : ['--use-angle=swiftshader']),
     '--enable-unsafe-swiftshader',
   ],
 })
@@ -45,7 +45,9 @@ try {
       requests.push(r.url())
       if (r.method() !== 'GET') errors.push(r.method() + ' ' + r.url())
     })
-    await page.goto(base)
+    console.log('Visiting', base, 'in Chrome', browser.version(), width)
+    page.on('requestfailed', (r) => console.warn(r.url().slice(0, 140), r.failure()?.errorText))
+    await page.goto(base, { waitUntil: 'commit' })
     if (mobile) await page.waitForURL('**/zh/')
     await page.waitForSelector('#mineral')
     await page.evaluate(() => document.querySelector('#mineral').decode())
@@ -115,7 +117,7 @@ try {
   ]) {
     const p = await browser.newPage({ viewport: { width: 1400, height: 940 }, reducedMotion: 'reduce' })
     p.on('pageerror', (e) => errors.push(e.message))
-    await p.goto(base + route)
+    await p.goto(base + route, { waitUntil: 'commit' })
     await p.waitForFunction((s) => document.querySelector('#intro h1 span')?.textContent === s, sym)
     assert.equal(await p.locator('html').getAttribute('lang'), route.startsWith('zh') ? 'zh-CN' : 'en')
     if (sym === 'Fe') assert.match(p.url(), /CuSO4$/i)

@@ -34,7 +34,7 @@ jobs:
       - run: npm test
       - name: Check the website and run the offline museum in Chrome
         run: |
-          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"
+          npx playwright install chromium --no-shell
           npm run test:browser
       - name: Stage the verified site
         if: inputs.publish_site && github.ref == 'refs/heads/main'
@@ -78,7 +78,7 @@ jobs:
         run: |
           (cd release && sha256sum --check *.sha256)
           unzip -o 'release/Element-Museum-Offline-*.zip' -d offline
-          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)"
+          npx playwright install chromium --no-shell
           node scripts/test-museum.mjs
       - name: Stage a new draft for manual review
         env:

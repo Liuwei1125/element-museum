@@ -21,9 +21,13 @@ const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
 const engine = executablePath
   ? { executablePath }
   : existsSync(chromium.executablePath())
-    ? {}
+    ? { channel: 'chromium' }
     : { channel: 'chrome' }
-const args = ['--enable-unsafe-swiftshader', '--disable-crashpad-for-testing', '--mute-audio']
+const args = [
+  '--enable-unsafe-swiftshader',
+  ...(process.platform === 'darwin' ? ['--disable-crashpad-for-testing'] : ['--use-angle=swiftshader']),
+  '--mute-audio',
+]
 await mkdir('.work', { recursive: true })
 const browser = await chromium.launch({ ...engine, args })
 report.browser = browser.version()
