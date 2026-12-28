@@ -11,11 +11,11 @@
     "build:offline": "node scripts/build-offline.mjs",
     "preview": "node scripts/serve.mjs",
     "audit": "node scripts/audit-assets.mjs",
-    "test": "node tests/verify.mjs",
-    "test:browser": "node tests/browser.mjs",
+    "test": "npm run audit && node tests/verify.mjs && node scripts/audit-assets-dist.mjs",
+    "test:browser": "node tests/browser.mjs && node scripts/test-museum.mjs",
     "press:images": "node tools/plates/press.mjs",
     "press:render": "node tools/plates/export.mjs",
-    "bundle": "node scripts/release.mjs"
+    "bundle": "npm test && python3 scripts/release.py"
   },
   "dependencies": {
     "lucide": "0.562.0",

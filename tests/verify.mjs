@@ -1,0 +1,109 @@
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { dirname, join } from 'node:path'
+import { gzipSync } from 'node:zlib'
+import { elements } from '../src/data/elements-records.ts'
+import { experiments } from '../src/experiments/index.js'
+import { labs, specimens } from '../site/catalog.mjs'
+
+const text = (f) => readFileSync(f, 'utf8')
+const json = (f) => JSON.parse(text(f))
+const version = json('package.json').version
+assert.equal(version, json('package-lock.json').version)
+assert.equal(elements.length, 118)
+assert.equal(new Set(elements.map((e) => e.symbol)).size, 118)
+assert.equal(Object.keys(experiments).length, 119)
+assert.equal(labs.length, 8)
+const dossier = json('src/i18n/dossiers.en.json')
+const en = json('src/i18n/experiments.en.json')
+const forms = json('src/i18n/specimens.en.json')
+const photos = json('src/specimen-photos/catalog.json')
+for (const records of [dossier, forms, photos, json('src/data/thermal.json')]) assert.equal(records.length, 118)
+assert.equal(en.length, 119)
+for (const [i, e] of elements.entries()) {
+  assert.equal(e.z, i + 1)
+  assert(e.english && e.name && e.symbol && forms[i][0] && dossier[i].length === 4)
+  assert.equal(
+    e.shells.reduce((a, b) => a + b, 0),
+    e.z,
+  )
+}
+for (let i = 1; i <= 119; i++) assert(experiments[i]?.title && en[i - 1].title, 'Experiment ' + i)
+
+function check(path) {
+  assert(existsSync(path), 'Missing ' + path)
+  if (statSync(path).isDirectory()) check(join(path, 'index.html'))
+}
+const site = 'publish/'
+let count = 0
+for (const locale of ['', 'zh/']) {
+  const lang = locale ? 'zh' : 'en'
+  const landing = text(site + locale + 'index.html')
+  for (const [sym] of specimens) check(site + 'media/' + sym.toLowerCase() + '.webp')
+  for (const tag of ['og:title', 'og:description', 'og:image', 'twitter:card', 'hreflang'])
+    assert(landing.includes(tag))
+  assert(!landing.includes('autoplay'))
+  assert.equal(landing.split('data-match=').length - 1, 118)
+  for (const [path, target] of [
+    ...elements.map((e) => ['element/' + e.english.toLowerCase(), e.symbol]),
+    ...labs.map((l) => ['experiment/' + l[6], 'lab/' + l[0]]),
+  ]) {
+    const route = locale + path + '/'
+    assert(landing.includes(route + '"'), route)
+    const content = text(site + route + 'index.html')
+    assert(content.includes('lang=' + lang + '#' + target + '"'), route)
+    const image = content.match(/property="og:image" content="[^"]*?\/(media\/[^"]+)"/)[1]
+    check(site + image)
+    count++
+  }
+  const suffix = lang === 'zh' ? '-zh' : ''
+  for (const ext of ['jpg', 'mp4', 'en.vtt', 'zh-CN.vtt']) {
+    const video = site + 'film' + suffix + '.' + ext
+    assert(readFileSync(video).equals(readFileSync('press/video/' + locale + 'element-museum.' + ext)))
+    check('press/video/' + locale + 'portrait.' + ext)
+  }
+}
+for (const file of [
+  'README.md',
+  'README.zh-CN.md',
+  'CHANGELOG.md',
+  'CONTRIBUTING.md',
+  'OPEN_SOURCE.md',
+  ...readdirSync('docs')
+    .filter((x) => x.endsWith('.md'))
+    .map((x) => 'docs/' + x),
+]) {
+  for (const [, a, b] of text(file).matchAll(/\]\(([^)\s]+)\)|(?:src|href|srcset)="([^"]+)"/g)) {
+    const link = a || b
+    const local = link.split('#')[0]
+    if (local.startsWith('https://liuwei1125.github.io/element-museum/'))
+      check(site + local.split('/element-museum/')[1].split('?')[0])
+    else if (local && !local.includes(':'))
+      assert(existsSync(join(dirname(file), local)), file + ' links to ' + local)
+  }
+}
+const files = readdirSync('dist/assets').filter((s) => s.endsWith('.js'))
+const jsBytes = files.reduce((a, f) => a + gzipSync(readFileSync('dist/assets/' + f)).length, 0)
+assert(jsBytes < 3500000, 'All compressed JS over budget ' + jsBytes)
+assert(statSync('offline/Element-Museum.html').size < 80000000)
+if (existsSync('.git')) {
+  const names = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' }).split('\0').filter(Boolean)
+  for (const file of names) {
+    assert(
+      !/(^|\/)(\.env[.\w-]*|\.research|node_modules|\.work|dist|offline|release|publish)(\/|$)|\.zip$/i.test(
+        file,
+      ),
+      file,
+    )
+    assert(statSync(file).isFile() && statSync(file).size < 30000000, file)
+    if (!/\.(mp[34]|webp|hdr|jpg|woff2|png)$/.test(file))
+      assert(
+        !/(?:\/Users\/[^\s/]+\/|\/var\/folders\/|gh[pousr]_[\w]{32,}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/.test(
+          text(file),
+        ),
+        file,
+      )
+  }
+}
+console.log('118 records, 119 demonstrations, ' + count + ' share links. JS gzip ' + jsBytes + ' B.')
