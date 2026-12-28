@@ -1,0 +1,58 @@
+# 馆藏来源与使用条件 · Museum media and data
+
+[逐文件清单 / Manifest](media-manifest.json) · [可读署名 / Credits](../public/licenses.txt) · [字体许可 / Font licence](../public/elements-font-OFL.txt)
+
+[MIT](../LICENSE) 适用于本项目的原创代码。照片、实拍、录音、字体及资料有各自的使用条件。复用时请在逐文件清单中查文件名、作者、来源、条款和改动，并保留原作要求的署名与链接。含有相同方式共享条款的改编素材沿用所列许可。音效中包含合成拟音，实验模拟也使用了单独录制的环境声。项目没有为每个实验都取得同期录音。
+
+The [MIT licence](../LICENSE) covers original project code. The media and data have separate terms. Find an asset by its source path in the manifest, then keep its author credit, source links, licence and description of edits with your copy. Adaptations of ShareAlike works retain the stated licence. A file tagged `Project material` is a museum render or a generated effect. This provenance tag does not grant additional reuse rights.
+
+## 公开版收录范围 · Public inventory
+
+The inventory covers the museum's source media under `src/` and the thermal table. It excludes launch artwork, distribution bundles and external references. Counts refer to files. Multiple views, cuts and sounds can come from a single recording.
+
+| Group | Files | What the visitor sees or hears |
+| --- | ---: | --- |
+| 元素对照 / Element reference | 118 | 70 labelled elemental samples. Others include discharge tubes, instruments, compounds, microscopy and archives. A lab instrument is not evidence of a visible sample. |
+| 实验照片 / Experiment stills | 4 | Three separate bismuth photographs and one antimony sulfide precipitate under different conditions. No continuous timing is inferred. |
+| 实拍片段 / Reference excerpts | 39 | 33 museum clips and six supplementary excerpts. All are silent, with separate audio where available. These include apparatus and scientific observations. |
+| 微距学习 / Study cuts | 12 | Seven MP4s contain sound, including shared sound on two views of one potassium trial and narration on two silver clips. The other five are silent. |
+| 对照裁切 / Comparison clips | 3 | Muted crops from existing footage, 72 frames each. |
+| 实录素材 / Recorded audio | 65 | 46 edited excerpts and 19 field tracks, including room tone, switches and equipment. A sound used in a simulation can come from another source. |
+| 合成音效 / Synthetic audio | 6 | Edited Foley generated with OpenAI Sound. No experiment was recorded for these tracks. |
+| 模拟画面 / Project renders | 261 | 258 WebP images and three MP4 comparisons captured from the renderer. |
+| 其他 / Other | 3 | One environment map, one font subset and one physical data table. |
+
+**511 entries** comprise 510 source media files and one JSON table. The 119th study pairs iron and copper. The element count remains 118. External resources may require internet access or change independently. In particular, the four supplementary stills are available offline even where publisher videos are link-only.
+
+## 署名与改编 · Attribution and edits
+
+- **Photographs.** [The photo catalogue](../src/specimen-photos/catalog.json) identifies the subject and the creator or institution. [The input records](../src/specimen-photos/sources.json) preserve the upstream SHA-1 and input and output SHA-256 values. Wikimedia Commons originals or thumbnails were encoded as WebP with the original composition. The viewer can crop or zoom for comparison. For 48 items from [Images of Elements](https://images-of-elements.com/iridium.php) the artist requests a link to the corresponding element page. Keep `attributionUrl` in addition to the Commons source.
+- **Films.** [The University of Wuppertal](https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/reaktion-mit-wasser-lithium-natrium-und-kalium/) permits use of its teaching media under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), excluding its logo. Other sources include Commons and supplementary movies from [Zhang et al.](https://doi.org/10.1002/advs.202518602), [Li et al.](https://doi.org/10.1038/s41467-024-47674-x), [Liu et al.](https://doi.org/10.1038/s41467-021-25993-7) and [the CdTe study](https://doi.org/10.1038/s41598-024-57810-8). Source time ranges in the manifest are start/end pairs in seconds. Some excerpts are accelerated, stitched, cropped or muted. Frame offsets for the three short comparison clips refer to their parent museum cuts.
+- **Audio.** [Chinese](../src/field/credits.txt) and [English](../src/i18n/credits.en.txt) notes list field recording edits and PDSounds identifiers. The [room catalogue](../src/room/notes.json) and [witness catalogue](../src/witness/rights.json) give sources for additional sounds. Mixing, filtering, gain and timing vary in playback. Never infer a physical sound level from this mix.
+- **NASA material.** The [Pathfinder APXS sequence](https://science.nasa.gov/resource/mars-pathfinder-deploying-apxs/) is courtesy NASA/JPL-Caltech. Four equipment sound excerpts come from [SAM](https://svs.gsfc.nasa.gov/10206/) and [GLAST testing](https://svs.gsfc.nasa.gov/10165/). They are educational references. No NASA, JPL or Caltech endorsement is implied. Review [NASA's media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/) and [JPL's policy](https://www.jpl.nasa.gov/jpl-image-use-policy/) independently before reuse, especially in advertising.
+- **Light and typography.** [Vintage Measuring Lab](https://polyhaven.com/a/vintage_measuring_lab) by Oliksiy Yakovlyev supplies the HDR light field under [CC0](https://polyhaven.com/license). Element Glyphs is a renamed 15-character WOFF2 subset of Adobe's [Noto Sans CJK SC Regular 2.004](https://github.com/notofonts/noto-cjk/tree/main/Sans/OTF/SimplifiedChinese), under the [SIL Open Font License 1.1](../public/elements-font-OFL.txt).
+
+## 物性与档案 · Physical data and interpretation
+
+公开版物性表采用可追溯的开源数据快照。原研究版摘录的英国皇家化学学会物性表未随本版分发。表内每行依次为相变温度、沸点和密度。空值表示本馆未列出数值，不能当作零。气体密度采用与展台室温标注不同的参考条件。
+
+[thermal.json](../src/data/thermal.json) is an adaptation of **Periodic Table JSON** by Bowserinator and contributors, [pinned source](https://github.com/Bowserinator/Periodic-Table-JSON/tree/a4859536499c2cb7ddf2666d8273e4ec98084d0a) and [source licence](https://github.com/Bowserinator/Periodic-Table-JSON/blob/a4859536499c2cb7ddf2666d8273e4ec98084d0a/LICENSE.md). This adapted table is also distributed under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+The extract selects 118 rows and three fields. Temperatures are converted from kelvin to degrees Celsius, retaining the source decimal places. Densities are stored in g/cm³. Gas values at 0 °C and 1 atm appear in g/L. A phase label at 20 °C is a separate field. Helium has no ordinary melting point at 1 atm. Carbon and arsenic show sublimation instead of boiling. The carbon density uses 3.52 g/cm³ for diamond, checked against [NIST](https://srdata.nist.gov/CeramicDataPortal/Scd/Z00220) and [UConn](https://zeus.phys.uconn.edu/halld/diamonds/diamondprops.html). Phosphorus values refer to white phosphorus. Entries 85, 87 and 99–118 omit uncertain bulk values. These are educational reference values, including estimates for rare materials.
+
+Other profile references include [CIAAW atomic weights](https://ciaaw.org/abridged-atomic-weights.htm), the [IUPAC 2022 periodic table](https://iupac.org/wp-content/uploads/2022/07/IUPAC_Periodic_Table-04May22_CRA.pdf), [PubChem](https://pubchem.ncbi.nlm.nih.gov/periodic-table/) and [RSC element profiles](https://periodic-table.rsc.org/). These links identify scientific references. They do not grant permission to reproduce the source sites.
+
+## 维护检查 · Maintaining the inventory
+
+```sh
+# Offline, using Node.js 24 or newer
+npm run audit
+
+# Optional network checks, using Python 3 and its standard library
+python3 scripts/audit-assets-commons.py
+python3 scripts/audit-assets-thermal.py
+```
+
+The offline audit reads source bytes, checks the recorded photo hashes and media categories, rejects unknown licence codes and known excluded encodings, then compares the generated manifest and credits with their committed versions. The optional Commons check requests metadata only. It compares licence labels and upstream photo revisions. The thermal check retrieves a small pinned JSON file, verifies its SHA-256 and reproduces the extract.
+
+When adding material, verify the work, creator, licence, third-party exceptions and permitted changes at the publisher. Keep non-commercial, unclear or unneeded media outside the public tree. A source link can remain as a research reference. Record edits and credits in the source catalogue, update the review rules deliberately, then run `node scripts/audit-assets.mjs --write`. Review both generated files and run the offline audit again. Do not regenerate silently when upstream files or claims change. These checks detect drift and do not establish ownership or clear unrelated logos, privacy or publicity rights.

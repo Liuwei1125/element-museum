@@ -1,0 +1,835 @@
+[
+  {
+    "title": "A hydrogen balloon ignites",
+    "kind": "Flash fire",
+    "note": "The balloon bursts as hydrogen reacts rapidly with oxygen to form water. Pure hydrogen burns with a faint flame. Burning scraps of balloon can add orange light. In slow motion, the bright yellow lower edge shrinks first as the flame above turns orange.",
+    "stages": ["Balloon floats", "Fireball grows", "Hot gas rises"],
+    "gesture": "Drag flame to balloon edge"
+  },
+  {
+    "title": "Helium’s spectral fingerprint",
+    "kind": "Spectroscopy",
+    "note": "The glow of low-pressure helium splits into distinct spectral lines. The yellow line near 587.6 nm first hinted at helium’s presence in the Sun. Only selected visible lines appear here, spaced farther apart for clarity.",
+    "stages": ["Tube glows", "Light splits", "Yellow line"],
+    "gesture": "Power the spectrum tube"
+  },
+  {
+    "title": "The crimson flame of lithium salts",
+    "kind": "Flame test",
+    "note": "Heat excites lithium atoms. As they return to lower energy levels, they emit light at specific wavelengths. Red light near 671 nm gives lithium a deep crimson hue, distinct from calcium’s orange-red.",
+    "stages": ["Blue flame", "Crimson glow", "Red fades"],
+    "gesture": "Drag loop into the blue flame"
+  },
+  {
+    "title": "One focus for 18 mirrors",
+    "kind": "Optics",
+    "note": "Light, stiff beryllium supports the gold coating on the Webb telescope’s mirror segments. As the 18 segments tilt into alignment, scattered starlight comes into focus. Only the primary mirror is shown, with exaggerated light paths and angles.",
+    "stages": ["Misaligned", "Mirrors align", "Beams meet"],
+    "gesture": "Turn the focus knob right"
+  },
+  {
+    "title": "Boron’s emerald flame",
+    "kind": "Flame test",
+    "note": "Boron compounds form excited molecules in the flame that emit vivid green light. Look for the blue of the underlying flame beneath the emerald glow of the boron compounds.",
+    "stages": ["Blue base", "Green spreads", "Colour fades"],
+    "gesture": "Drag flame to the lamp opening"
+  },
+  {
+    "title": "The fire of a diamond",
+    "kind": "Optics",
+    "note": "Diamond’s refractive index varies slightly with wavelength. Light reflects repeatedly between facets before emerging in flashes of colour known as fire. The angle between the emerging colours is exaggerated here.",
+    "stages": ["White light", "Reflections", "Fan of colour"],
+    "gesture": "Switch on the white light"
+  },
+  {
+    "title": "A rose in liquid nitrogen",
+    "kind": "Cryogenics",
+    "note": "Liquid nitrogen rapidly cools the petals. Water freezes in their tissues, making the once flexible petals brittle. The white mist is water condensing from the air. At the end, the frozen petals shatter on impact.",
+    "stages": ["Rose cools", "Mist swirls", "Petals shatter"],
+    "gesture": "Pull the rose into the mist"
+  },
+  {
+    "title": "A glowing splint rekindles",
+    "kind": "Combustion",
+    "note": "A glowing splint relights in oxygen-rich air. Oxygen supports combustion. The flame comes from the oxidation of the wood and the gases it releases.",
+    "stages": ["Glowing tip", "Flame returns", "Charred wood"],
+    "gesture": "Lower the glowing splint"
+  },
+  {
+    "title": "The cool glow of fluorite",
+    "kind": "Fluorescence",
+    "note": "Fluorite consists mainly of calcium fluoride. Rare-earth impurities and defects make some crystals glow blue-violet under ultraviolet light. The violet beam marks the path of the invisible UV light.",
+    "stages": ["Daylight", "UV on", "UV off"],
+    "gesture": "Switch on the UV lamp"
+  },
+  {
+    "title": "A neon plasma globe",
+    "kind": "Discharge",
+    "note": "In a low-pressure mix of noble gases, current gathers into wandering filaments of light. Neon adds orange-red to the glow of the other gases. A change in the external electric field draws the filaments together.",
+    "stages": ["First glow", "Arcs branch", "Arcs converge"],
+    "gesture": "Touch the globe to guide arcs"
+  },
+  {
+    "title": "Gold flames on water",
+    "kind": "Water reaction",
+    "note": "Sodium reacts with water, releasing enough heat to melt the metal into a bead. Escaping hydrogen sends it skimming across the surface. Here the gas catches fire, and excited sodium atoms give the flame its yellow glow.",
+    "stages": ["First contact", "Flame glides", "Ripples fade"],
+    "gesture": "Lift sodium, drop over water"
+  },
+  {
+    "title": "Magnesium’s dazzling white flame",
+    "kind": "Combustion",
+    "note": "Magnesium burns with a brilliant white light, leaving a white solid made mostly of magnesium oxide. Follow the glow along the spiral to see metal ahead of it and ash behind. The display reduces the glare.",
+    "stages": ["Silver ribbon", "Flame travels", "White ash"],
+    "gesture": "Drag the flame to the ribbon"
+  },
+  {
+    "title": "Thomson’s jumping ring",
+    "kind": "Electromagnetism",
+    "note": "A changing magnetic field induces a current in the closed aluminium ring. The magnetic force between the ring and the coil pushes the ring up. It falls back once clear of the coil. Blue streaks trace the induced current.",
+    "stages": ["Ring at rest", "Induction", "Ring jumps"],
+    "gesture": "Switch on the coil"
+  },
+  {
+    "title": "Pulling a single silicon crystal",
+    "kind": "Crystallisation",
+    "note": "In the Czochralski process, silicon solidifies layer by layer beneath a seed crystal. The rotating shoulder widens into a rod of constant diameter. The bright seam is the curved surface of the melt. Growth is sped up.",
+    "stages": ["Molten silicon", "Shoulder grows", "Crystal rises"],
+    "gesture": "Pull the crystal up"
+  },
+  {
+    "title": "The faint glow of white phosphorus",
+    "kind": "Luminescence",
+    "note": "As white phosphorus slowly oxidises, it gives off a faint light best seen in the dark. The glow is amplified here, and the pale haze represents oxidation products. White and red phosphorus are distinct forms of the element.",
+    "stages": ["Waxy solid", "Oxidation", "Haze fades"],
+    "gesture": "Turn left to dim the lights"
+  },
+  {
+    "title": "Sulfur’s blue flame",
+    "kind": "Combustion",
+    "note": "Yellow sulfur melts and vaporises. The vapour burns in air with a blue flame, producing mainly colourless sulfur dioxide. A dark background brings out the faint blue glow.",
+    "stages": ["Yellow grains", "Blue flame", "Flame fades"],
+    "gesture": "Drag the flame to the sulfur"
+  },
+  {
+    "title": "Litmus changes colour twice",
+    "kind": "Bleaching",
+    "note": "In chlorine gas, damp blue litmus paper turns red as acidity rises. Oxidation then bleaches the dye. The top stays violet-blue. The red phase is slowed down here because it is hard to see in the reference footage.",
+    "stages": ["Damp paper", "Turns red", "Bleached white"],
+    "gesture": "Lower the paper into the gas"
+  },
+  {
+    "title": "An argon-ion laser",
+    "kind": "Lasers",
+    "note": "An argon-ion laser can emit several wavelengths. An optical element separates a blue line near 488 nm and a green line near 514.5 nm. The beams are brighter and farther apart here for clarity.",
+    "stages": ["Discharge", "Light builds", "Blue and green"],
+    "gesture": "Switch on the laser"
+  },
+  {
+    "title": "Potassium’s lilac flash",
+    "kind": "Water reaction",
+    "note": "Potassium reacts rapidly with water. The heat it releases can cause a flash fire, tinged lilac by potassium’s characteristic emission. Slow motion reveals the surface bulging, droplets spraying outward and the splash falling back.",
+    "stages": ["Water contact", "Lilac flash", "Spray falls"],
+    "gesture": "Lift potassium, drop over water"
+  },
+  {
+    "title": "The brick-red flame of calcium salts",
+    "kind": "Flame test",
+    "note": "In a flame, excited atoms and molecules containing calcium emit characteristic light. Several lines and bands blend into the orange-red colour often called brick red.",
+    "stages": ["Blue flame", "Orange-red", "Colour fades"],
+    "gesture": "Move spoon into the blue flame"
+  },
+  {
+    "title": "White light from a scandium arc",
+    "kind": "Arc light",
+    "note": "As a metal halide lamp containing scandium and sodium iodides warms up, more light-emitting particles enter the arc. Their many spectral lines blend into a bright white light once used to illuminate large venues.",
+    "stages": ["Discharge", "Arc heats up", "Steady white"],
+    "gesture": "Light the metal halide lamp"
+  },
+  {
+    "title": "A cascade of titanium sparks",
+    "kind": "Sparks",
+    "note": "Tiny titanium particles burn in air, casting silvery white sparks. Their glowing trails trace the curves shaped by gravity and air resistance.",
+    "stages": ["First sparks", "Silver spray", "Sparks cool"],
+    "gesture": "Drag the flame to the fountain"
+  },
+  {
+    "title": "Four colours of vanadium",
+    "kind": "Redox",
+    "note": "Hydrated vanadium ions change colour with oxidation state. Watch yellow (+5) turn blue (+4), then green (+3) and violet (+2). Acidity and the ligands surrounding the ions also affect the colours.",
+    "stages": ["Yellow +5", "Blue to green", "Violet +2"],
+    "gesture": "Drag the dropper to the flask"
+  },
+  {
+    "title": "A balance of yellow and orange",
+    "kind": "Equilibrium",
+    "note": "Oxygen-containing ions of chromium(VI) exist in equilibrium. Changing the acidity shifts the balance between yellow chromate and orange dichromate. Chromium stays in the same oxidation state throughout.",
+    "stages": ["Yellow start", "Orange shift", "Yellow returns"],
+    "gesture": "Drag the drop to the flask"
+  },
+  {
+    "title": "The chemical chameleon",
+    "kind": "Redox",
+    "note": "Purple permanganate gives way to green manganate, then fine brown particles of manganese dioxide appear. As the colours overlap, the solution briefly looks blue.",
+    "stages": ["Purple start", "Green swirl", "Brown sediment"],
+    "gesture": "Drag the dropper to the flask"
+  },
+  {
+    "title": "A shower of sparks from steel wool",
+    "kind": "Combustion",
+    "note": "Fine iron strands expose a large surface area to oxygen. Heat spreads along the strands as they oxidise, sending hot particles flying. The sparks dim as they cool.",
+    "stages": ["Fibres heat up", "Sparks fly", "Glow fades"],
+    "gesture": "Drag the flame to the wool"
+  },
+  {
+    "title": "A leaf revealed by humidity",
+    "kind": "Hydration",
+    "note": "Cobalt chloride paper turns from blue to pink as it absorbs moisture. Water changes the arrangement of molecules around the cobalt ions. Pink veins mark the areas that get wet first and fade as the paper dries.",
+    "stages": ["Blue paper", "Pink veins", "Blue returns"],
+    "gesture": "Spray mist from left to right"
+  },
+  {
+    "title": "Nickel’s Curie pendulum",
+    "kind": "Magnetism",
+    "note": "Near its Curie temperature, nickel loses its spontaneous magnetization. The pendulum swings free of the magnet. As it cools, ferromagnetism returns and the magnet draws it back. The warm glow marks the heater.",
+    "stages": ["Magnetic pull", "Swings free", "Swings back"],
+    "gesture": "Hold the heater below the bob"
+  },
+  {
+    "title": "Copper’s blue-green flame",
+    "kind": "Flame test",
+    "note": "Copper compounds can emit blue-green light in a flame. The exact shade depends on which particles emit the light. Here, copper salts on the wire colour the flame while the wire keeps its metallic sheen.",
+    "stages": ["Coil in flame", "Blue-green", "Glow fades"],
+    "gesture": "Move coil into the blue flame"
+  },
+  {
+    "title": "A forest of zinc crystals",
+    "kind": "Electrodeposition",
+    "note": "Zinc ions gain electrons at the electrode and form metal. Crystal tips grow fastest, then branches emerge like silver fern fronds in the solution. The display magnifies fine structures and stretches the time scale.",
+    "stages": ["First crystals", "Stems grow", "Fronds form"],
+    "gesture": "Power the electrodes"
+  },
+  {
+    "title": "The vanishing gallium spoon",
+    "kind": "Phase change",
+    "note": "Gallium melts at about 29.76 °C. The bowl of the spoon loses its shape, then drops of liquid metal fall and merge. The model simplifies how the surface oxide skin affects the shape of each drop.",
+    "stages": ["Silver solid", "Spoon melts", "Drops merge"],
+    "gesture": "Turn right to warm the bath"
+  },
+  {
+    "title": "Heat through a germanium window",
+    "kind": "Infrared",
+    "note": "Germanium blocks visible light while transmitting some infrared radiation. A simulated thermal camera picks up radiation through the window. The image uses false colours, with warmer hues for hotter areas.",
+    "stages": ["Light blocked", "Band switch", "Thermal image"],
+    "gesture": "Turn on the infrared detector"
+  },
+  {
+    "title": "Realgar changes in the light",
+    "kind": "Photochemistry",
+    "note": "Light can turn realgar, an arsenic mineral, into yellow pararealgar. Both have the formula As₄S₄ but differ in structure. This accelerated view focuses on the surface.",
+    "stages": ["Orange-red", "Light exposure", "Yellow surface"],
+    "gesture": "Sweep light over the crystals"
+  },
+  {
+    "title": "Selenium responds to light",
+    "kind": "Photoconductivity",
+    "note": "Selenium absorbs light and gains mobile charge carriers. At a fixed voltage, current rises as the illuminated area grows. The needle shows relative changes only.",
+    "stages": ["Dark reading", "Light sweeps", "Current falls"],
+    "gesture": "Sweep light over the selenium"
+  },
+  {
+    "title": "Bromine vapour spreads",
+    "kind": "Diffusion",
+    "note": "Red-brown bromine vapour gradually diffuses into the air above. The sharp boundary disappears as the lower layer grows paler. Diffusion in this sealed chamber is sped up.",
+    "stages": ["Two layers", "Edge blurs", "Even colour"],
+    "gesture": "Pull the divider to the right"
+  },
+  {
+    "title": "How krypton defined the meter",
+    "kind": "Interference",
+    "note": "From 1960 to 1983, an orange-red spectral line of krypton-86 defined the meter. Light and dark fringes shift as the difference between two optical path lengths changes, allowing researchers to measure distance. The fringes are enlarged here.",
+    "stages": ["Orange-red", "Beams overlap", "Fringes shift"],
+    "gesture": "Turn right to adjust the path"
+  },
+  {
+    "title": "Rubidium’s violet doublet",
+    "kind": "Spectroscopy",
+    "note": "Rubidium has two closely spaced violet lines near 420.18 and 421.55 nm. A magnified slice of the violet end of the spectrum makes the fine lines easier to distinguish.",
+    "stages": ["Light on", "Light splits", "Violet pair"],
+    "gesture": "Turn on the spectroscope"
+  },
+  {
+    "title": "Crimson strontium fireworks",
+    "kind": "Flame test",
+    "note": "Strontium compounds give fireworks an intense red glow. Watch the bright points spread apart and curve downward. Their trails show how light builds up over time.",
+    "stages": ["Tail rises", "Red burst", "Embers fall"],
+    "gesture": "Tap the sky to place the burst"
+  },
+  {
+    "title": "Superconducting levitation",
+    "kind": "Superconductivity",
+    "note": "Cooling yttrium barium copper oxide ceramic makes it superconducting. Magnetic flux expulsion and pinning keep the magnet suspended above it. The white mist consists of tiny water droplets condensed from the air.",
+    "stages": ["Cold mist", "Magnet rises", "Steady spin"],
+    "gesture": "Turn left to cool the base"
+  },
+  {
+    "title": "The fire of cubic zirconia",
+    "kind": "Refraction",
+    "note": "Synthetic cubic zirconia disperses light strongly, bending different colours at different angles. The enlarged fan of colour traces the light paths. The crystal emits no light of its own.",
+    "stages": ["White light", "Colours split", "Fan sweeps"],
+    "gesture": "Move the beam right"
+  },
+  {
+    "title": "A rainbow on niobium",
+    "kind": "Interference",
+    "note": "Anodizing forms a transparent oxide film on niobium. Small changes in thickness alter how reflected light interferes, forming coloured bands along lines of equal thickness. The thickness pattern is illustrative.",
+    "stages": ["Bare metal", "Bands appear", "Colours settle"],
+    "gesture": "Turn right to raise voltage"
+  },
+  {
+    "title": "Phosphate and molybdenum blue",
+    "kind": "Colorimetry",
+    "note": "Reducing a phosphate and molybdate mixture produces blue compounds containing molybdenum in several oxidation states. Measuring how much light the solution absorbs reveals the phosphate content of the water.",
+    "stages": ["Pale yellow", "Blue swirls", "Deep blue"],
+    "gesture": "Drag the dropper to the beaker"
+  },
+  {
+    "title": "A butterfly takes shape",
+    "kind": "Tracing",
+    "note": "A gamma camera can map the distribution of a technetium-99m tracer in the thyroid. Each bright dot marks a detection. The butterfly-shaped outline is a simulated example.",
+    "stages": ["Camera aligns", "Photons arrive", "Outline forms"],
+    "gesture": "Hold the probe to count photons"
+  },
+  {
+    "title": "Chemical waves with ruthenium",
+    "kind": "Oscillation",
+    "note": "In the light-sensitive Belousov–Zhabotinsky reaction, a ruthenium complex cycles between oxidation states. The interaction of reaction and diffusion creates traveling waves. The display enhances colour contrast.",
+    "stages": ["Still liquid", "Waves spread", "Waves cancel"],
+    "gesture": "Tap the liquid to start a wave"
+  },
+  {
+    "title": "Rhodium’s mirror finish",
+    "kind": "Electroplating",
+    "note": "A thin layer of rhodium gives warm-toned jewelry a bright silvery finish. The growing edge of the coating is enlarged here so you can compare the luster of the two metals.",
+    "stages": ["Warm metal", "Silver coating", "Light sweeps"],
+    "gesture": "Turn right to adjust current"
+  },
+  {
+    "title": "Hydrogen bends a palladium beam",
+    "kind": "Sensing",
+    "note": "Palladium expands as it absorbs hydrogen. The film and its backing stretch by different amounts, bending the cantilever. A reflected spot of light reveals this tiny change. The bend is exaggerated here.",
+    "stages": ["Beam aligned", "Film expands", "Light shifts"],
+    "gesture": "Open the sample gas line"
+  },
+  {
+    "title": "Growing a silver tree",
+    "kind": "Displacement",
+    "note": "Copper gives up electrons as silver ions turn into metal on the wire. Silver branches grow from the tips, and copper(II) ions entering the water turn it blue. Growth is sped up.",
+    "stages": ["Wire dips", "Silver grows", "Blue solution"],
+    "gesture": "Slowly lower the copper wire"
+  },
+  {
+    "title": "A rainbow of quantum dots",
+    "kind": "Fluorescence",
+    "note": "Under the same light, cadmium selenide nanocrystals of different sizes emit different colours. Larger particles generally emit redder light. Each vial shows the combined colour of its contents.",
+    "stages": ["Dark vials", "Dots glow", "Five colours"],
+    "gesture": "Sweep light across the vials"
+  },
+  {
+    "title": "Clearing fog with a transparent film",
+    "kind": "Electric heating",
+    "note": "A thin film of indium tin oxide transmits light and conducts electricity. Current heats the film, evaporating droplets to reveal the colourful pattern behind the glass. The droplets are enlarged here.",
+    "stages": ["Fogged glass", "Film heats up", "Clear view"],
+    "gesture": "Switch on the defogger"
+  },
+  {
+    "title": "A hedgehog of tin crystals",
+    "kind": "Crystallisation",
+    "note": "Zinc displaces tin from a tin(II) salt, leaving metallic tin on the zinc surface. Look closely for rows of fine teeth on either side of each long central spine. Growth is sped up.",
+    "stages": ["Zinc grain", "Tin needles", "Comb clusters"],
+    "gesture": "Tap the zinc to grow crystals"
+  },
+  {
+    "title": "A cloud of orange antimony sulfide",
+    "kind": "Precipitation",
+    "note": "Fine particles of antimony(III) sulfide form a dense orange cloud in suspension. Crystal structure and particle size affect the colour. Natural stibnite often looks metallic grey. The cloud shape is illustrative.",
+    "stages": ["Clear liquid", "Orange cloud", "Solid settles"],
+    "gesture": "Drag the dropper to the flask"
+  },
+  {
+    "title": "A fan powered by heat flow",
+    "kind": "Thermoelectricity",
+    "note": "A temperature difference across a bismuth telluride module generates voltage to drive a small motor. Red and blue mark the hot and cold sides. The current path and fan speed are illustrative.",
+    "stages": ["Equal temps", "Thermal gap", "Fan speeds up"],
+    "gesture": "Turn right to widen the gap"
+  },
+  {
+    "title": "Violet iodine vapour turns to crystals",
+    "kind": "Sublimation",
+    "note": "Heating turns more solid iodine directly into violet vapour. On the cooler lid, vapour turns directly back into dark crystals. Sublimation and deposition can happen at the same time. The new crystals are enlarged here.",
+    "stages": ["Dark flakes", "Violet vapour", "Crystals form"],
+    "gesture": "Hold the base to heat it"
+  },
+  {
+    "title": "The blue-white arc of a xenon lamp",
+    "kind": "Discharge",
+    "note": "Xenon forms a bright plasma between the electrodes, giving off white light close to daylight. A blue-white halo shows the difference in brightness between the core of the arc and its outer layers.",
+    "stages": ["Lamp off", "Arc forms", "Steady beam"],
+    "gesture": "Switch on the xenon lamp"
+  },
+  {
+    "title": "Caesium’s sky-blue doublet",
+    "kind": "Spectroscopy",
+    "note": "Caesium takes its name from two sky-blue spectral lines near 455.53 and 459.32 nm. The view isolates and magnifies this pair, exaggerating their spacing relative to the full spectrum.",
+    "stages": ["Flame glows", "Colours split", "Two blue lines"],
+    "gesture": "Switch on the slit light"
+  },
+  {
+    "title": "A ring of green barium stars",
+    "kind": "Flame test",
+    "note": "Barium compounds produce vivid green light in fireworks. Rotate the view to watch the ring of stars expand as gravity and air resistance gradually bend and slow their paths.",
+    "stages": ["Launch", "Green ring", "Stars fade"],
+    "gesture": "Tap the sky for a green ring"
+  },
+  {
+    "title": "Focusing with lanthanum glass",
+    "kind": "Refraction",
+    "note": "Lanthanum oxide can increase the refractive index of optical glass. The convex lens brings parallel rays to a focus. The lines trace the rays, and the focal length is scaled to fit the display.",
+    "stages": ["Parallel rays", "Lens moves in", "Rays meet"],
+    "gesture": "Lower the lens into the beam"
+  },
+  {
+    "title": "A shower of ferrocerium sparks",
+    "kind": "Combustion",
+    "note": "The wheel scrapes tiny chips from a cerium alloy. The chips oxidise rapidly in air, releasing enough heat to glow like a golden waterfall. The trails mimic a long exposure.",
+    "stages": ["Wheel spins", "Chips glow", "Sparks fade"],
+    "gesture": "Flick the wheel down"
+  },
+  {
+    "title": "Goggles that filter out yellow",
+    "kind": "Filtering",
+    "note": "Glass containing praseodymium and neodymium strongly absorbs sodium’s yellow emission lines. The filtered beam dims while the reference beam stays bright. The rays illustrate the light paths.",
+    "stages": ["Yellow light", "Filter rises", "Yellow dims"],
+    "gesture": "Slide filter up into the beam"
+  },
+  {
+    "title": "A magnet slows in a copper tube",
+    "kind": "Electromagnetism",
+    "note": "Two neodymium–iron–boron magnets fall together at first. Eddy currents induced in the copper tube on the right oppose motion, slowing that magnet. The cutaway reveals the fall, with blue rings marking the currents.",
+    "stages": ["Both drop", "Eddy currents", "Split finish"],
+    "gesture": "Tap a magnet to release both"
+  },
+  {
+    "title": "A signal through a moving strip",
+    "kind": "Measurement",
+    "note": "Industry uses beta radiation from promethium-147 to measure thickness. A thicker section lets fewer particles through, so the detector count falls. The glowing paths illustrate radiation invisible to the eye.",
+    "stages": ["Strip moves", "Count drops", "Count recovers"],
+    "gesture": "Start the strip feed"
+  },
+  {
+    "title": "A samarium–cobalt rotor",
+    "kind": "Electromagnetism",
+    "note": "Samarium–cobalt magnets retain their magnetism well at high temperatures. Changing currents in the stator coils create a rotating magnetic field that drives the permanent-magnet rotor. Lights show the order in which the coils are energized.",
+    "stages": ["Rotor at rest", "Field shifts", "Steady spin"],
+    "gesture": "Flick the rotor right"
+  },
+  {
+    "title": "A hidden pattern under UV light",
+    "kind": "Fluorescence",
+    "note": "Europium(III) complexes give off vivid red fluorescence. An invented security pattern appears section by section under the lamp. The violet band marks the invisible UV light.",
+    "stages": ["Room light", "UV sweep", "Red pattern"],
+    "gesture": "Sweep UV light across the card"
+  },
+  {
+    "title": "A pendulum at the Curie point",
+    "kind": "Magnetic transition",
+    "note": "Gadolinium’s Curie temperature is close to room temperature. Above it, the metal loses its ferromagnetism. The magnet’s pull weakens and gravity swings the bob back.",
+    "stages": ["Magnet holds", "Bob warms", "Swings free"],
+    "gesture": "Hold the heater to warm the bob"
+  },
+  {
+    "title": "Terbium’s green fluorescence",
+    "kind": "Fluorescence",
+    "note": "Sodium yttrium fluoride nanocrystals doped with cerium and terbium are dispersed in the liquid. Under ultraviolet light, the terbium ions emit bright green fluorescence.",
+    "stages": ["Nanocrystals", "UV on", "Emerald glow"],
+    "gesture": "Light the lamp over the beaker"
+  },
+  {
+    "title": "Patterns from magnetostriction",
+    "kind": "Vibration",
+    "note": "A magnetostrictive alloy of terbium, dysprosium and iron converts an alternating magnetic field into vibration. Grains gather along lines where the plate barely moves. The motion and patterns are illustrative.",
+    "stages": ["Loose grains", "Plate vibrates", "Lines form"],
+    "gesture": "Turn right to tune frequency"
+  },
+  {
+    "title": "Holmium oxide changes colour",
+    "kind": "Colour change",
+    "note": "Holmium oxide absorbs some wavelengths more strongly than others. Under a fluorescent lamp with a particular emission spectrum, the same pale yellow powder takes on a pink-orange hue.",
+    "stages": ["Pale yellow", "Light changes", "Peach pink"],
+    "gesture": "Switch the light source"
+  },
+  {
+    "title": "Erbium boosts a fibre signal",
+    "kind": "Fibre optics",
+    "note": "After absorbing light from a pump laser, erbium-doped fibre amplifies a communications signal by stimulated emission. Blue marks the pump and pink the signal. Both are actually near-infrared.",
+    "stages": ["Weak signal", "Pump on", "Signal grows"],
+    "gesture": "Switch on the pump laser"
+  },
+  {
+    "title": "Infrared in, blue light out",
+    "kind": "Upconversion",
+    "note": "Materials doped with thulium and ytterbium can absorb several low-energy photons and emit a higher-energy blue photon. The near-infrared light is invisible, but the nanocrystals dispersed in the vial glow blue.",
+    "stages": ["Sample vial", "Energy builds", "Blue glow"],
+    "gesture": "Switch on the light source"
+  },
+  {
+    "title": "A cold cloud of ytterbium atoms",
+    "kind": "Laser cooling",
+    "note": "Researchers developing optical clocks combine lasers and magnetic fields to trap cold ytterbium atoms. The central cloud is ytterbium vapour fluorescing under excitation. Its size and brightness are exaggerated.",
+    "stages": ["Beams meet", "Atoms gather", "Cloud glows"],
+    "gesture": "Turn right to align the beams"
+  },
+  {
+    "title": "A pair of flashes in a PET scanner",
+    "kind": "Detection",
+    "note": "Lutetium-containing scintillator crystals in a PET ring convert gamma photons into visible flashes. Two crystals firing almost simultaneously define a line of response. The flashes and signals are greatly slowed down.",
+    "stages": ["Ring ready", "Twin flashes", "Line located"],
+    "gesture": "Hold the ring to count flashes"
+  },
+  {
+    "title": "A hafnium plasma torch",
+    "kind": "Discharge",
+    "note": "Hafnium serves as an insert in a plasma cutting electrode. The blue-white arc melts a small area of the workpiece. The orange sparks are molten metal blown off the workpiece. Their colour is unrelated to hafnium’s flame colour.",
+    "stages": ["Arc nears", "Metal melts", "Cut cools"],
+    "gesture": "Drag the cutting head right"
+  },
+  {
+    "title": "A tantalum capacitor’s fading glow",
+    "kind": "Energy storage",
+    "note": "A thin oxide film on tantalum acts as a capacitor’s insulating layer. When the circuit switches, the capacitor releases stored energy and the lamp gradually dims. The blue band tracks the stored energy.",
+    "stages": ["Charging", "Switch flips", "Lamp dims"],
+    "gesture": "Close the charging switch"
+  },
+  {
+    "title": "How a tungsten filament glows",
+    "kind": "Incandescence",
+    "note": "Current heats the tungsten filament. As thermal radiation increases, the glow shifts from deep red to bright yellow-white. Conditions inside the bulb limit oxidation so the hot filament can keep glowing.",
+    "stages": ["Cold filament", "White heat", "Glow fades"],
+    "gesture": "Turn right to brighten the bulb"
+  },
+  {
+    "title": "Reading a thermocouple",
+    "kind": "Thermometry",
+    "note": "Two tungsten–rhenium alloys of different compositions can form a high-temperature thermocouple. A temperature difference between the hot and reference junctions generates a voltage. The needle shows relative changes only.",
+    "stages": ["Equal temps", "Junction heats", "Voltage rises"],
+    "gesture": "Hold to warm the hot junction"
+  },
+  {
+    "title": "Flashes on osmium facets",
+    "kind": "Reflection",
+    "note": "Crystalline osmium has many tiny facets facing different directions. As the light moves, each facet flashes when it reflects light toward you. The starbursts mimic highlights in a camera lens.",
+    "stages": ["Blue-grey", "Light sweeps", "Glints shift"],
+    "gesture": "Sweep across the metal facets"
+  },
+  {
+    "title": "An OLED screen with iridium",
+    "kind": "Electroluminescence",
+    "note": "This model follows an actual OLED design. Different iridium complexes light the red and blue subpixels, while another organic material emits green. The drive circuit switches patterns. The subpixels are enlarged.",
+    "stages": ["Dark pixels", "Rows light up", "Colour grid"],
+    "gesture": "Turn on the display"
+  },
+  {
+    "title": "A platinum coil that stays red-hot",
+    "kind": "Catalysis",
+    "note": "Platinum speeds up the oxidation of gases on its surface. The heat released can keep the wire glowing red even after the external heater is removed. The gas lines are omitted here.",
+    "stages": ["Dull red", "Heat released", "Steady glow"],
+    "gesture": "Hold the coil to preheat it"
+  },
+  {
+    "title": "Jewel tones in colloidal gold",
+    "kind": "Colloids",
+    "note": "Dispersed gold nanoparticles interact with light to give the liquid a ruby hue. As particles draw closer in the right flask, their localised surface plasmons couple. Grey-violet spreads upward from the bottom. Flask shape and mixing time are adjusted here.",
+    "stages": ["Two red flasks", "Clustering", "Red and violet"],
+    "gesture": "Drag dropper to the right flask"
+  },
+  {
+    "title": "Mercury in a fluorescent lamp",
+    "kind": "Fluorescence",
+    "note": "An electric discharge in low-pressure mercury vapour produces ultraviolet light. Phosphors on the tube wall absorb it and emit visible light. The violet front marks the progress of excitation. UV light itself is invisible.",
+    "stages": ["Dark tube", "Gas discharge", "Coating glows"],
+    "gesture": "Power the tube"
+  },
+  {
+    "title": "The green line of thallium",
+    "kind": "Spectroscopy",
+    "note": "William Crookes identified thallium by a striking green line in its spectrum. The display highlights this characteristic line near 535 nm and omits weaker lines.",
+    "stages": ["Slit lights up", "Light splits", "Green line"],
+    "gesture": "Turn the prism right"
+  },
+  {
+    "title": "Golden rain of lead iodide",
+    "kind": "Crystallisation",
+    "note": "Lead iodide is more soluble in hot water. Thin golden crystals form as the solution cools, reflecting light as they tumble like falling rain. The flakes are enlarged and cooling is sped up.",
+    "stages": ["Clear solution", "Gold flakes", "Crystal rain"],
+    "gesture": "Turn left to cool the solution"
+  },
+  {
+    "title": "Bismuth’s iridescent steps",
+    "kind": "Crystallisation",
+    "note": "The edges of a bismuth crystal grow faster than the interior, leaving tiers of hollow steps. A surface oxide film produces interference colours. Crystal growth, lifting and colour formation are condensed into one scene.",
+    "stages": ["Molten metal", "Steps form", "Colours appear"],
+    "gesture": "Lift the stepped crystal"
+  },
+  {
+    "title": "White trails in a cloud chamber",
+    "kind": "Condensation",
+    "note": "Alpha particles from polonium ionize gas along their paths. Supersaturated vapour condenses into short, thick trails that look white as the droplets scatter light. The action is slowed down.",
+    "stages": ["Mist spreads", "Tracks appear", "Tracks fade"],
+    "gesture": "Turn left to cool the base"
+  },
+  {
+    "title": "A rare signal on a bismuth target",
+    "kind": "Discovery",
+    "note": "Early researchers identified astatine in an irradiated bismuth target. Gold lines show the beam direction, and a bright spot represents a signal. Individual traces of astatine are invisible on the target.",
+    "stages": ["Target ready", "Beam sweeps", "Signal appears"],
+    "gesture": "Hold the window to record"
+  },
+  {
+    "title": "Counting radon tracks",
+    "kind": "Detection",
+    "note": "Alpha particles from radon and its decay products leave microscopic damage in a sensitive film. Once enlarged, the pits can be counted under a microscope. The density of spots here is illustrative.",
+    "stages": ["Diffusion cell", "Pits enlarged", "Count tracks"],
+    "gesture": "Slide the film right"
+  },
+  {
+    "title": "Trapping francium with lasers",
+    "kind": "Lasers",
+    "note": "A magneto-optical trap gathers short-lived francium atoms into a tiny region so researchers can record their fluorescence. The simulated image uses false colour to show signal strength. Noise stands out more as the glow fades.",
+    "stages": ["Beams meet", "Glow gathers", "Spot dims"],
+    "gesture": "Switch on the trapping lasers"
+  },
+  {
+    "title": "The glow of a radium dial",
+    "kind": "Luminescence",
+    "note": "Early luminous dials used radiation from radium salts to excite zinc sulfide. The markings and hands still glow in the dark. This view recreates a new dial. An old dial can remain radioactive even after it stops glowing.",
+    "stages": ["Daylight", "Lights dim", "Dial glows"],
+    "gesture": "Turn left to dim the dial"
+  },
+  {
+    "title": "A chain of actinium decays",
+    "kind": "Decay",
+    "note": "A typical decay chain of actinium-225 and its descendants releases four alpha particles in succession. Four groups of short lines show the directions of ionization. Time is compressed and other intervening decays are omitted.",
+    "stages": ["Sample ready", "Decay chain", "Four markers"],
+    "gesture": "Hold the stage to track decay"
+  },
+  {
+    "title": "The dawn of the glowing gas mantle",
+    "kind": "Thermal radiation",
+    "note": "Historic gas mantles contained heat-resistant materials such as thorium dioxide. At high temperatures, the mantle emits bright white light. External heating supplies the energy and the colour changes with temperature.",
+    "stages": ["Woven mesh", "White heat", "Glow cools"],
+    "gesture": "Turn right for more light"
+  },
+  {
+    "title": "Ancient currents in sediment",
+    "kind": "Tracing",
+    "note": "Protactinium and thorium travel and settle differently in seawater. Researchers use their isotope ratios in sediment to study ancient ocean currents. Coloured grains represent sinking particles carrying the tracers.",
+    "stages": ["Water layers", "Grains sink", "Core record"],
+    "gesture": "Pull down to take a core"
+  },
+  {
+    "title": "The green glow of uranium glass",
+    "kind": "Fluorescence",
+    "note": "Uranium glass often looks pale yellow-green in daylight. Under ultraviolet light, uranyl ions in the glass fluoresce bright green. The glow quickly fades when the light is removed. The violet band marks the invisible UV light.",
+    "stages": ["Daylight", "UV on", "UV off"],
+    "gesture": "Switch to UV light"
+  },
+  {
+    "title": "Five colours of neptunium",
+    "kind": "Colorimetry",
+    "note": "From left to right, the solutions show neptunium in oxidation states +3 to +7 in different media. Each state absorbs visible light differently. Concentration and the ions’ surroundings also affect the hue. The band traces transmitted light.",
+    "stages": ["Vials aligned", "Light passes", "Five states"],
+    "gesture": "Sweep light across the vials"
+  },
+  {
+    "title": "The glow of a deep-space power source",
+    "kind": "Thermoelectricity",
+    "note": "Plutonium-238 releases heat as it decays. Thermocouples convert a temperature difference into electricity. The hot end glows red. Cool colours mark the heat-dissipating fins and moving streaks trace the current. Time is compressed.",
+    "stages": ["Heat source", "Gradient forms", "Current flows"],
+    "gesture": "Close the measuring circuit"
+  },
+  {
+    "title": "Smoke interrupts an ion current",
+    "kind": "Ionization",
+    "note": "A sealed americium source ionizes the air in an ionization smoke detector. Smoke changes how the ions move, reducing the tiny current. Enlarged blue dots trace the ion flow and a red light signals the alarm.",
+    "stages": ["Steady current", "Smoke enters", "Red alarm"],
+    "gesture": "Drag smoke right into sensor"
+  },
+  {
+    "title": "An elemental fingerprint of Mars",
+    "kind": "Spectroscopy",
+    "note": "A Mars rover’s alpha particle X-ray spectrometer (APXS) uses a curium-244 source to excite atoms in rocks. Each element emits characteristic X-rays. Amber marks excitation and blue marks the signal returning to the detector.",
+    "stages": ["Rock in place", "X-rays emitted", "Detector reads"],
+    "gesture": "Hold the rock for a spectrum"
+  },
+  {
+    "title": "Light through a drop of berkelium solution",
+    "kind": "Colorimetry",
+    "note": "An Oak Ridge laboratory photograph shows a tiny amount of solution containing berkelium-249. As the liquid gently sways, a reflection from its curved surface moves along the vial wall. The drop and the light path are enlarged.",
+    "stages": ["Side lighting", "Light passes", "Liquid settles"],
+    "gesture": "Turn right for more side light"
+  },
+  {
+    "title": "Pulses from a neutron counter",
+    "kind": "Detection",
+    "note": "Spontaneous fission of californium-252 releases neutrons. The detector converts some interactions into electrical signals. A mechanical meter shows the changing count rate. Blue paths and illuminated cells represent individual events.",
+    "stages": ["Sealed source", "Random hits", "Pulse count"],
+    "gesture": "Start the neutron counter"
+  },
+  {
+    "title": "The absorption edge of einsteinium",
+    "kind": "Spectroscopy",
+    "note": "Researchers used X-ray absorption spectroscopy to infer bond lengths in an einsteinium complex. Absorption rises sharply as the scan crosses the edge. The cyan beam and rippling curve illustrate the process.",
+    "stages": ["Sample ready", "Sharp rise", "Curve ripples"],
+    "gesture": "Scan right across the edge"
+  },
+  {
+    "title": "Finding fermium in dust",
+    "kind": "Discovery",
+    "note": "Researchers isolated and identified fermium in debris from 1952. The filter represents the dust sample. The moving band and pulses summarize later measurements. Fermium is invisible to the eye among the grains.",
+    "stages": ["Dust sample", "Filter scan", "Signal found"],
+    "gesture": "Drag the probe over the filter"
+  },
+  {
+    "title": "Gold foil catches recoiling atoms",
+    "kind": "Discovery",
+    "note": "The experiment that discovered mendelevium used gold foil to collect a tiny number of recoil products. The visible sheen belongs to the foil. Light trails mark imagined landing sites. The mendelevium itself is invisible.",
+    "stages": ["Gold foil", "Impacts", "Signal stored"],
+    "gesture": "Tap gold foil to collect"
+  },
+  {
+    "title": "Nobelium’s laser resonance peak",
+    "kind": "Lasers",
+    "note": "Ion counts peak as the laser frequency crosses a resonance of nobelium. Colours distinguish the light paths. The curve below shows the shape of the peak. Both frequency and intensity scales are uncalibrated.",
+    "stages": ["Beams meet", "Signal peaks", "Peak marked"],
+    "gesture": "Turn right to tune frequency"
+  },
+  {
+    "title": "Surface ionization of lawrencium",
+    "kind": "Ionization",
+    "note": "Researchers used high-temperature surface ionization to measure lawrencium’s first ionization energy. Hot metal produces the orange glow. Blue pulses mark collected charge. Both the apparatus and energy levels are schematic.",
+    "stages": ["Heater on", "Ions form", "Ions collected"],
+    "gesture": "Hold the ion source to heat it"
+  },
+  {
+    "title": "Rutherfordium in a column",
+    "kind": "Chromatography",
+    "note": "Researchers used ion exchange to compare rutherfordium complexes with those of elements in the same group. The blue band tracks migration down the column. The trace amount of rutherfordium has no visible colour here.",
+    "stages": ["Column inlet", "Band moves", "Outlet reading"],
+    "gesture": "Slide window down the column"
+  },
+  {
+    "title": "Comparing dubnium in two columns",
+    "kind": "Chromatography",
+    "note": "Trace chromatography compares how long dubnium and related elements stay in a column under different conditions. The two coloured bands illustrate migration speeds. The columns imply no particular order of experiments.",
+    "stages": ["Shared start", "Bands separate", "Retention"],
+    "gesture": "Slide the dual readout down"
+  },
+  {
+    "title": "Tracking seaborgium hexacarbonyl",
+    "kind": "Transport",
+    "note": "Researchers have observed volatile seaborgium hexacarbonyl. A green light traces gas transport along the coil, and a flash at the outlet marks a detection. The molecules are invisible to the eye.",
+    "stages": ["Inlet signal", "Gas travels", "Outlet trap"],
+    "gesture": "Start flow through the coil"
+  },
+  {
+    "title": "Tracing a volatile bohrium compound",
+    "kind": "Transport",
+    "note": "Gas chromatography studies of bohrium support the formation of a volatile oxychloride. The copper-coloured coil marks the temperature-controlled zone and bright arcs trace the path. The colours carry no temperature scale.",
+    "stages": ["Heated zone", "Vapour moves", "Outlet signal"],
+    "gesture": "Turn right to set column temp."
+  },
+  {
+    "title": "Hassium in a temperature gradient",
+    "kind": "Adsorption",
+    "note": "Volatile hassium tetroxide can deposit on a detector array. Warm to cool colours show the temperature gradient. A flash marks one detection. Its position is invented for this display.",
+    "stages": ["Detector array", "Hot to cold", "Site marked"],
+    "gesture": "Slide window along the array"
+  },
+  {
+    "title": "Linked events on a silicon strip",
+    "kind": "Detection",
+    "note": "Researchers identified meitnerium by successive decay signals in the same tiny area of a silicon detector. The highlighted region and pulse train show how the events are linked in place and time.",
+    "stages": ["Strip readout", "Site located", "Timing matched"],
+    "gesture": "Hold the strip to log events"
+  },
+  {
+    "title": "Selecting darmstadtium by speed",
+    "kind": "Separation",
+    "note": "Researchers used the SHIP velocity selector to discover darmstadtium. Ions of different speeds follow different paths through the fields. Cyan marks the selected path. The curvature is illustrative.",
+    "stages": ["Beam enters", "Paths diverge", "Ion passes"],
+    "gesture": "Turn right to tune selector"
+  },
+  {
+    "title": "Roentgenium and a bismuth wheel",
+    "kind": "Discovery",
+    "note": "The discovery of roentgenium involved a bismuth target. Rotating sectors bring different areas into the beam. The bright lines and signal behind the wheel represent an event. Roentgenium is invisible on the target.",
+    "stages": ["Wheel spins", "Beam sweeps", "Recoil marked"],
+    "gesture": "Spin the target wheel right"
+  },
+  {
+    "title": "Catching copernicium on gold",
+    "kind": "Adsorption",
+    "note": "Researchers studied copernicium’s volatility by observing its adsorption on gold. The detector coating gives the surface its gold colour. An enlarged cyan dot marks a single recorded position.",
+    "stages": ["Gold coating", "Atoms move", "Site marked"],
+    "gesture": "Scan across the gold surface"
+  },
+  {
+    "title": "Deflecting nihonium recoil products",
+    "kind": "Separation",
+    "note": "Researchers at RIKEN in Japan used a gas-filled recoil separator to study nihonium. Different products follow diverging paths through the curved region. The curves illustrate the principle of separation.",
+    "stages": ["Field entry", "Paths bend", "Signal stored"],
+    "gesture": "Switch on the deflection field"
+  },
+  {
+    "title": "Flerovium between two detector rows",
+    "kind": "Adsorption",
+    "note": "Studying the adsorption of just a few flerovium atoms helps researchers estimate their chemical reactivity. A bright line between two rows of gold sensing surfaces traces the transport channel. A flash marks a detection.",
+    "stages": ["Gold channel", "Motion tracked", "Readouts"],
+    "gesture": "Scan both rows left to right"
+  },
+  {
+    "title": "Mass analysis of moscovium",
+    "kind": "Separation",
+    "note": "A mass analyser distinguishes heavy nuclides by the mass-to-charge ratio of their ions. Two paths separate in the curved magnetic region and the detector lights up. Colour and curvature are illustrative.",
+    "stages": ["Ion paths", "Paths split", "Detector hit"],
+    "gesture": "Turn right to tune the field"
+  },
+  {
+    "title": "A rotating target for livermorium",
+    "kind": "Discovery",
+    "note": "Berkeley Lab confirmed the production of livermorium using a new ion beam approach. The rotating holder carries sections of the target through the beam. A cyan arc stretches a single event out in time.",
+    "stages": ["Drive ready", "Target passes", "Recoil logged"],
+    "gesture": "Spin the target right"
+  },
+  {
+    "title": "A six-sector wheel for tennessine",
+    "kind": "Discovery",
+    "note": "The international team that discovered element 117 used a berkelium target. Brown sectors mark the target supports. Bright dots and pulses represent rare follow-up signals. The target material itself is not burning.",
+    "stages": ["Wheel starts", "Sectors pass", "Later signal"],
+    "gesture": "Turn the wheel right"
+  },
+  {
+    "title": "Echoes of oganesson decay",
+    "kind": "Decay",
+    "note": "Identifying oganesson relies on successive decays at the same detector location. Each dot represents an electronic readout. The curve shows how the events are linked in time. Peak heights and time intervals are illustrative.",
+    "stages": ["Grid readout", "Pulse train", "Events linked"],
+    "gesture": "Hold the grid to record decays"
+  },
+  {
+    "title": "Copper on an iron strip",
+    "kind": "Displacement",
+    "note": "Iron enters the solution as copper ions gain electrons on the strip and form reddish-brown copper metal. Rotate the strip to compare the sheen above and below the waterline and look for flakes at the bottom. Deposition is sped up.",
+    "stages": ["Strip dips", "Copper forms", "Flakes settle"],
+    "gesture": "Dip iron into the blue solution"
+  }
+]

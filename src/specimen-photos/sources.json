@@ -1,0 +1,828 @@
+[
+  {
+    "z": 1,
+    "originalSha1": "4da92661ae6d0871c67c72c8d76173b49661b67e",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Hydrogenglow.jpg",
+    "inputSha256": "cfc4984e4ef4c4b0bac6d7e6c2a5b566ace851aa91eccebcdc32537e25dc77ea",
+    "webpSha256": "f7ccf7c1621d38b84c82042ca8bb4e00275882b6597810beea5fce878ac0c9c1"
+  },
+  {
+    "z": 2,
+    "originalSha1": "acbf2b80690c0686492b74d2a37e2e0df53a78d1",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/0/00/Helium-glow.jpg",
+    "inputSha256": "1bd7a6e49039d7ff37e788c52c0a212a66e1d96e2504e029556e1959055a171d",
+    "webpSha256": "d7173d70952cbaf0e5ee3ec59167b7f0e3045d9b01cc1b61c559a19f641eb6ad"
+  },
+  {
+    "z": 3,
+    "originalSha1": "2901a5c00b3d645c40864677ab808be981e212d5",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/e2/0.5_grams_lithium_under_argon.jpg",
+    "inputSha256": "1a852e18bd34fddae867fce4b33cc6d39809e28586754bfa637fbb9eefa4f23c",
+    "webpSha256": "b53a2ee88918fcdb721e21934bbd6025a7f7001a7a2688956d29a11fb4c5fdd0"
+  },
+  {
+    "z": 4,
+    "originalSha1": "1cf2367569ea4629797ffcf27d756191347df833",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Gold-coated_Engineering_Design_Unit_%28EDU%29_Primary_Mirror_Segment_%284809492454%29.jpg/960px-Gold-coated_Engineering_Design_Unit_%28EDU%29_Primary_Mirror_Segment_%284809492454%29.jpg",
+    "inputSha256": "b1cf9d8ebc0d2af7e71854b37ad799d42406cc883c33e704a45d61f3483fabae",
+    "webpSha256": "578973ea9ef6a8ddc8548575fcdea9ba53f33fa3a4e914bff6ffd592ca717339"
+  },
+  {
+    "z": 5,
+    "originalSha1": "177bcc27d2e89a2c25ca3e8c5af2fed1331bdcf0",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Boron.jpg",
+    "inputSha256": "9f2a6ccc31da2edb0395ebb9fccf9b601eb5d9117f76dfbc7c1086f92cceab00",
+    "webpSha256": "1a4c4103a872d45a8ca864e99ebaa8d11228e304b09aecc3bf69074af6525282"
+  },
+  {
+    "z": 6,
+    "originalSha1": "a235c14436dae8197d8a8919afe92ee5f64def05",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/20/Round_Brilliant_Cut_Diamond.jpg",
+    "inputSha256": "009bb9ad3211263800fb98a0025200d72404ee8270700581370cad85136b68c8",
+    "webpSha256": "feea6470c5111173f85878402b6fecb276a725526e0d976dc6ebed55bb621461"
+  },
+  {
+    "z": 7,
+    "originalSha1": "880cc71d1fa78a515dc9f2d6adf95bd69d31815d",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Nitrogen-glow.jpg",
+    "inputSha256": "0bc92b744b456d19929323b7317f740bb5b2bc3a6ea9c5ae43eed4bd8e9367b8",
+    "webpSha256": "a1cefa0b4f0c10a43dfb7dfc1c34d9f06dbaba5204f5d3e0a41db0aafefb6772"
+  },
+  {
+    "z": 8,
+    "originalSha1": "b9a6e3824c4bbef419f3e5c13d2a92e5ee78cbf9",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Liquid_oxygen_in_a_beaker_%28cropped_and_retouched%29.jpg",
+    "inputSha256": "d17ed42f65daf0b3043f217dee0cf6e3a85861565307645e20c24fe69abe70ff",
+    "webpSha256": "f7c58f5173012b88716b0439b3f49f66aabc67615e14bd7db182d355beeff826"
+  },
+  {
+    "z": 9,
+    "originalSha1": "f1e429dd195f64e404f602cebfadbb3d344275a8",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Fluoro_liquido_a_-196%C2%B0C_1.jpg",
+    "inputSha256": "e088a9d4b275ab87f568f526a771559a0cc39a403c0c8b8bce9271f7086d1d51",
+    "webpSha256": "45e18366ecd0e10107e03091e4b141c198782f3258ef9ead95214cb39bfe9fd0"
+  },
+  {
+    "z": 10,
+    "originalSha1": "8e2af339209bb22c25436e484d97888e9afccf00",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Neon-glow.jpg",
+    "inputSha256": "3b0dc368680841beeb010e592bf844889f9dc4c1a3b07fb66ca6a72a5e53b44d",
+    "webpSha256": "0186302362019f7634d33e52af15be8406d49df39331dbfc5e45829639db20a2"
+  },
+  {
+    "z": 11,
+    "originalSha1": "3bd71475e5002ed5d181ec71d53bb68d4ebd6fed",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Na_%28Sodium%29.jpg/960px-Na_%28Sodium%29.jpg",
+    "inputSha256": "20203af64f7d05639af8928b753b1e8fea1727beeb4af53b43994c5258b82cb2",
+    "webpSha256": "42ac7f3d14cdd6bac82f84627177449e811cd158148411c93017cee81608cd2b"
+  },
+  {
+    "z": 12,
+    "originalSha1": "d1aafb28b0ace9358f3f2d3a99c815d439afb207",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Mg_ribbon.jpg/960px-Mg_ribbon.jpg",
+    "inputSha256": "3c96ed745cee99bcc55b0de9c3c5054e1a5ab061badc320aaf21f474ad169f88",
+    "webpSha256": "2f31238acef1f77378521af4a51fccb28239e26f19ab54d2876a4cebdceb0e94"
+  },
+  {
+    "z": 13,
+    "originalSha1": "8d922a6ef4e93d5e4258bb4ed9cdd1e942fb14d8",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Aluminium.jpg",
+    "inputSha256": "2ea0da0333cc591803800b7ad8db332e94d74547e761d42a3fb035bba69c0083",
+    "webpSha256": "650fc7acbf92a71e26912b099b2727195bfc553651c985a9d4d9f03b1d9d404a"
+  },
+  {
+    "z": 14,
+    "originalSha1": "dee59cf150fb2add442d612f89635f5c26860a38",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Silicon_wafer.jpg/960px-Silicon_wafer.jpg",
+    "inputSha256": "39f08bed05b268d83dab09ff05644de41b842c94202bf7bf114d95dee4b3c7fd",
+    "webpSha256": "c8276174d99452992b1b02545d7a2d4d7b18c68a370dd37a3459f63935098fe8"
+  },
+  {
+    "z": 15,
+    "originalSha1": "ce72d3900d87131e9afc9e35d9a9505c4bd7a94d",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Red_phosphorus.jpg/960px-Red_phosphorus.jpg",
+    "inputSha256": "911132d676137c784875c8a8a7eb03d1b98c3a12a857895235df85d66085ce48",
+    "webpSha256": "29784fa6b7e44c1184e47af133937283dbba44a11be6503ab1c25456ec26c73f"
+  },
+  {
+    "z": 16,
+    "originalSha1": "cab39fd6a0f077c1a23ceb3232775a2a53d9e709",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/2/23/Native_sulfur_%28Vodinskoe_Deposit%3B_quarry_near_Samara%2C_Russia%29_9.jpg",
+    "inputSha256": "aabc24173071b15cba53475b8e106a6571dffa7fc507f4e33e7ee511e7af349d",
+    "webpSha256": "639dee4632aabde2ea758fb6a057e30c7bf239614d19bff668cc1dceaf3e49f9"
+  },
+  {
+    "z": 17,
+    "originalSha1": "c3d22a1db461b88b6944c28209c32ee5f789a34e",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Chlorine-sample-flip.jpg",
+    "inputSha256": "f770eec9b62d4e4811a8a7f92cbe418aea1aa7102b2dc6e085d1f7713be8a5d8",
+    "webpSha256": "8c45d03780e9d7d1983c85817fc7b4936d698c27f384cc3025ac022ef5256f58"
+  },
+  {
+    "z": 18,
+    "originalSha1": "cfc7f1c39a887960dd7d11e797a122b991781de7",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/53/Argon-glow.jpg",
+    "inputSha256": "38e28f9593fe07e72f468739424506fdf2669755798772eb6d1ea4210c1c4b05",
+    "webpSha256": "d970971ff152d1f48b1c80c5492e4506eb775eb6582ab239f7c4fdb2665e031d"
+  },
+  {
+    "z": 19,
+    "originalSha1": "fcf5d4bf931275133ef31a4abc9c7447cc4577f2",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Potassium.JPG/960px-Potassium.JPG",
+    "inputSha256": "7f9b52e18c52ba9da018c195fef11a5c183f384d96ff6404e551a03d6592ceab",
+    "webpSha256": "4b6e49041595b83ef686befafe8d8ee9e6ae10f7b13fea16d39b66532d53f300"
+  },
+  {
+    "z": 20,
+    "originalSha1": "ad34a6cb6aa99a4cb15d886c96000f83af8c7d02",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/72/Calcium.jpg",
+    "inputSha256": "fed23b21cc8c9acd26a46d0a9112c8c6b40db25bc1f346f19bd166f73336385d",
+    "webpSha256": "73e89cd4b428b7d499debd17b3f595e03f9ecb65ce24a2cad25f4e26cd31caf2"
+  },
+  {
+    "z": 21,
+    "originalSha1": "079b46dbbe128c217ee856b06f473da1e8f37278",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Scandium%2C_Sc.jpg",
+    "inputSha256": "9869b11a2ac44af9d26c2099292d049835cb5c17b8f12fae008a33a61620f8ab",
+    "webpSha256": "fe8a1e332f102e5cd14ba11473b64076bee9147befaa59aef2fb98d88ee99705"
+  },
+  {
+    "z": 22,
+    "originalSha1": "e9d4e16b834f6b787312cc3e9b44496acb73ebaf",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Titanium.jpg/960px-Titanium.jpg",
+    "inputSha256": "56f6fefef5d9bf4ecfe699d6919a7838650d074bee12f493a98af22f8bbde6ab",
+    "webpSha256": "db91e09b4d24a30e597c4064bb67de08c55316c2c4cc4cf32599561f2339595e"
+  },
+  {
+    "z": 23,
+    "originalSha1": "50dd7d3ce608e5b6d6db96d648830e350d5f4d41",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Vanadium-pieces.jpg",
+    "inputSha256": "1097b5c6a766cfe1f7e88b775d68e344e4b3a9ab0fed9abc736488d872da21a6",
+    "webpSha256": "771002f5f09f6e5c0b27c5b9bc1fbd300fd38d82bb7c56664136a0083996bfd2"
+  },
+  {
+    "z": 24,
+    "originalSha1": "98eca60706302ccac9761dfd30a3f99e2c14f008",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Chromium.jpg/960px-Chromium.jpg",
+    "inputSha256": "cd79665a87c628f6dadee92ab834dd7044dd51d54d20ec6f2c0b64daebf1b9e5",
+    "webpSha256": "854359abaa7d8414c8731a7f0afcdcd6392363fb9c74c06c63628c660f6442c6"
+  },
+  {
+    "z": 25,
+    "originalSha1": "1b034609cc316d1b76b080267b22187aa87fbaa2",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/64/Manganese_element.jpg",
+    "inputSha256": "7a1d4f68a3fbe0e00d2029f75847b0680374513df48ede4b37b1716e22402d77",
+    "webpSha256": "7e3e420aebda24473d4a89d53a5f5b4b514d1da3129c8f96525df97c24222399"
+  },
+  {
+    "z": 26,
+    "originalSha1": "da4e0d3888a87a92295171ddb97397490d6a7dcc",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Visualisation_magnetic_field.jpg/960px-Visualisation_magnetic_field.jpg",
+    "inputSha256": "d66b9df4e1d3ad91fa52bb499f160c05ad10bf552bb82ca12aea39a76277d4d5",
+    "webpSha256": "6d31de679a711944423738b71de62386958bfd149dbcf3581c54c2825efbd161"
+  },
+  {
+    "z": 27,
+    "originalSha1": "02f07bcb2eb89b07be35d8ce21e958a794705dee",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Kobalt_13g.jpg",
+    "inputSha256": "de6962d8d589e15638fa6dd7baffe9d3fbabcf9d0229777d4f1b20f29694131e",
+    "webpSha256": "a58df5af38c145a37e10e36db821426891e26934ad2478dbdd77ec9daf92d4c3"
+  },
+  {
+    "z": 28,
+    "originalSha1": "e9c5708950b6c6d0839b8bdc733799d5731e2835",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/57/Nickel_chunk.jpg",
+    "inputSha256": "8cbbb45864570b50590ab2db3855e52116daf8af259ffc0106fa7173fe42f1a8",
+    "webpSha256": "24041402f2f5991ae5af08c5995bfb1b4d5095607d99af251e17d418a885b87d"
+  },
+  {
+    "z": 29,
+    "originalSha1": "7fecae5016e6b2643467f5b8948e967e840a673d",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/NATIVE_COPPER_-_DENDRITES%2C_MADJAROVO_DEPOSIT_-_EARTH_AND_MAN_NATIONAL_MUSEUM%2C_SOFIA.jpg/960px-NATIVE_COPPER_-_DENDRITES%2C_MADJAROVO_DEPOSIT_-_EARTH_AND_MAN_NATIONAL_MUSEUM%2C_SOFIA.jpg",
+    "inputSha256": "5bd0a57e85f2c3bca5c1779ec6fff13cdccce4c8647acd4bc6835d2c373df4b5",
+    "webpSha256": "f19d55878fccb3da3a8291c7105ec5c7e606a1504266d4cb0a3a846578e6d124"
+  },
+  {
+    "z": 30,
+    "originalSha1": "04188432751b772c2832a6067a6bdf2c6d7349b1",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/0/03/Galvanized_surface.jpg",
+    "inputSha256": "2df38309572f96ce1a2c772c3d542935d43bf3d44e1994316858b8f17e6f42bf",
+    "webpSha256": "f3f988ece6948edea182ad2d88cd8e5d0560f194b4cc4d034d04034e3eb315f6"
+  },
+  {
+    "z": 31,
+    "originalSha1": "7934a62da78d9fd8830b2f499bccfd140c82ecdc",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Solid_gallium_%28Ga%29.jpg/960px-Solid_gallium_%28Ga%29.jpg",
+    "inputSha256": "ad56cb15e57208afd14f8b524ecbe0b172a16bb60baa03f019f73204244a9640",
+    "webpSha256": "f64b0aff27f36a0449cb5ce4eb2077e81f8a8e73a477e7877a997587c9e8bec6"
+  },
+  {
+    "z": 32,
+    "originalSha1": "c5d616a724e3cfcb0cea5f7540f0637d791742b1",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Polycrystalline-germanium.jpg/960px-Polycrystalline-germanium.jpg",
+    "inputSha256": "41a6d280c944be74629289539da08f77595a2f33f04eec0fffeba081549eed09",
+    "webpSha256": "7fed345748585101ccaee8e7b26822c18c1ec3b7987df6a816c8bc73aa5d8177"
+  },
+  {
+    "z": 33,
+    "originalSha1": "b558f267ba024dbb1e72bb8f0f32eb1000906047",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Arsenic_%2833_As%29.jpg",
+    "inputSha256": "c85ff3256e3751996766bfe57d6ef9fb66c5e4e470c73746eafe7b3e948f5e9c",
+    "webpSha256": "03d561526645807f2290edac66e9d65f378b72200f25958c64abdec180cada41"
+  },
+  {
+    "z": 34,
+    "originalSha1": "6de362c43bf641865a574c585a419eeccb183777",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Selenium.jpg/960px-Selenium.jpg",
+    "inputSha256": "8b172d737a51ee1f5511a3770b49a6ca8834e10c981da8db71b1a12b0c718752",
+    "webpSha256": "4d968e7f462adc5a5ee8cc3a041cd3b2afe77c90b9dfc47b6222b21e88d985a1"
+  },
+  {
+    "z": 35,
+    "originalSha1": "63a1c6a6c8306a3262480d186836fc718b055d29",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Bromine-ampoule.jpg/960px-Bromine-ampoule.jpg",
+    "inputSha256": "f870b31aeb3a5e628672d5a9fb13e1426b8abc3d51561c6412682cb5c2afd49c",
+    "webpSha256": "f7403d773f5f0e55e56f084d8a624227ba7cbd92b79e56b7cb99c6d0a4b79871"
+  },
+  {
+    "z": 36,
+    "originalSha1": "3a2333091fb913028e2a3fea56f34333ccd49c98",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Krypton-glow.jpg/960px-Krypton-glow.jpg",
+    "inputSha256": "7226e9261c1793b3ddf6060f0366b7eb7d79b548868c79aab251fae069b7c682",
+    "webpSha256": "1305b8695685972b81d5c170a8848be44bb910c9bf6ef3890ce9e70b0858fb51"
+  },
+  {
+    "z": 37,
+    "originalSha1": "a57d3c6542781b6254e74dc648b4270fb62ce76d",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Rb5.JPG/960px-Rb5.JPG",
+    "inputSha256": "d67549d3224be9f9135e2292ea354adecc343ba0c47cc4c71dd8339d5e07f2eb",
+    "webpSha256": "0443d8953cfd808ed39e8ccabad414055cb8f54230eb80e427808638edebcec6"
+  },
+  {
+    "z": 38,
+    "originalSha1": "18ae3cc2e075bce0f606f640300ee0205164105d",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Strontium-1.jpg/960px-Strontium-1.jpg",
+    "inputSha256": "550a6b0f3615deaf56591b750d18881e599ac12e4625e03669b5192681bbea2f",
+    "webpSha256": "0da55d7a9f8dbb763de15d074ad2fd7615fe09a01f7f78029bd6b8f3ece35344"
+  },
+  {
+    "z": 39,
+    "originalSha1": "e8e3bad15edc6b66897fa54d04f71df794c4100a",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Piece_of_Yttrium.jpg/960px-Piece_of_Yttrium.jpg",
+    "inputSha256": "9183985ec9cbfdec7150f72b7e50b384ff0941dbc14084ba7c913a01d99e2d4f",
+    "webpSha256": "44b7728ff5b8796c16237c829d6fcd6ea13a79a0803bc72399d0e069cc87092f"
+  },
+  {
+    "z": 40,
+    "originalSha1": "ffb05c27882179ba1258be78ca4fddd99a8fc82a",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Zirconium-pieces.jpg",
+    "inputSha256": "d53034cf32c8d1b8a0cfb5a2ceb914c6432bed1c95beece792d503377143a0c2",
+    "webpSha256": "f8bb94b15b4896119dcfb11599d023f23edb4869a7ee7a0948d6da11bb979514"
+  },
+  {
+    "z": 41,
+    "originalSha1": "8e66d6ad5e83569fc64e88741a17dede856f33c7",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Niobium_strips.JPG/960px-Niobium_strips.JPG",
+    "inputSha256": "07f1dd6c19b99f57a554b150474fa16bffd47539c6b56e008cccd99bef4e11f0",
+    "webpSha256": "8eecadbbdc791ec9cc4fd70a7aa6d1c654f90a19a77344ccdfe992ec25698675"
+  },
+  {
+    "z": 42,
+    "originalSha1": "a637ee942e697afa6513f0e1890e6c0786d9047b",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Molybdenum.jpg/960px-Molybdenum.jpg",
+    "inputSha256": "4879719faa872bbb8bcb4b10c8220d8443073292203ddc055b0404c54def293f",
+    "webpSha256": "a220f9902428ae6a59e34681d7e07496e7e583d99bb8d3ab5a16fc15b8074e2f"
+  },
+  {
+    "z": 43,
+    "originalSha1": "7d0d9b37f8cbd9f9ffbeda7f11ac692a278f0b13",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Technetium-sample-cropped.jpg",
+    "inputSha256": "6e1a2b8609840b1ad1e70112448fea4aaaf13a80db935415f437d6fb161d7321",
+    "webpSha256": "da4bd3c33e9a0ce9b8e644fcddc3569af92a3f27934e3b9c13c2eb6ba6e920b3"
+  },
+  {
+    "z": 44,
+    "originalSha1": "a1e1ab71ae95c48a9396982c297a6e57fa81dfc2",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Ruthenium_crystal.jpg",
+    "inputSha256": "23936077eac9d1ceab739b128aa7a02772a45bdc29637b209b790639689f5b2e",
+    "webpSha256": "2facb1455fc1cacd139bfda7eb8e8d6ec3ac176f177d7238b210ea791afdb1c7"
+  },
+  {
+    "z": 45,
+    "originalSha1": "759b05376fbc76646e2ce2025dd803f049998022",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/54/Rhodium_%28Rh%29.jpg",
+    "inputSha256": "089adfccd0435927c2356a87861a3979ae52da102643c14044cbab884ae97193",
+    "webpSha256": "2a449541edb3acc87e407dd588e7b39d4529ca035c834c9a18a6077a56d6e2ed"
+  },
+  {
+    "z": 46,
+    "originalSha1": "ecab301ab659bdfdb5d5bd5fae1cf2bf61c20424",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Palladium_%2846_Pd%29.jpg",
+    "inputSha256": "02a271d72af987febeefe4112d5a869905b8c805b9f940fedea6999563c17b03",
+    "webpSha256": "ceae5c8e45343c6a2f91ab272ed52b6b3ffae1c27d5348acd74258b323240e46"
+  },
+  {
+    "z": 47,
+    "originalSha1": "6cdabd53e357a383eae16877733dbcb88903c5f5",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Silver_crystal.jpg/960px-Silver_crystal.jpg",
+    "inputSha256": "1108519b96416a2c19dc221fcff17f5d4513c9f5e262d9c6b71334118400c9d2",
+    "webpSha256": "668425838c314f9c3dd6ac5f1782fb1731373c5ca8fe1cf47bf7a7b08152ca78"
+  },
+  {
+    "z": 48,
+    "originalSha1": "e1138c1bdac17ab776f31f5afc3af59c0345e8e7",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Cadmium_%2848_Cd%29.jpg",
+    "inputSha256": "83cdb0911e94c530794ce1d43153f5480b9fa96bb4c2dc7a959194b0c429f8c2",
+    "webpSha256": "2cc3f42a92e3de1b3cd03cd4c7f35afc457324e1c428a7070a298a8eb84b7bdd"
+  },
+  {
+    "z": 49,
+    "originalSha1": "fd0d484abc8b0ebf1d8ad8ce5bc24dc2297885b9",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Indium_wire.jpg/960px-Indium_wire.jpg",
+    "inputSha256": "2972808bd5399ac8821f012811587c2e5898f84bab1801a7e66e76788dae8eee",
+    "webpSha256": "bafc20ea1a5b79f283c727975fed917c9cdd5c734104333bebcef986bd3f1220"
+  },
+  {
+    "z": 50,
+    "originalSha1": "e8152550d1b90dc3be59e566dd5a9fbea69f0445",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Tin-2.jpg/960px-Tin-2.jpg",
+    "inputSha256": "14075a3e4b0f4ee1875a72dd2b9a933b80b5b20d1d7e0b6f7f7b0dd52e18036c",
+    "webpSha256": "e9babb0ec0a98e8e6ba4f1133a1fb62dbc9560c07cf51e6e6a40f37582f48915"
+  },
+  {
+    "z": 51,
+    "originalSha1": "9a5f8f66492331e779f217dec88d5f3375f39deb",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Antimony-4.jpg",
+    "inputSha256": "ff118816bacc8361274e76b7196668d1fedf3c1d46a8867bdf8cff4465f283b0",
+    "webpSha256": "1f40d9ab57324be3c613d11d8dfbae108d60c98e69aa80eeb93e0bfa8e384f2d"
+  },
+  {
+    "z": 52,
+    "originalSha1": "72d89c747956f0a2a4340f3c991b5df1501b7e39",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Tellurium2.jpg/960px-Tellurium2.jpg",
+    "inputSha256": "aed31d83854a986fd73ae3aca6e00aba229961b47a7957237662eadda6ca3ef6",
+    "webpSha256": "cfca489905eb20ac8f551349db69036ebb65290378cec7e820583518910c2e03"
+  },
+  {
+    "z": 53,
+    "originalSha1": "a4492d02fe37747b90f32850e06994449231fb88",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Iodine-sample.jpg/960px-Iodine-sample.jpg",
+    "inputSha256": "b13ffc3fae1e85cfaedfa80834fed0be6038d87ed4cf6b42e401ee9fb5cefa7b",
+    "webpSha256": "8c5cb287feb4f7e569bec5638492be559916e3be9cd8e287852722567199d85a"
+  },
+  {
+    "z": 54,
+    "originalSha1": "a032b4310f1320af7785cddaccc864394b8469da",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Xenon-glow.jpg/960px-Xenon-glow.jpg",
+    "inputSha256": "1ebd4c13fd4c32aa364bdd6a376b992903b70f47f933617822dfa58491d367e9",
+    "webpSha256": "381aef0ec7ddb7110f6a854fdb2f17dbe2460d67797e6aad2f0fef2b4ded2d75"
+  },
+  {
+    "z": 55,
+    "originalSha1": "14f289d861039c1a19204a386c0fb786715ec412",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Cesium.jpg/960px-Cesium.jpg",
+    "inputSha256": "0fb04ac4366a36258628bf2329169c52ce0a9d8f5828c8e2ade12b8b220eb9d0",
+    "webpSha256": "7781e2ffce750694d8c6d649856b3142a0ca648ad17b485ab97dd765c2467673"
+  },
+  {
+    "z": 56,
+    "originalSha1": "8804711bbb803d3f6c97d272cf385e4804766d81",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Barium_%2856_Ba%29.jpg",
+    "inputSha256": "2457d76b199a53f7f160ec1fcc709124dbaffbbfd9e3c23f2904c0cbec479813",
+    "webpSha256": "b74e2d7681b055c31191ef1e03e2e9d31d5cc84bf8b9612df0d0a06b2fb872c0"
+  },
+  {
+    "z": 57,
+    "originalSha1": "4931874f4b908b3675de2d8712016aae5a7bb46e",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Lanthanum.jpg",
+    "inputSha256": "2f513781f698311fa6989c7485e5fd216d37778c4926970bbf7e5123df2ddbb6",
+    "webpSha256": "7a035685c47b009bb8a788405746b5b2aaf9255b872db681f919acf036c0688e"
+  },
+  {
+    "z": 58,
+    "originalSha1": "bd3dd16ac9718bb7900b20adab3263a7872cf160",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Cerium2.jpg",
+    "inputSha256": "78e26688ca1b3150e1aa6cb703ab65718e239e6b41e460171e89da247ec814f0",
+    "webpSha256": "43dbba95ead80afb03b72df72462fa2adafeafd2322fb05f8b54291994f989eb"
+  },
+  {
+    "z": 59,
+    "originalSha1": "1199c6fc5c2ea51443c8fc262dd3f7239ac19971",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Praseodymium.jpg",
+    "inputSha256": "9c01783bf8001b31513928252f6b4b25c9b3841fae65b1bd651c412ac54a2088",
+    "webpSha256": "c8d2d40ad1cd0cb1c318f9fe078619aafaf2584d28663117c02a99c621c5bfc0"
+  },
+  {
+    "z": 60,
+    "originalSha1": "6b6fbb34cbecea06a6f4755dff75dbd46f0cd554",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/4_Neodymium_magnets_from_hard_disks-6175.jpg/960px-4_Neodymium_magnets_from_hard_disks-6175.jpg",
+    "inputSha256": "b53985786ace243214f21200dcdf1a5916cc8a150b5263a39f2a3a442a1f1592",
+    "webpSha256": "411aee189bf6df22277f8dbeb72b9f90259e1cd732fbb8c4347a08c78401015a"
+  },
+  {
+    "z": 61,
+    "originalSha1": "ec24a57bb3f88ebab358404c630e442090f97595",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Promethium-147_solution.jpg/960px-Promethium-147_solution.jpg",
+    "inputSha256": "0f6bed0b97adaedf2fc67f301e462fb40ee58499bee4c10645dd5345e8466cd2",
+    "webpSha256": "503b4da5f58ba75aa8c3175bfb4da28e37b31ed12c016a996e543a483237dd7e"
+  },
+  {
+    "z": 62,
+    "originalSha1": "9f0f25afd0772bd7b3c62e45ae98bcbd6dfe5d02",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/8/88/Samarium-2.jpg",
+    "inputSha256": "4c041ed897526613479be5ca6115c7994d5140085161aa8947cb635a92b381a3",
+    "webpSha256": "cb5f354d31fd3e2ad87fec8c3d49b07864df0a4aa71b29d7e501e4437f83f2b4"
+  },
+  {
+    "z": 63,
+    "originalSha1": "2917ca702578997c86a768ea3fae69aa1e4fd7c1",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Europium.jpg",
+    "inputSha256": "64fe72067f946dcd54ee506284370556bf81f105a74f65686e2ab382519803a8",
+    "webpSha256": "4973be9b29145ea1e67667db72fe30441770dd3f65816355877d8e59e898a4d2"
+  },
+  {
+    "z": 64,
+    "originalSha1": "bccc3ebb1364a0cd67bc2b30e22ae88f9734f503",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Gadolinium-2.jpg/960px-Gadolinium-2.jpg",
+    "inputSha256": "96350445dc6bb640a9acb45e7e605de7212f9a50601e9a40da46b00132e1d25d",
+    "webpSha256": "272b59e521f73fe0d8cf3e60f37001d106539cb59d435be992d657ce98b2204a"
+  },
+  {
+    "z": 65,
+    "originalSha1": "f0b2109e66b6a1211a13018b14038944817cc111",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Terbium-2.jpg",
+    "inputSha256": "06bb92c6da2922c25c63354e0dd24693fab7338b725113e5acbf0a26b5fc969b",
+    "webpSha256": "c7224974ee0836d860f2a9aa9261000261f6da77392079ea54bf2b089ebf5ab3"
+  },
+  {
+    "z": 66,
+    "originalSha1": "f8b480ddc8ed8acbf461560c0a64e9f7870ce44d",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Dysprosium-2.jpg/960px-Dysprosium-2.jpg",
+    "inputSha256": "13cdc91362c728ce55524f39e964afc22352c65573d98a67e6fdffa50030c3b0",
+    "webpSha256": "f92e40e8fdc0e7fc0896274571c066abe59ffa696fcd86f6e9d631401f2f5ab6"
+  },
+  {
+    "z": 67,
+    "originalSha1": "33a587257d88fa4c7a4bdf653e6b91ee0b7087dd",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Holmium%28III%29_oxide.jpg/960px-Holmium%28III%29_oxide.jpg",
+    "inputSha256": "6e7734706c22b27bad6185dbe39c0a78cb5947775dcdbb42bb5eefa0635e61b7",
+    "webpSha256": "87b0466bbeb90850a095d23208351ee6ece34df620fc4884f0562cf73a26a983"
+  },
+  {
+    "z": 68,
+    "originalSha1": "251fdd7fae9a75c2272edee7966fdba620884d0a",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Erbium-2.jpg/960px-Erbium-2.jpg",
+    "inputSha256": "9185ae2becb5b693b3b7f71f521810d579dac85e71856c311227498fe10db517",
+    "webpSha256": "dddc8c929bdcadb3ffadace390ac67ec1c8b8cff4c347c9f4764d86f2f14b146"
+  },
+  {
+    "z": 69,
+    "originalSha1": "72806db88c00f7027e16bf303fd0ede413780625",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Thulium-2.jpg/960px-Thulium-2.jpg",
+    "inputSha256": "7b9bc7b729ff9bd86c0f64615dcbc1bf0fc74c222c49de1f8091592e6524c9e3",
+    "webpSha256": "9435aac46f1cc15064f82a8a4dbdcda26eeb2b60a9bc880e00bf24e6e78c32d9"
+  },
+  {
+    "z": 70,
+    "originalSha1": "f1b95022dcdf2131fc39fdd7084dc0cb5c4d7f70",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Ytterbium-3.jpg",
+    "inputSha256": "b717ad6baaa4d2d7423dc24c8bd2eafc5fc23f2451bc16a33b288f7b8432d50d",
+    "webpSha256": "7d93d45ad7af1872b8a4d71e95dac137b3061ce88ead05352559dfc2ff32954f"
+  },
+  {
+    "z": 71,
+    "originalSha1": "53ed024ed69e6e815a6fff30645b0b546f46bd37",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Lutetium.jpg",
+    "inputSha256": "67beadc103fc83efcb40a89242679751d044a505dca63cfe001143a2d9447f3c",
+    "webpSha256": "62fb8d7122b3ac5861f07284bcfb3f6639626c4401ffe509794088c65177cec9"
+  },
+  {
+    "z": 72,
+    "originalSha1": "b02f936a98a4710cc5e1d23b0642b10d1c75cdce",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Hafnium_%2872_Hf%29.jpg/960px-Hafnium_%2872_Hf%29.jpg",
+    "inputSha256": "f9a8f92e72a40b2cbbb1b76f99ccc5686604f792c90d88ec6f7a8c62aa8937cb",
+    "webpSha256": "f6277430d9be9946dea5605dda0ee88fabc6eebddae49c4cd1ec5839d924bdac"
+  },
+  {
+    "z": 73,
+    "originalSha1": "70ab76434322cc9ed739a0a7e3233bc186a3a406",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/61/Tantalum.jpg",
+    "inputSha256": "f7ac1a89c5df4646e0d542c2d8be795e323052e99c1762e93daa409e4b4e3f51",
+    "webpSha256": "41f7ded385ea73405ca8455f96f14ae18ca854637f8870e43ebddc33143b8857"
+  },
+  {
+    "z": 74,
+    "originalSha1": "ae0380f9934da22a2ecafca2f2fca8c1e5de02cd",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Tungsten_filament_in_an_incandescent_light.JPG/960px-Tungsten_filament_in_an_incandescent_light.JPG",
+    "inputSha256": "47c7de7d83fce5afe383537f765caec9bab49b4e66c8dcf0dfa72309c9b34aec",
+    "webpSha256": "31a851f2349eb01fec2846d49cc4a63e55ebfbd913c746144e2710e067e8e27c"
+  },
+  {
+    "z": 75,
+    "originalSha1": "b18012fd17a38b98d0de3e96e8cbf2e8c7972d18",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Pure_rhenium_bead%2C_arc_melted%2C_21_grams._Original_size_in_cm_-_1.5_x_1.7.jpg",
+    "inputSha256": "fcf32e71909591a09d7ebe52a4f7344a47e66bc2c271ca2bdaee506ccde50c34",
+    "webpSha256": "5deb3a913e5eecd2c04c0e279a3dc01cc9054d6b31c91a720c695bf35ccbf022"
+  },
+  {
+    "z": 76,
+    "originalSha1": "ef5bdb6a220886fc1cf71d2960eb873c9c1bb33c",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Osmium_microstructure.jpg/960px-Osmium_microstructure.jpg",
+    "inputSha256": "b4e9b9bd87132ca5ae6b703b27d32657679bb5dd404b7e2ca64bc8cd13b910f6",
+    "webpSha256": "bffdfa080b94ce6c64d515fe51a24193888671c74850e2699c21585751ab9801"
+  },
+  {
+    "z": 77,
+    "originalSha1": "d838e392a32f20f966bc3e3c93fa45c15c43feee",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Iridium-2.jpg",
+    "inputSha256": "4a6cc9c644ed79012c74d52b54d03c01ee77565419953833bb7b3cd24e4f85ff",
+    "webpSha256": "bc23f5245dfd932e36ad5f5a11ab713f178d22349e3d479081f10b65586a9d00"
+  },
+  {
+    "z": 78,
+    "originalSha1": "b63014029cec5dfe53a53e6f4ad005251e8eab7c",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Platinum_crystals.jpg/960px-Platinum_crystals.jpg",
+    "inputSha256": "f5e3f9292b1e6d9a4c7307673349ab4d3c5f2abadc24f527dfb29a538ff9f102",
+    "webpSha256": "21c0b4aa03265b7f3703ccaee1c9382ea7c1a842752cec77aab634106e02f54d"
+  },
+  {
+    "z": 79,
+    "originalSha1": "124afd3c14c01fd686308d1c2c56f409fe9e4749",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Gold_nugget_%28Australia%29_4_%2816848647509%29.jpg/960px-Gold_nugget_%28Australia%29_4_%2816848647509%29.jpg",
+    "inputSha256": "6ba8f72c797752dfeee779ad8378e7d0737faf6a99676c178f1d10aa9e0e743a",
+    "webpSha256": "c995fc830679a12d0257f3f7ae11c2bb28d8e045ef6f1a2c9b0f727114822c64"
+  },
+  {
+    "z": 80,
+    "originalSha1": "4a0c29f097efb5a933a8a7baf5e3c1a499a162e2",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Drops_of_Mercury.jpg/960px-Drops_of_Mercury.jpg",
+    "inputSha256": "6f3e33885b7299bed23a17cf26bd2e6c74a12b32698d81a971d7737100bf9fd2",
+    "webpSha256": "af52ab24c33339c48427479eca23fa4e9bd8b28e5ab8544a69720ef6c01f648f"
+  },
+  {
+    "z": 81,
+    "originalSha1": "bfafbb9e4abc3db00c561c2d2414d45d09156e67",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/55/Thallium_%2881_Tl%29.jpg",
+    "inputSha256": "230396875ebae2dfbfe62d1d2b7e26d55de16af485b075cef2e6677a805b9dba",
+    "webpSha256": "512fac48192fb9157d787c4d1db8cba58bbe42b64c8f4e0fb0741bdf6dc9e2b8"
+  },
+  {
+    "z": 82,
+    "originalSha1": "6622e552140af2d2d9607800b2a0d97e2f487177",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Lead-2.jpg/960px-Lead-2.jpg",
+    "inputSha256": "9178848b638b3dc76579e74633d0ce97209d06d368918a35e891b3bf91a01f6e",
+    "webpSha256": "a65d91ef673d570cf919db19e6a6a37c218d84bbaed1b6e179f489b9d621a1ab"
+  },
+  {
+    "z": 83,
+    "originalSha1": "1f2e5ec92a70d85f1612098fab34f179c64a2936",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Bismuth_Crystals.JPG/960px-Bismuth_Crystals.JPG",
+    "inputSha256": "c73f9ba9cee467d47f70da44e501dc91f1a91a2f2cf7cca40c6f7463ec68bdcf",
+    "webpSha256": "b8714596d5410a36677d81a849164e492bc8b535603d3f8e5997fb89c09c79b9"
+  },
+  {
+    "z": 84,
+    "originalSha1": "dd944ab0b27b0db4418f9f43f5c60752f305fb78",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Polonium_on_brass_sheet.jpg/960px-Polonium_on_brass_sheet.jpg",
+    "inputSha256": "67bbe3295cc26a94f2f89d8a8438bef0c163643320ac7fed314ddb0c6e758003",
+    "webpSha256": "eb47462cb2849fc82267f8e939af943bd29ad743e48c191b5938a16552e10038"
+  },
+  {
+    "z": 85,
+    "originalSha1": "75b30e53650ce31c4a9e4a2047e73c64a1e63351",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Astatine-211_in_bismuth_target.jpg/960px-Astatine-211_in_bismuth_target.jpg",
+    "inputSha256": "f4cb5a8cae1972195a02a8b9f1fc0990370ac509ca4aa7231034e5f6426c4694",
+    "webpSha256": "c63e69dd845b8e189dd6ee8cfaabfee9745a3989ae1154882b9169e29ac35678"
+  },
+  {
+    "z": 86,
+    "originalSha1": "49c86ed84fee8884e920f7bd17edcd2fff6bc9d2",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Radon_detector.jpg/960px-Radon_detector.jpg",
+    "inputSha256": "669874ab9ae03c9868e6ddfea0d2cd3b6de3ff0eeee4cc24af1247b5227d4bf3",
+    "webpSha256": "5499687e2389bb2093e17772c777f375584ba55f6f8b3fd1de8fa1ab31340115"
+  },
+  {
+    "z": 87,
+    "originalSha1": "3f42181e38208c6842986e019ace385dff307029",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Cold_atoms_experiment_04.JPG/960px-Cold_atoms_experiment_04.JPG",
+    "inputSha256": "54f3902f73e02dd9a44b324553d9efba18e8289060a7e82c71287f16304f0273",
+    "webpSha256": "025a72259560825b65f2917b54b300a1317aab4d83ead6f660e0ed8665913055"
+  },
+  {
+    "z": 88,
+    "originalSha1": "c2326364dd5a95bb5e5bc1c86d842235213608d7",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/WWI_German_altimeter_radium_painted.jpg/960px-WWI_German_altimeter_radium_painted.jpg",
+    "inputSha256": "ec0b0235e692e1b04821e05125a97ab69c9fa1d446e3d02f7139c18d68ebc06d",
+    "webpSha256": "33faf28d1b9a47f7057182b11398a993f4698c1f0c1ac5d17689bbf849bcec14"
+  },
+  {
+    "z": 89,
+    "originalSha1": "deeaaa0fcb431d6826e5d60bfca4b72ffe06b9c2",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Actinium_sample_%2831481701837%29.png/960px-Actinium_sample_%2831481701837%29.png",
+    "inputSha256": "fa2b7d4850ffd39021f6c4a969bb86403889b2b1ddb402d6c26b5aa7267255f5",
+    "webpSha256": "1b33642e49eb106238045e1c3394562745a7f36f04d6c4505e47bd3b97d6b668"
+  },
+  {
+    "z": 90,
+    "originalSha1": "9995eae7998919a05477eb5f3154850becb24ce0",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Thorium-1.jpg",
+    "inputSha256": "572375844c70c457f00a6619d454bb826d84b156502bd5608c65b430ed4843b0",
+    "webpSha256": "a7de9c084f8daa2c936d35d603350cbc3aaba0816818c3ea1ddfa8db8507d4d2"
+  },
+  {
+    "z": 91,
+    "originalSha1": "9cdaf7fd44f411f22a44a9a360221b491576fb12",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Protactinium-233.jpg/960px-Protactinium-233.jpg",
+    "inputSha256": "a6e46deb1b9baf04cb75db3748ec8e7b9db07241f52dd432ef939771feabad7e",
+    "webpSha256": "7d875d6783fb3961cc37979a65c7d2129f0c0f4b8f8d6463a55393999c6a240e"
+  },
+  {
+    "z": 92,
+    "originalSha1": "c1fc996718a05e99731f8f7224cd677fb4126fcd",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Ames_Process_uranium_biscuit.jpg/960px-Ames_Process_uranium_biscuit.jpg",
+    "inputSha256": "f640aadc667253de95fe6477a5a15a12d21767e40fd8dd3a9d225e3a94f299fa",
+    "webpSha256": "cc6e8fb3a69336a458ebf8949a533c8c8d514e3ddc06f67087b0f07f1cd1a94b"
+  },
+  {
+    "z": 93,
+    "originalSha1": "c6426151d9f49702e4f7ca5f93d1dc1f47d938d5",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Np_ox_st.jpg",
+    "inputSha256": "6ae28bf5bd5bac6e1641e88e156f71aa155e5c912b012b6428ea8989c0e8965b",
+    "webpSha256": "9da2eb9c85dfa902bdef4d2ea6c171f7d36c0810c92c5cab45dfdfec555261f3"
+  },
+  {
+    "z": 94,
+    "originalSha1": "16a2b2f7fdb2066884e9f855722fe4ada098a037",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Plutonium_pellet.jpg/960px-Plutonium_pellet.jpg",
+    "inputSha256": "7cd825fb5b6b7e4f8e0dad73f8f56565fca379649b25ef64899cf14a68d9f058",
+    "webpSha256": "fdff9d90812488a3758fe4a225b5dbdb96ebb299dce321169ef0d22ce876862b"
+  },
+  {
+    "z": 95,
+    "originalSha1": "70a5d53b137821d3480514005ecc3a8071429d99",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Americium_microscope.jpg/960px-Americium_microscope.jpg",
+    "inputSha256": "dd27fd2a454c702c29a7aa6fa110531adbf212c40726b68062ba58f11531251e",
+    "webpSha256": "0bb06a30041515404419e11a949035aa2c3ebf6afcaf0d70187f9805c7c7c090"
+  },
+  {
+    "z": 96,
+    "originalSha1": "d60640517f8319d443e98ac5759c7e0d0a6506fe",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/7/70/Curium-248.png",
+    "inputSha256": "374e63444ed2ba8aba478fd6a920078d095465911ec680a363b93028f528a56f",
+    "webpSha256": "e7308f841aade9478293bc9e73fb590e573515c987686fa2af861793e9aad5c6"
+  },
+  {
+    "z": 97,
+    "originalSha1": "e87fac8daee55d8d20fba7d32799188a1d8050ea",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Berkelium_metal.jpg",
+    "inputSha256": "23813c75ee3da51916d78bf76480b75a38385cdb892af96846185eccb4ced23d",
+    "webpSha256": "01757d8fcda681926728c8e40adcf56a3dab7c51265474ed87d3d3e0c96d67c0"
+  },
+  {
+    "z": 98,
+    "originalSha1": "2deb4df2589b4885f98ded2d6a360ed25a4f5a32",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/e/e7/CfShield.JPG",
+    "inputSha256": "8f63657ea311e09db1bb500dd40a65f8833d38d7b52038571471347737762562",
+    "webpSha256": "6ad92e4ce288aa0b8a3d99619ac5a75b7efcf14682d383ea1b9f750822a0a4b1"
+  },
+  {
+    "z": 99,
+    "originalSha1": "c717dd30f304415e608af06ef9a297e79c246a47",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/5/55/Einsteinium.jpg",
+    "inputSha256": "d3471f8a8b282f203f876f290ce97fad6f2004ae9ce16cfdb52e8a16d4ba4d25",
+    "webpSha256": "6d3287bd5dc50a688f81709477b8b1a068c9687f8269d1bbd5ac7e35af11fe84"
+  },
+  {
+    "z": 100,
+    "originalSha1": "2c762d72deb5d6c9c513577b99d9b90b0f9ee56d",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Fermium-Ytterbium_Alloy.jpg",
+    "inputSha256": "f8504d9bbb8521c595764407458b0d1e5afba69cc8a4be4e52dbb8a0e7806a09",
+    "webpSha256": "408ec7633345ceb9f522430f0ed20a6b46ecb40c70b1c011774a0e42b48e80cc"
+  },
+  {
+    "z": 101,
+    "originalSha1": "f8aa3bd30c640f4d9794090a3bfaf8a5e0f85149",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Berkeley_60-inch_cyclotron.jpg/960px-Berkeley_60-inch_cyclotron.jpg",
+    "inputSha256": "bee61d2e6f1f43872e32e83fcf1b7c1a9655a913ccb5aadba7d25f01919870a9",
+    "webpSha256": "ea192cb50612691221051a79f577ef3dbfc8ce16f925b103529de32664c42acf"
+  },
+  {
+    "z": 102,
+    "originalSha1": "713695fdaf007ada53504a2ace11b312d9a69312",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Part_of_UNILAC_GSI.jpg/960px-Part_of_UNILAC_GSI.jpg",
+    "inputSha256": "d27f578b502770ca7a833deebc693cf884bed9e0379e4a9d80d9ede236758273",
+    "webpSha256": "7a507b9fe710a7bd167c8b32c3f0488f1bc5a2a06b4b82cffa4ae5205d964345"
+  },
+  {
+    "z": 103,
+    "originalSha1": "e36806a6c0de1b4ee19b3459bc8e4ea225b9c16c",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/b/b1/96904536.thumb3.jpeg",
+    "inputSha256": "e8cca668a0f1b93a61864bb012c015c4596e5d75ca45a7778cdc171e4736ffeb",
+    "webpSha256": "7064cd36e3f05537a64d2fa2ad9ca67976e98d6cfe3968f1a469624e1ab27f9d"
+  },
+  {
+    "z": 104,
+    "originalSha1": "5eed308168ac45120788eb292bfe9de4d974e47d",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/9/93/Californium.jpg",
+    "inputSha256": "0f1cd52f0c21add99c1ebccab0a76c2d13602940df4743e9aaf2761a0dcda390",
+    "webpSha256": "2363bb1d436f2ca207812248f4272548eb0781667232fec5c5d9659b6b9f6f9a"
+  },
+  {
+    "z": 105,
+    "originalSha1": "927a60d9a8d295219a5cb459abac193132dab7dd",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/%D0%94%D0%B8%D0%BF%D0%BB%D0%BE%D0%BC_%D0%BD%D0%B0_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5_105_%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0.jpg/960px-%D0%94%D0%B8%D0%BF%D0%BB%D0%BE%D0%BC_%D0%BD%D0%B0_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5_105_%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0.jpg",
+    "inputSha256": "c6f03907e1af10a55eaebe8b263d4bd54f913754617c26d92871ae5d732f72f7",
+    "webpSha256": "62b77533dd8cbf3dd1c115dd36ab7a7d4b37c4b810452e18c6bedf59fcac956f"
+  },
+  {
+    "z": 106,
+    "originalSha1": "b1cfd17b0a1e11755eb77d04f6ae407597dad806",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Seaborg_in_lab_-_restoration.jpg/960px-Seaborg_in_lab_-_restoration.jpg",
+    "inputSha256": "645c77429a2940d3795350bc44cf5db1e800caf43e2c02d610f072b4214b0896",
+    "webpSha256": "8433739b4b852c292e8ade52f14ba293dc6c6cd7e5f32e42453834d6037eeecb"
+  },
+  {
+    "z": 107,
+    "originalSha1": "da2fc21d840e67db7ae4885e74249e8bfc525ef0",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/GSI-Darmstadt-S%C3%BCdbau.jpg/960px-GSI-Darmstadt-S%C3%BCdbau.jpg",
+    "inputSha256": "2bdeb0bd1959624d07fc7154fb3a6b029086961db8b8ea63cfb7c97ddcce90d7",
+    "webpSha256": "f3813b29410c731964349b591d651529599b788c22a988b91c8194842e2f15cd"
+  },
+  {
+    "z": 108,
+    "originalSha1": "26e28e811c0f36367ae9884aa20216ff54f3583a",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/GSI%2C_Darmstadt%2C_Juli_2015_%284%29.JPG/960px-GSI%2C_Darmstadt%2C_Juli_2015_%284%29.JPG",
+    "inputSha256": "d44109b5b37242bbf5f1c8f0444279f9d2fb25a069e1eee59ce1beec2d11d7b5",
+    "webpSha256": "469583c40c29052c1b392312c10417c852a4e1168d96f56152ffbde7723db32b"
+  },
+  {
+    "z": 109,
+    "originalSha1": "609ae120ce9dc731f6b745137705befcc34201fc",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Particle_detector_in_revision.jpg/960px-Particle_detector_in_revision.jpg",
+    "inputSha256": "ecee9c53ce67fb17d51346597864ba88a62b81195cc4fdd04c8f34b5e2d524f9",
+    "webpSha256": "9e0a7084d9b8ac139daa2a8da8c9014c3ee06c5a490f818a18b4632508087b34"
+  },
+  {
+    "z": 110,
+    "originalSha1": "0028c80dcf884d194338c0a794b8b8823617d2b4",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/ESR01.jpg/960px-ESR01.jpg",
+    "inputSha256": "a5cec725996a2210859af2ceea089cbb092d267986def22e4090dd669abaa199",
+    "webpSha256": "e743ca5477fdceef6deb55790d8ba9e530a403de21fa0d4d280ed0eee19f49fc"
+  },
+  {
+    "z": 111,
+    "originalSha1": "40262a23aff9396492ffa6fd3143fe000625699e",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Backdrop_for_presentation_of_R%C3%B6ntgenium%2C_element_111%2C_at_GSI_Darmstadt.JPG/960px-Backdrop_for_presentation_of_R%C3%B6ntgenium%2C_element_111%2C_at_GSI_Darmstadt.JPG",
+    "inputSha256": "a3a1019988d9c4b7349170d5944a0545f659f00bf4523944c04e6a0dd7dc2965",
+    "webpSha256": "0a0e39a79ea24c7a35521b4656a21864b11da9cb200092df7c2aa4a3ddcd5fa9"
+  },
+  {
+    "z": 112,
+    "originalSha1": "e3cbe01a364bb58c27eea52f29322b89b85a8064",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Lonely_magnet.jpg/960px-Lonely_magnet.jpg",
+    "inputSha256": "f90c1c354934898ede7b664b87253c8452c1a692df02c0f39862c6f37807364d",
+    "webpSha256": "7b8981bc4ad83da0745f23cb62811edcc25ae9d6c2c1408508862520b3edd2ac"
+  },
+  {
+    "z": 113,
+    "originalSha1": "89d2d2e8065fa3fb1bea0d2461be92b126b15553",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/At_Tokyo_2024_135.jpg/960px-At_Tokyo_2024_135.jpg",
+    "inputSha256": "86e7d6e6fe6b2fe1c856dcc2715d16d2c56252a0ab0f3864956735e220cfa8a3",
+    "webpSha256": "18b4a5c52bb4d55f9a727b54fc908709805d4c7738e38141b680a3cba5938401"
+  },
+  {
+    "z": 114,
+    "originalSha1": "d54365d7505054aa44967aee19ed5d126f0e790f",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/SCIENCE_%2854934885834%29.jpg/960px-SCIENCE_%2854934885834%29.jpg",
+    "inputSha256": "8850ef7b69a3d016c347fb09e3beab26ffaa7211c66d3b4f2f799fa1edb85888",
+    "webpSha256": "96f57def0f2fe978e4294a905053994acafd15f89d3b32ee18c383c6a40f76b0"
+  },
+  {
+    "z": 115,
+    "originalSha1": "c9c4f11a53b2302ea3238ee6ddbd79b085539558",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/SCIENCE_%2854934885839%29.jpg/960px-SCIENCE_%2854934885839%29.jpg",
+    "inputSha256": "3d71384cedf813bcafc7dd278ef3e179126dc63fc73d320e64187b22f0458d00",
+    "webpSha256": "cdb6fc0ef6b4179719164b247694b93080cf1a820c822c6127a93f38978a5877"
+  },
+  {
+    "z": 116,
+    "originalSha1": "0723a415a847fc058c4217821b416e9f09c65232",
+    "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/SCIENCE_%2854934948025%29.jpg/960px-SCIENCE_%2854934948025%29.jpg",
+    "inputSha256": "d8865e69f33ddbf25d711c155c7712511741d874223db370d0a3e78d112a3e2f",
+    "webpSha256": "40eb9cba87918e1979d890e33036d530aee1f0f2ed204c6d9d70a12e9d46c57c"
+  },
+  {
+    "z": 117,
+    "originalSha1": "57e12b5e393f04db5c8fc5fb76dc3d2b282b6e32",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Berkelium.jpg",
+    "inputSha256": "4173ea7c4da1f4a4255b8d0b059b720678ef16ca59ea19d1708cae18959cd7f8",
+    "webpSha256": "02e12078d1cc594b97882f52d3a6d7fb31e630710f62de9061cc0bcc895d0064"
+  },
+  {
+    "z": 118,
+    "originalSha1": "3fd22ebbe614ef3492db0e8bfef6aa5017a76019",
+    "download": "https://upload.wikimedia.org/wikipedia/commons/6/64/RIAN_archive_110291_Kozulin_checking_the_experiment_readiness_of_the_supersensitive_analyzer.jpg",
+    "inputSha256": "0d6382e8e7f879b79e957363317aed76d367003fdc2c0d751c4fe04ecc5436ea",
+    "webpSha256": "fce78cc5d4396bbcbb6ea8b1eed46e203602b8ae3e6210b8cf326b9c24f64a24"
+  }
+]

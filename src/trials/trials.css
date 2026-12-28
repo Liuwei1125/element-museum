@@ -1,0 +1,442 @@
+#vision-test {
+  color: var(--accent);
+}
+@media (max-width: 1300px) {
+  header nav #vision-test span {
+    display: none;
+  }
+}
+@media (max-width: 405px) {
+  header nav > button,
+  header .search {
+    width: 29px;
+  }
+}
+@media (max-width: 355px) {
+  header .brand span {
+    display: none;
+  }
+}
+#trials {
+  width: min(940px, 94vw);
+  max-height: 94dvh;
+  height: fit-content;
+  margin: auto;
+  inset: 0;
+  padding: clamp(18px, 3vw, 34px);
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #10151e;
+  color: var(--light);
+  box-shadow: 0 22px 96px #0008;
+}
+#trials[open] {
+  display: block;
+  animation: plate-open 0.2s ease-out;
+}
+#trials::backdrop {
+  background: #03060ab8;
+  backdrop-filter: blur(9px);
+}
+[data-theme='light'] #trials {
+  background: white;
+}
+#trials small {
+  font: 11px/1.4 var(--mono);
+  letter-spacing: 1.5px;
+  color: var(--accent);
+}
+.trial-head,
+.trial-transport,
+.trial-foot,
+.trial-choice,
+.trial-pair,
+.trial-cues {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.trial-head {
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+.trial-head button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--edge);
+  border-radius: 100%;
+}
+#trial-title {
+  font-size: clamp(21px, 2.2vw, 30px);
+  font-weight: 550;
+  letter-spacing: 0;
+  margin-top: 6px;
+  outline: none;
+}
+#trials p,
+.trial-log,
+.trial-stats {
+  color: var(--quiet);
+  line-height: 1.65;
+  font-size: 14px;
+}
+.trial-guide {
+  margin: 12px 0 2px;
+}
+.trial-modes {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 24px 0;
+}
+.trial-modes button {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  align-items: flex-start;
+  padding: 20px;
+  justify-content: end;
+  height: clamp(202px, 28vw, 295px);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.trial-modes img,
+.trial-modes button:after {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.trial-modes button:after {
+  content: '';
+  background: linear-gradient(#02071466, transparent 32%, #02081689 62%, #030716f5);
+}
+.trial-modes img {
+  transition: transform 0.65s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trial-modes button:hover img {
+    transform: scale(1.09);
+  }
+}
+.trial-modes :is(small, span, strong) {
+  position: relative;
+  color: white;
+  z-index: 1;
+}
+#trials .trial-modes small {
+  margin-bottom: auto;
+  color: white;
+  text-shadow: 0 1px 6px #000;
+}
+.trial-modes strong {
+  font-weight: 550;
+  font-size: 21px;
+}
+.trial-modes span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 13px;
+  color: #dee4f0;
+}
+.trial-foot button,
+.trial-choice button,
+.trial-pair button,
+.trial-cues button,
+.trial-transport button,
+.trial-image button {
+  border-radius: 10px;
+  font-size: 14px;
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid var(--edge);
+}
+.trial-foot button:hover,
+.trial-choice button:hover,
+.trial-cues button:hover,
+.trial-log button:hover,
+.trial-pair button:hover {
+  background: var(--control-hover);
+}
+#trials .primary-trial,
+#trials button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: transparent;
+}
+.trial-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.52fr) minmax(294px, 1fr);
+  gap: clamp(15px, 2.2vw, 34px);
+  margin-top: 22px;
+  align-items: center;
+}
+.trial-frame {
+  background: #070a10;
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  color: #fff;
+}
+.trial-image {
+  position: relative;
+  cursor: crosshair;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  width: 100%;
+}
+.trial-image :is(canvas, video) {
+  width: 100%;
+  display: block;
+  object-fit: contain;
+}
+.trial-image[data-kind='macro'] {
+  max-width: min(480px, 54dvh);
+}
+.trial-image video {
+  aspect-ratio: 336/216;
+}
+.trial-image i {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow:
+    0 0 0 1px #171412,
+    inset 0 0 0 1px #171412;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.trial-transport {
+  flex-wrap: nowrap;
+  padding: 6px 14px;
+  width: 100%;
+}
+.trial-transport button {
+  border: none;
+  padding: 0 8px;
+}
+.trial-transport output {
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+.trial-transport input {
+  accent-color: #bbb0fa;
+  flex: 1;
+  min-width: 64px;
+}
+.trial-sidebar h3 {
+  font-size: 20px;
+  margin: 8px 0 12px;
+  font-weight: 550;
+}
+.trial-cues {
+  margin: 18px 0 14px;
+  gap: 8px;
+}
+.trial-cues button,
+.trial-pair button {
+  font-size: 13px;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 24px;
+  color: var(--quiet);
+}
+.trial-note {
+  border: 1px solid var(--edge);
+  background: var(--control-hover);
+  padding: 11px;
+  border-radius: 9px;
+  width: 100%;
+}
+.trial-note::placeholder {
+  color: var(--quiet);
+}
+.trial-choice {
+  margin-top: 21px;
+  gap: 8px;
+}
+.trial-choice button {
+  flex: 1;
+  padding: 0 10px;
+}
+.trial-choice button:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.trial-pair {
+  margin-bottom: 14px;
+}
+#trials .trial-credit {
+  font-size: 12px;
+  margin-top: 10px;
+}
+#trials a {
+  color: var(--accent);
+}
+.trial-stats {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+.trial-stats li,
+.trial-log button {
+  width: 100%;
+  padding: 13px 0;
+  display: grid;
+  align-items: center;
+  justify-content: initial;
+  grid-template-columns: 1fr 1.3fr 1.2fr;
+  gap: 10px;
+  text-align: left;
+  white-space: normal;
+  border-bottom: 1px solid var(--edge);
+}
+.trial-stats li b,
+.trial-log button b {
+  color: var(--light);
+}
+.trial-log {
+  margin-top: 18px;
+}
+.trial-log button {
+  grid-template-columns: 1fr 1fr auto;
+}
+.trial-log span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #trials {
+    width: min(540px, 96vw);
+    padding: 17px;
+    max-height: 96dvh;
+    border-radius: 16px;
+  }
+  .trial-modes,
+  .trial-work {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .trial-modes button {
+    height: clamp(95px, 15dvh, 138px);
+    padding: 14px;
+    gap: 5px;
+  }
+  .trial-modes button:after {
+    background: linear-gradient(95deg, #020610db, transparent 92%);
+  }
+  .trial-modes strong {
+    font-size: 18px;
+  }
+  .trial-foot {
+    gap: 7px;
+  }
+  .trial-foot button {
+    font-size: 13px;
+    padding: 0 11px;
+  }
+  .trial-image[data-kind='macro'] {
+    max-width: min(100%, 38dvh);
+  }
+  .trial-cues {
+    margin: 10px 0;
+    gap: 6px;
+  }
+  .trial-cues button {
+    min-height: 33px;
+    padding: 0 11px;
+  }
+  .trial-choice {
+    margin-top: 12px;
+  }
+  #trials p,
+  .trial-log,
+  .trial-stats {
+    font-size: 13px;
+  }
+  .trial-stats li,
+  .trial-log button {
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  .trial-stats li span:last-child,
+  .trial-log button span {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .trial-note {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  header .search:not(:focus-within) {
+    flex-shrink: 0;
+    min-width: 28px;
+  }
+}
+@media (max-width: 458px) {
+  header .bar {
+    gap: 1px;
+  }
+  header nav {
+    gap: 0;
+  }
+  header .brand {
+    letter-spacing: 0.45px;
+    gap: 4px;
+    font-size: 14px;
+  }
+  header .brand small {
+    letter-spacing: 1px;
+  }
+  header .brand img {
+    width: 23px;
+  }
+  :root:lang(en) header .brand span {
+    font-size: 13px;
+  }
+  header .preferences #language svg {
+    display: none;
+  }
+  header .preferences button {
+    min-width: 28px;
+    padding-inline: 4px;
+  }
+  header nav > button,
+  header .search {
+    width: 30px;
+  }
+}
+@media (max-width: 355px) {
+  :root:lang(en) header .brand img {
+    display: block;
+    width: 25px;
+    height: 30px;
+  }
+}
+@media (min-width: 1181px) and (max-width: 1340px) {
+  :root:lang(en) header .search kbd {
+    display: none;
+  }
+}
+#trials .trial-covers {
+  display: inline-block;
+  margin-top: 7px;
+  font-size: 12px;
+  color: var(--quiet);
+}
+#trials .trial-covers summary {
+  cursor: pointer;
+}

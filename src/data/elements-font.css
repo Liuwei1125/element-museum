@@ -1,0 +1,9 @@
+/* 本地补齐 104–118 号元素的中文名。见 public/elements-font-OFL.txt。 */
+@font-face {
+  font-family: 'Element Glyphs';
+  src: url('./elements-glyphs.woff2') format('woff2');
+  font-display: swap;
+  unicode-range:
+    U+9546, U+9FCF, U+9FD4, U+9FEB, U+9FEC, U+9FED, U+2B4E7, U+2B7F7, U+2B7FC, U+2CB2D, U+2CB3B, U+2CB4A,
+    U+2CB5B, U+2CB73, U+2CB76;
+}

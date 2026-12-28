@@ -1,0 +1,85 @@
+元素博物馆 · 实录音效来源
+
+本馆选用真实的环境录音作为拟音素材。声源经截取、合并为单声道、高通降噪、淡入淡出、峰值调整和 MP3 转码。播放器在不同展项中改变音量、时间、方位及音色。声音仅帮助观察，不是相应化学实验的同步原声，无法据此推算现场响度。
+
+PD 表示录音作者经 PDSounds.org 将作品贡献给公有领域，由 Fæ 转存至 Wikimedia Commons，原始记录编号列于各条。CC0 表示作者采用 CC0 1.0 公有领域贡献声明。下列链接指向每份素材的独立说明及授权页面。时间均为原文件中的秒数。
+
+CC0 1.0   https://creativecommons.org/publicdomain/zero/1.0/
+
+fire.mp3 · 营火噼啪 · 5.765–10.765 s
+Fire Crackle.wav · Dma62 · CC0 1.0
+https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav
+
+splash.mp3 · 物体落水的水花 · 37.525–39.125 s
+Bathtub water splashes.ogg · gradha · PD · PDSounds 775
+https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg
+
+bubbles.mp3 · 水下冒泡 · 31.800–35.800 s
+Water bubbles chortling.ogg · stephan · PD · PDSounds 397
+https://commons.wikimedia.org/wiki/File:Water_bubbles_chortling.ogg
+
+pour.mp3 · 水注入杯 · 6.500–9.500 s
+Boiling water being poured into a mug for tea.ogg · cori · PD · PDSounds 508
+https://commons.wikimedia.org/wiki/File:Boiling_water_being_poured_into_a_mug_for_tea.ogg
+
+steam.mp3 · 热石上水的汽化 · 0.102–4.102 s
+Water vaporizing on hot stones.ogg · natalie · PD · PDSounds 217
+https://commons.wikimedia.org/wiki/File:Water_vaporizing_on_hot_stones.ogg
+
+fireworks.mp3 · 远处烟花 · 20.444–24.444 s
+Fireworks in distance 3.ogg · ezwa · PD · PDSounds 711
+https://commons.wikimedia.org/wiki/File:Fireworks_in_distance_3.ogg
+
+lighter.mp3 · 打火器的击发和气流 · 0.118–1.318 s
+Cheap cigarette lighter.ogg · stephan · PD · PDSounds 233
+https://commons.wikimedia.org/wiki/File:Cheap_cigarette_lighter.ogg
+
+switch.mp3 · 手电筒开关 · 0.133–1.133 s
+Dipswitch on off.ogg · stephan · PD · PDSounds 87
+https://commons.wikimedia.org/wiki/File:Dipswitch_on_off.ogg
+
+glass.mp3 · 轻敲盛水玻璃杯 · 10.759–12.359 s
+Binging glass.ogg · hugh · PD · PDSounds 548
+https://commons.wikimedia.org/wiki/File:Binging_glass.ogg
+
+knob.mp3 · 金属旋钮 · 2.800–4.000 s
+Metal rotary knob.ogg · stephan · PD · PDSounds 172
+https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg
+
+metal.mp3 · 炉门弹开的金属撞响 · 0.043–1.043 s
+Metal box springs open.ogg · stephan · PD · PDSounds 173
+https://commons.wikimedia.org/wiki/File:Metal_box_springs_open.ogg
+
+buzz.mp3 · 充电器的电气嗡鸣 · 0.650–4.650 s
+Aggressive electric buzzing.ogg · stephan · PD · PDSounds 93
+https://commons.wikimedia.org/wiki/File:Aggressive_electric_buzzing.ogg
+
+motor.mp3 · 压缩机电机 · 0.102–3.402 s
+Compressor motor.ogg · stephan · PD · PDSounds 63
+https://commons.wikimedia.org/wiki/File:Compressor_motor.ogg
+
+sizzle.mp3 · 干草燃烧细密的爆裂声 · 0.025–4.025 s
+Dry grass burning in open fireplace.ogg · ezwa · PD · PDSounds 303
+https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg
+
+sloshing.mp3 · 瓶中水晃动 · 1.000–3.000 s
+Water sloshing in a small bottle.ogg · tamanders · PD · PDSounds 248
+https://commons.wikimedia.org/wiki/File:Water_sloshing_in_a_small_bottle.ogg
+
+vent.mp3 · 拧开带压瓶盖的气流 · 0.116–1.116 s
+Zzrrrp sizzle.ogg · stephan · PD · PDSounds 383
+https://commons.wikimedia.org/wiki/File:Zzrrrp_sizzle.ogg
+
+drip.mp3 · 细水流喷入水中 · 0.027–1.227 s
+Emptying syringe in water slow.ogg · ezwa · PD · PDSounds 144
+https://commons.wikimedia.org/wiki/File:Emptying_syringe_in_water_slow.ogg
+
+以下两段来自伍珀塔尔大学的同实验影片，截取、调节增益、转单声道并压缩，改编片段沿用 CC BY-SA 4.0。https://creativecommons.org/licenses/by-sa/4.0/
+
+k-water.mp3 · 钾触水与滑移声 · 286.96–290.51 s
+Alkalimetalle · Ingrid Reisewitz-Swertz, Dr. Nico Meuter, Prof. Dr. C. Bohrmann-Linde, Bergische Universität Wuppertal 2020 · CC BY-SA 4.0
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/reaktion-mit-wasser-lithium-natrium-und-kalium/
+
+mg-room.mp3 · 镁带燃烧时的操作与环境声 · 129.60–135.40 s
+Erdalkalimetallversuche · Ingrid Reisewitz-Swertz, Dr. Nico Meuter, Bergische Universität Wuppertal 2019 · CC BY-SA 4.0
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/erdalkalimetallversuche-calcium-und-magnesium/

@@ -1,0 +1,37 @@
+{
+  "name": "element-museum",
+  "version": "13.3.5",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run build:web && npm run build:site && npm run build:offline",
+    "build:web": "vite build",
+    "build:site": "node scripts/site.mjs",
+    "build:offline": "node scripts/build-offline.mjs",
+    "preview": "node scripts/serve.mjs",
+    "audit": "node scripts/audit-assets.mjs",
+    "test": "node tests/verify.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "press:images": "node tools/plates/press.mjs",
+    "press:render": "node tools/plates/export.mjs",
+    "bundle": "node scripts/release.mjs"
+  },
+  "dependencies": {
+    "lucide": "0.562.0",
+    "three": "0.181.2"
+  },
+  "devDependencies": {
+    "playwright": "1.57.0",
+    "vite": "7.3.8"
+  },
+  "license": "MIT",
+  "homepage": "https://liuwei1125.github.io/element-museum/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Liuwei1125/element-museum.git"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

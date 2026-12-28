@@ -1,0 +1,429 @@
+#studio .photobox {
+  min-width: 0;
+}
+#studio .studio-top {
+  flex: none;
+}
+#studio .studio-top svg {
+  width: 17px;
+  height: 17px;
+}
+.print-toolbar,
+.negative-modes,
+.negative-ratios,
+.print-controls,
+.print-controls label {
+  display: flex;
+  align-items: center;
+}
+.print-toolbar {
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--edge);
+  background: var(--panelTone);
+}
+.negative-modes,
+.negative-ratios {
+  gap: 4px;
+}
+#studio .print-toolbar button {
+  border: 1px solid transparent;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  font-size: 13px;
+}
+#studio .print-toolbar button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--control-hover);
+  border-color: var(--edge);
+}
+#studio .print-toolbar button:not([aria-pressed='true']) {
+  color: var(--quiet);
+}
+#studio .print-toolbar button:hover {
+  border-color: var(--edge);
+  color: var(--light);
+}
+#studio .print-toolbar button svg {
+  width: 16px;
+  height: 16px;
+}
+#studio .negative-ratios button {
+  font: 12px var(--mono);
+}
+.negative-ratios i {
+  display: inline-block;
+  width: 15px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.negative-ratios [data-format='portrait'] i {
+  width: 10px;
+  height: 15px;
+}
+.negative-ratios [data-format='square'] i {
+  width: 13px;
+  height: 13px;
+}
+#studio .finder {
+  display: grid;
+  place-items: center;
+  background-color: var(--plateTone);
+  background-image: radial-gradient(var(--edge) 0.8px, transparent 0.9px);
+  background-size: 14px 14px;
+}
+.negative-paper {
+  position: absolute;
+  box-shadow: 0 1px 26px #0002;
+  overflow: hidden;
+  inset: 0;
+  margin: auto;
+}
+.negative-gate,
+.negative-matte {
+  position: absolute;
+  top: 0;
+  overflow: hidden;
+}
+.negative-matte {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+#studio .negative-gate #scene {
+  left: 0;
+  top: 0;
+  bottom: auto;
+  right: auto;
+  transform: none;
+  filter: none;
+  width: 100%;
+  height: 100%;
+}
+#studio .frameStatus {
+  z-index: 2;
+}
+#studio.print-clear .negative-gate,
+.print-media.transparent {
+  background: conic-gradient(#3d4450 25%, #323944 0 50%, #3d4450 0 75%, #323944 0) 0 0/24px 24px !important;
+}
+.print-controls {
+  padding: 12px 17px;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--edge);
+  background: var(--panelTone);
+}
+.print-controls label {
+  gap: 8px;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.print-controls select {
+  color: var(--light);
+  background: var(--plateTone);
+  border: 1px solid var(--edge);
+  border-radius: 7px;
+  min-height: 32px;
+  cursor: pointer;
+  font: 13px system-ui;
+  padding: 0 6px;
+}
+.print-controls output {
+  font: 12px var(--mono);
+  margin-left: auto;
+  color: var(--quiet);
+}
+#studio .printView {
+  color: #fff;
+  gap: 8px;
+  z-index: 6;
+}
+#studio .printView .print-media {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  position: relative;
+  overflow: auto;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+#studio .print-media :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+#studio .print-media.native img {
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  cursor: grab;
+}
+#studio .print-media.native img:active {
+  cursor: grabbing;
+}
+#studio .print-actions {
+  padding: 4px 8px;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#studio .print-actions :is(button, a) {
+  color: white;
+  display: inline-flex;
+  justify-content: center;
+  cursor: pointer;
+  align-items: center;
+  font-size: 13px;
+  height: 35px;
+  min-height: 0;
+}
+#studio .print-actions #print-meta {
+  background: none;
+  border-color: #ffffff40;
+  font-weight: 400;
+}
+#studio #print-file {
+  background: #c4b8ff;
+  color: #11152a;
+  font-weight: 600;
+}
+#studio .print-actions button:disabled {
+  opacity: 0.6;
+}
+.print-result {
+  font-size: 12px;
+  color: #bfcbda;
+  min-height: 22px;
+  margin-bottom: 5px;
+}
+#studio .studioProgress {
+  font-size: 14px;
+  color: #ebf1fa;
+}
+#studio .studioProgress small {
+  font: 13px var(--mono);
+  color: #adb8ca;
+}
+#studio .studioProgress progress {
+  height: 8px;
+  width: min(72%, 315px);
+  margin-bottom: 14px;
+}
+#studio .viewHint {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+#studio .viewHint output {
+  white-space: normal;
+  color: var(--accent);
+}
+#studio .viewHint output:empty {
+  display: none;
+}
+#studio.developing :is(.print-controls, .print-toolbar) {
+  opacity: 0.55;
+}
+#studio :is(.shutter, .studio-aids, .studio-group) {
+  flex-shrink: 0;
+}
+#studio .shutter {
+  z-index: 3;
+}
+#studio .shutter button {
+  min-width: 0;
+  padding-inline: 5px;
+}
+#studio .studio-panel {
+  scroll-padding-block: 10px 80px;
+}
+@media (max-width: 1070px), (max-height: 740px) {
+  .print-toolbar {
+    padding: 7px 10px;
+  }
+  #studio .print-toolbar button {
+    height: 32px;
+    padding: 0 7px;
+  }
+  .print-controls {
+    gap: 6px 10px;
+    padding: 8px 10px;
+  }
+  .print-controls label {
+    gap: 5px;
+  }
+  #studio .studio-panel {
+    gap: 10px;
+  }
+  #studio .studio-group h3 {
+    margin-bottom: 8px;
+  }
+  #studio .studio-group + .studio-group {
+    padding-top: 10px;
+  }
+  #studio .exposure-control {
+    margin-top: 7px;
+  }
+}
+@media (max-width: 740px) {
+  #studio .studio-body {
+    grid-template-rows: minmax(265px, 54%) 1fr;
+  }
+  #studio .studio-top [data-shoot='album'] span {
+    display: none;
+  }
+  #studio .viewHint {
+    padding: 6px 10px;
+  }
+  #studio .viewHint > svg {
+    display: none;
+  }
+  #studio .studio-top small {
+    font-size: 8px;
+  }
+  #studio .studio-top button {
+    padding-inline: 7px;
+  }
+  #studio .print-toolbar {
+    padding: 6px 9px;
+  }
+  #studio .print-toolbar button {
+    padding: 0 5px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .negative-modes,
+  .negative-ratios {
+    gap: 2px;
+  }
+  #studio .print-controls {
+    gap: 4px;
+    justify-content: space-between;
+    padding: 6px;
+  }
+  .print-controls label {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .print-controls select {
+    font-size: 12px;
+    min-height: 33px;
+    padding: 0 2px;
+  }
+  .print-controls output {
+    display: none;
+  }
+  #studio .print-actions {
+    padding: 2px 3px;
+    gap: 4px;
+  }
+  #studio .print-actions :is(button, a) {
+    padding: 0 6px;
+    font-size: 11px;
+    height: 32px;
+  }
+  #studio .print-result {
+    font-size: 11px;
+    margin-bottom: 2px;
+    min-height: 18px;
+  }
+  .printView {
+    gap: 4px;
+  }
+  #studio .finder [data-shoot='sample'] {
+    font-size: 11px;
+    top: 7px;
+    right: 7px;
+    height: 28px;
+    padding: 0 8px;
+  }
+  #studio .frameStatus {
+    top: 7px;
+    left: 7px;
+    font-size: 10px;
+  }
+  #studio .studio-top {
+    padding: 9px 10px;
+  }
+}
+@media (max-width: 480px), (max-width: 855px) and (orientation: landscape) {
+  #studio .print-toolbar :is(button svg, i) {
+    display: none;
+  }
+  #studio .print-toolbar button {
+    padding-inline: 6px;
+  }
+  #studio .print-controls label {
+    font-size: 0;
+    gap: 0;
+  }
+  #studio .print-controls select {
+    min-width: 68px;
+  }
+  #studio .print-controls output {
+    font-size: 10px;
+    margin-left: 0;
+  }
+}
+@media (max-width: 385px) {
+  #studio .print-controls output {
+    display: none;
+  }
+  #studio .print-toolbar button {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  #studio .studio-top [data-shoot='reset'] {
+    font-size: 0;
+    gap: 0;
+  }
+  #studio .print-actions :is(button, a) {
+    padding-inline: 4px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  #studio .studio-body {
+    grid-template-columns: minmax(0, 1fr) 248px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  #studio .print-toolbar,
+  #studio .print-controls {
+    padding: 3px 5px;
+  }
+  #studio .print-toolbar button {
+    font-size: 11px;
+    padding: 0 4px;
+    height: 27px;
+  }
+  #studio .studio-top {
+    padding: 4px 8px;
+  }
+  #studio .studio-top #studio-name {
+    margin-top: 0;
+  }
+  #studio .studio-panel {
+    padding: 8px;
+  }
+  #studio .shutter {
+    bottom: -8px;
+  }
+  #studio .studioProgress {
+    gap: 6px;
+  }
+  #studio .studioProgress progress {
+    margin-bottom: 2px;
+  }
+  #studio .viewHint {
+    display: none;
+  }
+}

@@ -1,0 +1,85 @@
+Element Museum · Sound recording credits
+
+The museum uses real environmental recordings to create sound effects. The clips were trimmed, mixed down to mono, filtered with a high-pass filter to reduce noise, faded in and out, adjusted for peak level and converted to MP3. The player varies the volume, timing, spatial position and tone for each exhibit. The sounds help guide observation. They were recorded separately from the experiments, so they cannot tell you how loud the events were in person.
+
+PD marks recordings that their creators contributed to the public domain through PDSounds.org. Fæ transferred them to Wikimedia Commons. Each entry includes the original record number. CC0 marks the creator’s use of the CC0 1.0 public domain dedication. Each link leads to the description and licensing page for that recording. Times are in seconds from the start of the original file.
+
+CC0 1.0   https://creativecommons.org/publicdomain/zero/1.0/
+
+fire.mp3 · Crackling campfire · 5.765–10.765 s
+Fire Crackle.wav · Dma62 · CC0 1.0
+https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav
+
+splash.mp3 · An object splashing into water · 37.525–39.125 s
+Bathtub water splashes.ogg · gradha · PD · PDSounds 775
+https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg
+
+bubbles.mp3 · Underwater bubbles · 31.800–35.800 s
+Water bubbles chortling.ogg · stephan · PD · PDSounds 397
+https://commons.wikimedia.org/wiki/File:Water_bubbles_chortling.ogg
+
+pour.mp3 · Water pouring into a cup · 6.500–9.500 s
+Boiling water being poured into a mug for tea.ogg · cori · PD · PDSounds 508
+https://commons.wikimedia.org/wiki/File:Boiling_water_being_poured_into_a_mug_for_tea.ogg
+
+steam.mp3 · Water vaporizing on hot stones · 0.102–4.102 s
+Water vaporizing on hot stones.ogg · natalie · PD · PDSounds 217
+https://commons.wikimedia.org/wiki/File:Water_vaporizing_on_hot_stones.ogg
+
+fireworks.mp3 · Distant fireworks · 20.444–24.444 s
+Fireworks in distance 3.ogg · ezwa · PD · PDSounds 711
+https://commons.wikimedia.org/wiki/File:Fireworks_in_distance_3.ogg
+
+lighter.mp3 · Lighter click and gas flow · 0.118–1.318 s
+Cheap cigarette lighter.ogg · stephan · PD · PDSounds 233
+https://commons.wikimedia.org/wiki/File:Cheap_cigarette_lighter.ogg
+
+switch.mp3 · Flashlight switch · 0.133–1.133 s
+Dipswitch on off.ogg · stephan · PD · PDSounds 87
+https://commons.wikimedia.org/wiki/File:Dipswitch_on_off.ogg
+
+glass.mp3 · A gentle tap on a glass of water · 10.759–12.359 s
+Binging glass.ogg · hugh · PD · PDSounds 548
+https://commons.wikimedia.org/wiki/File:Binging_glass.ogg
+
+knob.mp3 · Metal knob · 2.800–4.000 s
+Metal rotary knob.ogg · stephan · PD · PDSounds 172
+https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg
+
+metal.mp3 · Metal clang as a stove door springs open · 0.043–1.043 s
+Metal box springs open.ogg · stephan · PD · PDSounds 173
+https://commons.wikimedia.org/wiki/File:Metal_box_springs_open.ogg
+
+buzz.mp3 · Electrical buzz from a charger · 0.650–4.650 s
+Aggressive electric buzzing.ogg · stephan · PD · PDSounds 93
+https://commons.wikimedia.org/wiki/File:Aggressive_electric_buzzing.ogg
+
+motor.mp3 · Compressor motor · 0.102–3.402 s
+Compressor motor.ogg · stephan · PD · PDSounds 63
+https://commons.wikimedia.org/wiki/File:Compressor_motor.ogg
+
+sizzle.mp3 · Fine crackle of burning dry grass · 0.025–4.025 s
+Dry grass burning in open fireplace.ogg · ezwa · PD · PDSounds 303
+https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg
+
+sloshing.mp3 · Water sloshing in a bottle · 1.000–3.000 s
+Water sloshing in a small bottle.ogg · tamanders · PD · PDSounds 248
+https://commons.wikimedia.org/wiki/File:Water_sloshing_in_a_small_bottle.ogg
+
+vent.mp3 · Gas escaping as a pressurized bottle opens · 0.116–1.116 s
+Zzrrrp sizzle.ogg · stephan · PD · PDSounds 383
+https://commons.wikimedia.org/wiki/File:Zzrrrp_sizzle.ogg
+
+drip.mp3 · A fine stream spraying into water · 0.027–1.227 s
+Emptying syringe in water slow.ogg · ezwa · PD · PDSounds 144
+https://commons.wikimedia.org/wiki/File:Emptying_syringe_in_water_slow.ogg
+
+The next two excerpts are from recordings of the same experiments by the University of Wuppertal. They were trimmed, gain-adjusted, downmixed to mono and encoded as MP3. The excerpts retain CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
+
+k-water.mp3 · Potassium moving on water · 286.96–290.51 s
+Alkalimetalle · Ingrid Reisewitz-Swertz, Dr. Nico Meuter, Prof. Dr. C. Bohrmann-Linde, Bergische Universität Wuppertal 2020 · CC BY-SA 4.0
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/reaktion-mit-wasser-lithium-natrium-und-kalium/
+
+mg-room.mp3 · Handling and room sound during magnesium combustion · 129.60–135.40 s
+Erdalkalimetallversuche · Ingrid Reisewitz-Swertz, Dr. Nico Meuter, Bergische Universität Wuppertal 2019 · CC BY-SA 4.0
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/erdalkalimetallversuche-calcium-und-magnesium/

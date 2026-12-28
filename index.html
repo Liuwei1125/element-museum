@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#080b10" />
+    <meta
+      name="description"
+      content="探索 118 种元素的三维标本与 119 场可交互实验，观察金属、晶体、液滴、气体放电与超重元素的实验线索。"
+    />
+    <title>元素博物馆 · Element Museum</title>
+    <script>
+      // Set the palette before styles or the offline module load.
+      const root = document.documentElement
+      const requested = new URLSearchParams(location.search).get('lang')
+      let saved = null
+      try {
+        if (localStorage.getItem('element-museum-theme') === 'light') root.dataset.theme = 'light'
+        saved = localStorage.getItem('element-museum-lang')
+      } catch {}
+      const lang = /^(zh(-CN)?|en)$/i.test(requested) ? requested : saved || navigator.language
+      root.lang = /^zh/i.test(lang) ? 'zh-CN' : 'en'
+      if (root.lang === 'en') {
+        document.title = 'Element Museum'
+        document.querySelector('meta[name=description]').content =
+          'Explore 118 elements, rotate 3D specimens and take part in 119 interactive experiments.'
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        // The entry module removes this screen when the museum is ready.
+        // If a network request failed, keep a usable way back into the gallery.
+        const screen = document.getElementById('museum-loading')
+        if (screen) {
+          screen.classList.add('interrupted')
+          screen.querySelector('button').onclick = () => location.reload()
+        }
+      })
+    </script>
+    <style>
+      html {
+        background: #080b10;
+      }
+      html[data-theme='light'] {
+        background: #f5f7fc;
+      }
+      #museum-loading {
+        position: fixed;
+        z-index: 2000;
+        inset: 0;
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        gap: 20px;
+        background: var(--bg, #080b10);
+        color: var(--quiet, #98a3b5);
+        font: 14px/1.6 system-ui, sans-serif;
+        letter-spacing: .05em;
+      }
+      #museum-loading img {
+        filter: drop-shadow(0 0 24px #a0afff40);
+      }
+      #museum-loading.interrupted p,
+      #museum-loading:not(.interrupted) button,
+      html[lang='en'] #museum-loading [lang='zh-CN'],
+      html[lang='zh-CN'] #museum-loading [lang='en'] {
+        display: none;
+      }
+      #museum-loading button {
+        color: var(--accent, #bbacff);
+        text-decoration: underline;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #museum-loading:not(.interrupted) img {
+          animation: illuminate 1.5s ease-in-out infinite alternate;
+        }
+        @keyframes illuminate {
+          to { filter: drop-shadow(0 0 34px #a0afff88) brightness(1.2); }
+        }
+      }
+    </style>
+    <noscript>
+      <style>#museum-loading, body > header, body > main { display: none !important; }</style>
+    </noscript>
+    <link rel="icon" href="./prism.svg" />
+  </head>
+  <body>
+    <noscript>请启用 JavaScript 参观展馆。 · Please enable JavaScript to enter the museum.</noscript>
+    <div id="museum-loading" role="status">
+      <img src="./prism.svg" width="44" height="46" alt="" />
+      <p><span lang="zh-CN">正在布置展厅</span><span lang="en">Preparing the gallery</span></p>
+      <button type="button">
+        <span lang="zh-CN">载入中断，点击重试</span><span lang="en">Loading interrupted. Try again</span>
+      </button>
+    </div>
+    <header>
+      <div class="bar wrap">
+        <button class="brand" id="home" aria-label="回到展厅首页" data-en="Museum home">
+          <img src="./prism.svg" alt="" /><span data-en="Element Museum"
+            >元素博物馆<small data-en="PERIODIC TABLE">ELEMENT MUSEUM</small></span
+          >
+        </button>
+        <div class="modes" role="group" aria-label="选择展厅" data-en="Choose gallery">
+          <button data-cmd="specimens" data-en="Specimens"><i data-i="Box"></i>标本馆</button>
+          <button data-cmd="laboratory" data-en="Experiments"><i data-i="Flame"></i>实验剧场</button>
+        </div>
+        <div class="search">
+          <i data-i="Search"></i
+          ><input
+            id="query"
+            autocomplete="off"
+            spellcheck="false"
+            data-en="Search the museum"
+            placeholder="搜索元素、实验或序号"
+            aria-label="搜索元素"
+            aria-controls="results"
+          /><kbd>/</kbd>
+          <div id="results" hidden class="popover"></div>
+        </div>
+        <nav>
+          <button id="trail-open" title="探索手册" aria-label="探索手册" data-en="Field guide"><i data-i="Waypoints"></i><span data-en="Field guide">探索手册</span></button>
+          <button id="vision-test" data-cmd="trials" title="写实盲测" aria-label="写实盲测" data-en="Blind test">
+            <i data-i="ScanEye"></i><span data-en="Blind test">写实盲测</span>
+          </button>
+          <button id="random" title="随机探索" data-en="Random">
+            <i data-i="Shuffle"></i><span data-en="Random">随机探索</span>
+          </button>
+          <button id="collection" title="我的收藏" data-en="Saved">
+            <i data-i="Bookmark"></i><span data-en="Saved">我的收藏</span>
+          </button>
+
+          <button id="help" title="参观指南" data-en="Visitor guide" aria-label="参观指南">
+            <i data-i="CircleHelp"></i>
+          </button>
+          <span class="divider"></span>
+          <div class="preferences">
+            <button id="theme" type="button"></button>
+            <button id="language" type="button"></button>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-label="三维展厅" data-en="3D gallery">
+        <canvas id="dust" aria-hidden="true"></canvas>
+        <div class="stage wrap">
+          <article id="intro"></article>
+          <div class="viewport">
+            <canvas id="scene" tabindex="0" aria-label="三维标本。拖动旋转，滚轮缩放，双击复位"></canvas>
+            <div id="lens" hidden></div>
+            <button
+              class="focusPlate"
+              data-cmd="focusPlate"
+              title="放大后轻点标本表面对焦"
+              data-en="Zoom in and tap the specimen to focus"
+              aria-pressed="false"
+            >
+              <i data-i="Scan"></i><span>微距</span>
+            </button>
+            <button data-cmd="cabinet" data-en="Compare 3D" class="cabinet-entry"><i data-i="Grid2x2"></i>对比台</button>
+            <button class="comparePlate" data-cmd="plates" data-en="Compare" hidden>
+              <i data-i="Images"></i>实物对照
+            </button>
+            <div class="fallback" hidden></div>
+            <div class="tools">
+              <button data-cmd="spin" title="自动旋转" data-en="Auto-rotate" aria-label="自动旋转">
+                <i data-i="Rotate3d"></i></button
+              ><span></span>
+              <button data-cmd="out" aria-label="缩小" title="缩小" data-en="Zoom out">
+                <i data-i="Minus"></i>
+              </button>
+              <button data-cmd="one" title="还原比例" data-en="Reset zoom" id="scale">100%</button>
+              <button data-cmd="in" aria-label="放大" title="放大" data-en="Zoom in">
+                <i data-i="Plus"></i></button
+              ><span></span>
+              <button data-cmd="reset" aria-label="视角复位" title="视角复位" data-en="Reset view">
+                <i data-i="RotateCcw"></i>
+              </button>
+              <button data-cmd="studio" data-en="Macro studio" aria-label="微距摄影" title="微距摄影">
+                <i data-i="Camera"></i>
+              </button>
+              <button data-cmd="expand" aria-label="沉浸观察" title="沉浸观察" data-en="Immersive view">
+                <i data-i="Maximize"></i>
+              </button>
+            </div>
+            <label class="light"
+              ><i data-i="Sun"></i><span data-en="Light angle">展灯角度</span
+              ><input
+                type="range"
+                id="angle"
+                min="-180"
+                max="180"
+                value="0"
+                aria-label="展灯角度"
+                data-en="Light angle"
+              /><output id="angleValue">0°</output></label
+            >
+            <div class="immersive" hidden>
+              <button data-cmd="prev" aria-label="上一件" data-en="Previous exhibit">
+                <i data-i="ChevronLeft"></i></button
+              ><b></b
+              ><button data-cmd="next" aria-label="下一件" data-en="Next exhibit">
+                <i data-i="ChevronRight"></i>
+              </button>
+            </div>
+            <div id="tour-caption" hidden><small></small><span></span></div>
+            <button
+              hidden
+              class="quit"
+              data-cmd="expand"
+              aria-label="退出沉浸观察"
+              data-en="Exit immersive view"
+            >
+              <i data-i="X"></i>
+            </button>
+          </div>
+          <aside id="properties"></aside>
+        </div>
+      </section>
+      <section id="periodic" class="wrap" aria-label="元素周期表">
+        <div class="table-head">
+          <div class="tabs">
+            <button data-cmd="grid" data-en="Periodic table" aria-pressed="true">元素周期表</button>
+            <button data-cmd="gallery" aria-pressed="false"><i data-i="LayoutGrid"></i>标本图鉴</button>
+          </div>
+          <div id="legend" aria-label="按分类聚焦" data-en="Filter by family"></div>
+          <button data-cmd="table" title="展开周期表" aria-label="展开周期表"><i data-i="Scan"></i></button>
+        </div>
+        <div class="table-scroll"><div id="board"></div></div>
+        <div id="gallery" hidden aria-label="标本图鉴"></div>
+      </section>
+    </main>
+    <dialog id="drawer" aria-labelledby="dialog-title"></dialog>
+    <div id="tip" hidden></div>
+    <div id="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

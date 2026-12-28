@@ -1,0 +1,467 @@
+#showcase [data-sc='room'] {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  top: 16px;
+  border-radius: 20px;
+  padding: 0 14px;
+  height: 36px;
+  gap: 7px;
+  font-size: 12px;
+  color: #ffebc7;
+  background: #15161dcc;
+  border: 1px solid #f6d6a045;
+  backdrop-filter: blur(12px);
+}
+#showcase [data-sc='room']:hover {
+  color: #ffe1ac;
+  background: #332c29;
+}
+#showcase.sc-clean [data-sc='room'] {
+  display: none;
+}
+@media (max-width: 1000px) {
+  #showcase .sc-negative .sc-toast {
+    top: 56px;
+  }
+  #showcase [data-sc='room'] {
+    right: 10px;
+    top: 10px;
+  }
+}
+@media (max-height: 550px) {
+  #showcase .sc-negative .sc-toast {
+    display: none;
+  }
+}
+#rotunda {
+  --rt-gold: #f2d59d;
+  --rt-edge: clamp(23px, 4vw, 82px);
+  color-scheme: dark;
+  position: fixed;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  inset: 0;
+  border: 0;
+  border-radius: 0;
+  background: #070d18;
+  color: #f7f6ef;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  user-select: none;
+}
+#rotunda::backdrop {
+  background: #050910;
+}
+#rotunda canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -4px;
+}
+#rotunda canvas:active {
+  cursor: grabbing;
+}
+#rotunda :is(h2, h3, p) {
+  margin: 0;
+  color: inherit;
+  line-height: 1.3;
+}
+#rotunda button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 42px;
+  height: 42px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  border-radius: 28px;
+  letter-spacing: 0.025em;
+  font: 500 14px var(--sans, system-ui);
+  border: 1px solid transparent;
+  padding: 0;
+}
+#rotunda button svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+#rotunda button:hover {
+  background: #ffffff1c;
+  color: #fff;
+}
+#rotunda button:focus-visible {
+  outline: 2px solid #ffdf96;
+  outline-offset: 1px;
+}
+#rotunda button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#rotunda :is(.rt-top, .rt-bottom) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  padding-inline: var(--rt-edge);
+  text-shadow: 0 1px 10px #03050b;
+  z-index: 1;
+}
+#rotunda :is(.rt-top, .rt-tools, .rt-action, .rt-visit, .rt-name, .rt-rail, .rt-rail > div, .rt-xr, h2) {
+  display: flex;
+  align-items: center;
+}
+#rotunda :is([hidden], .rt-xr[hidden]) {
+  display: none !important;
+}
+#rotunda .rt-top {
+  top: 0;
+  justify-content: space-between;
+  padding-top: max(24px, env(safe-area-inset-top));
+  padding-bottom: 64px;
+  background: linear-gradient(#040816e0, transparent);
+}
+#rotunda h2 {
+  gap: 13px;
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+}
+#rotunda h2 svg {
+  width: 24px;
+  height: 24px;
+  color: var(--rt-gold);
+}
+#rotunda .rt-tools {
+  gap: 10px;
+}
+#rotunda :is(.rt-tools, .rt-rail, .rt-visit, .rt-action) {
+  pointer-events: auto;
+}
+#rotunda :is(.rt-xr, .rt-tools > button, .rt-visit button, .rt-action) {
+  border: 1px solid #e5edff36;
+  background: #0c1220ba;
+  backdrop-filter: blur(18px);
+  border-radius: 32px;
+}
+#rotunda .rt-tools [data-room='screen'] {
+  padding: 0 17px;
+}
+#rotunda .rt-tools button:hover,
+#rotunda .rt-visit button:hover {
+  background: #33384a;
+}
+#rotunda .rt-bottom {
+  bottom: 0;
+  padding-bottom: max(22px, env(safe-area-inset-bottom));
+  padding-top: 13vh;
+  background: linear-gradient(transparent, #070b15b3 35%, #050812f0 88%);
+}
+#rotunda .rt-legend {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+#rotunda .rt-name {
+  gap: 18px;
+}
+#rotunda .rt-name strong {
+  font:
+    normal clamp(38px, 4.3vw, 74px) / 1 Georgia,
+    serif;
+  color: var(--rt-gold);
+  letter-spacing: -0.055em;
+}
+#rotunda .rt-name small {
+  display: block;
+  letter-spacing: 0.14em;
+  font: 11px var(--mono);
+  color: #d4dbe4;
+  margin-bottom: 6px;
+}
+#rotunda .rt-name h3 {
+  font-size: clamp(15px, 1.36vw, 24px);
+  letter-spacing: 0.045em;
+  font-weight: 500;
+}
+#rotunda .rt-action {
+  padding: 4px;
+  gap: 6px;
+}
+#rotunda .rt-action [data-room='step'] {
+  background: #f4dfba;
+  color: #221b11;
+  min-width: 118px;
+  padding-inline: 13px;
+}
+#rotunda .rt-action [data-room='step']:hover {
+  background: #fff1d1;
+}
+#rotunda .rt-visit {
+  justify-self: end;
+  gap: 10px;
+}
+#rotunda .rt-visit [data-room='visit'] {
+  padding: 0 16px;
+  flex-direction: row-reverse;
+}
+#rotunda .rt-rail {
+  width: 100%;
+  max-width: 820px;
+  margin: clamp(12px, 2.8vh, 32px) auto 0;
+  gap: 14px;
+}
+#rotunda [data-room='play'] {
+  color: var(--rt-gold);
+  border-color: #f4cd912e;
+}
+#rotunda .rt-rail > div {
+  flex: 1;
+  justify-content: space-between;
+  border-top: 1px solid #f2ddbf42;
+}
+#rotunda button[data-stand] {
+  position: relative;
+  border: 0;
+  border-radius: 0 0 8px 8px;
+  flex: 1;
+  min-width: 0;
+  font: 14px var(--mono);
+  color: #b4bfcd;
+}
+#rotunda button[data-stand]::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 1px;
+  height: 4px;
+  background: #dfd3c463;
+}
+#rotunda button[data-stand][aria-pressed='true'] {
+  color: var(--rt-gold);
+  background: linear-gradient(#ecb15f25, transparent);
+}
+#rotunda button[data-stand][aria-pressed='true']::before {
+  left: 15%;
+  height: 2px;
+  width: 70%;
+  background: var(--rt-gold);
+  box-shadow: 0 0 14px #d99844bb;
+}
+#rotunda .rt-help {
+  font-size: 12px;
+  color: #a7b2c3;
+  text-align: center;
+  margin: 10px 0 0;
+  letter-spacing: 0.04em;
+}
+#rotunda .rt-load {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ebd5b6;
+  text-align: center;
+  letter-spacing: 0.12em;
+  font-size: 14px;
+  pointer-events: none;
+}
+#rotunda.rt-clean :is(.rt-top, .rt-bottom),
+#rotunda.rt-error .rt-bottom {
+  display: none;
+}
+@media (max-width: 875px) {
+  #rotunda .rt-name {
+    gap: 11px;
+  }
+  #rotunda .rt-action {
+    gap: 0;
+  }
+  #rotunda .rt-action [data-room='step'] {
+    min-width: 96px;
+  }
+  #rotunda .rt-name h3 {
+    font-size: 14px;
+  }
+  #rotunda .rt-visit {
+    gap: 5px;
+  }
+  #rotunda .rt-top {
+    padding-top: max(13px, env(safe-area-inset-top));
+  }
+  #rotunda .rt-tools {
+    gap: 4px;
+  }
+}
+@media (max-width: 730px) {
+  #rotunda {
+    --rt-edge: 14px;
+  }
+  #rotunda h2 {
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    gap: 8px;
+  }
+  #rotunda .rt-bottom {
+    padding-bottom: max(9px, env(safe-area-inset-bottom));
+    padding-top: 60px;
+  }
+  #rotunda .rt-legend {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 13px 5px;
+  }
+  #rotunda .rt-action {
+    grid-area: 2/1/3/3;
+    justify-self: center;
+  }
+  #rotunda .rt-visit {
+    grid-area: 1/2/2/3;
+  }
+  #rotunda .rt-rail {
+    gap: 5px;
+    margin-top: 11px;
+  }
+  #rotunda button[data-stand] {
+    font-size: 12px;
+  }
+  #rotunda .rt-help {
+    font-size: 11px;
+    margin-top: 3px;
+    letter-spacing: 0;
+  }
+  #rotunda button {
+    font-size: 12px;
+    min-width: 36px;
+    height: 36px;
+  }
+  #rotunda .rt-visit [data-room='visit'] {
+    gap: 6px;
+    padding: 0 10px;
+  }
+  #rotunda .rt-top .rt-tools [data-room='screen'] {
+    padding: 0 9px;
+  }
+  #rotunda .rt-name small {
+    margin-bottom: 4px;
+    font-size: 10px;
+  }
+  #rotunda .rt-name h3 {
+    font-size: 13px;
+    letter-spacing: 0.015em;
+  }
+  #rotunda .rt-action button {
+    min-width: 44px;
+  }
+  #rotunda .rt-action [data-room='step'] {
+    min-width: 116px;
+  }
+  #rotunda .rt-name strong {
+    font-size: 32px;
+  }
+}
+@media (max-width: 500px) {
+  #rotunda .rt-top:has(.rt-xr:not([hidden])) [data-room='screen'] span {
+    display: none;
+  }
+  #rotunda .rt-top:has(.rt-xr:not([hidden])) h2 svg {
+    display: none;
+  }
+}
+@media (max-width: 374px) {
+  #rotunda {
+    --rt-edge: 9px;
+  }
+  #rotunda .rt-top [data-room='screen'] span {
+    display: none;
+  }
+  #rotunda .rt-rail {
+    gap: 1px;
+  }
+  #rotunda .rt-name h3 {
+    font-size: 12px;
+  }
+  #rotunda .rt-visit [data-room='visit'] span {
+    display: none;
+  }
+  #rotunda .rt-rail button[data-stand] {
+    font-size: 11px;
+  }
+}
+@media (max-height: 540px) {
+  #rotunda {
+    --rt-edge: 12px;
+  }
+  #rotunda .rt-top {
+    padding-top: max(7px, env(safe-area-inset-top));
+    padding-bottom: 18px;
+  }
+  #rotunda .rt-bottom {
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    padding-top: 20px;
+  }
+  #rotunda .rt-name strong {
+    font-size: 29px;
+  }
+  #rotunda .rt-name h3 {
+    font-size: 12px;
+  }
+  #rotunda .rt-legend {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 3px;
+  }
+  #rotunda .rt-action,
+  #rotunda .rt-visit {
+    grid-area: auto;
+  }
+  #rotunda .rt-action {
+    padding: 1px;
+  }
+  #rotunda .rt-action [data-room='step'] {
+    min-width: 80px;
+  }
+  #rotunda .rt-help {
+    display: none;
+  }
+  #rotunda .rt-rail {
+    margin-top: 3px;
+    gap: 5px;
+  }
+  #rotunda .rt-rail button[data-stand] {
+    font-size: 12px;
+  }
+  #rotunda button {
+    height: 32px;
+    min-width: 32px;
+    font-size: 12px;
+  }
+  #rotunda .rt-visit [data-room='visit'] span {
+    display: none;
+  }
+  #rotunda .rt-visit [data-room='visit'] {
+    padding: 0 6px;
+  }
+}
+@media (max-height: 540px) and (max-width: 520px) {
+  #rotunda .rt-name :is(h3, small),
+  #rotunda .rt-action [data-room='step'] svg {
+    display: none;
+  }
+  #rotunda .rt-action button {
+    min-width: 34px;
+  }
+  #rotunda .rt-action [data-room='step'] {
+    min-width: 71px;
+    padding: 0 6px;
+  }
+}

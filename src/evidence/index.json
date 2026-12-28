@@ -1,0 +1,1489 @@
+{
+  "4": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "NASA 发布了真实星像叠合前后的观测图。连续调节分镜的短片标为动画。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Webb Mirror Alignment Continues Successfully - NASA Science",
+    "url": "https://science.nasa.gov/blogs/webb/2022/02/25/webb-mirror-alignment-continues-successfully/",
+    "video": null,
+    "z": 4
+  },
+  "9": {
+    "anchors": [
+      [
+        0,
+        0
+      ],
+      [
+        0.088,
+        0.065
+      ],
+      [
+        0.266,
+        0.189
+      ],
+      [
+        0.46,
+        0.324
+      ],
+      [
+        0.695,
+        0.499
+      ],
+      [
+        0.895,
+        0.67
+      ],
+      [
+        1,
+        0.74
+      ]
+    ],
+    "artist": "Lost Creek Mining LLC · RockyGems (2022)",
+    "audio": "unchecked",
+    "change": "重做紫褐色晶簇与孪晶表面，按原片明暗变化调制光斑和蓝紫发光区域。最后 26% 的撤灯段为交互推演。",
+    "embedded": false,
+    "finding": "第四段原片中，同一块英国萤石先呈暗紫褐色，紫外手电光斑从左上方扫入，蓝紫荧光在左、右晶面间转移。选取变焦前 684 帧，没有完整撤灯镜头。只测量音轨电平，无权再分发。",
+    "lic": "仅分析，未获再分发许可",
+    "sound": null,
+    "status": "verified",
+    "title": "UV & Sunlight Fluorescent Fluorite from Frazer’s Hush Mine · 20221002_184445.mp4",
+    "type": "对应实验实拍",
+    "url": "https://www.rockygems.com/product/uvsunlight-fluorescent-fluorite-from-frazers-hush-mine/",
+    "video": [
+      0,
+      11.5
+    ],
+    "z": 9
+  },
+  "14": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "抽查至 48.68 秒，熔池与剖面为动画。后段未解码，未取得晶肩、液面连续实拍。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Single silicon Ingot production process(單晶矽棒生產過程) - YouTube",
+    "url": "https://www.youtube.com/watch?v=dvKKvQQsrSc",
+    "video": null,
+    "z": 14
+  },
+  "15": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "实拍为白磷自燃。未能确认有暗处无焰缓慢氧化的可辨片段。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Thermochemistry- Spontaneous Combustion of White Phosphorus – UW-Madison Demonstration Lab – UW–Madison",
+    "url": "https://demolab.chem.wisc.edu/thermochemistry-spontaneous-combustion-of-white-phosphorus/",
+    "video": null,
+    "z": 15
+  },
+  "17": {
+    "artist": "YouTube 发布页",
+    "audio": "unchecked",
+    "change": "保留夹持端的蓝紫色，缩短红色区，仅以模拟展示酸性显红。",
+    "finding": "普通播放器核对湿蓝石蕊入瓶、取出和最终褪白。约 14.35 秒见蓝紫纸条入瓶，21.21 秒接触气氛的半段已明显褪白，夹持端仍紫蓝。红色中间态未单独辨清。",
+    "lic": "仅观察，未获再分发许可",
+    "sound": null,
+    "status": "observed",
+    "title": "Chemical Tests: Chlorine gas",
+    "url": "https://www.youtube.com/watch?v=cYLvvhFTjh0",
+    "video": [
+      14.35,
+      21.21
+    ],
+    "z": 17
+  },
+  "21": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "复核启动光谱录像，未能确认钪钠灯弧的直接摄影。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "HID Lamp · EURECA",
+    "url": "https://www.eureca.de/5153-1-HID-Lamp.html",
+    "video": null,
+    "z": 21
+  },
+  "22": {
+    "audio": "unchecked",
+    "change": "喷口附近的台面随火光起伏。飞散速度仍为模拟参数。",
+    "finding": "厂商把喷出的亮银火星明确标为钛，嵌入影片未能解码核对。普通仙女棒无法证明成分。",
+    "status": "candidate",
+    "title": "Stage FX · Silver titanium sparks",
+    "url": "https://www.stagefx.eu/gerb-t1-silver-10-sec-10-feet.html",
+    "z": 22
+  },
+  "27": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "播放器只核到片头，未见叶片吸湿变色的连续演示。",
+    "lic": "",
+    "sound": null,
+    "status": "candidate",
+    "title": "Cobalt chloride paper method for transpiration · Bhaskar’s biology",
+    "url": "https://www.youtube.com/watch?v=G62FmlTp6Ds",
+    "video": null,
+    "z": 27
+  },
+  "28": {
+    "artist": "Cienciabit",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "作者说明为镍币居里摆。观察到 216.73–225.7 秒加热，尚未核对脱离和回摆全程。",
+    "lic": "",
+    "sound": null,
+    "status": "candidate",
+    "title": "Curie Point Pendulum. Experiment. - YouTube",
+    "url": "https://www.youtube.com/watch?v=Zbx0wVUeCdE",
+    "video": null,
+    "z": 28
+  },
+  "31": {
+    "anchors": [
+      [
+        0,
+        0
+      ],
+      [
+        0.106,
+        0.03
+      ],
+      [
+        0.242,
+        0.222
+      ],
+      [
+        0.282,
+        0.288
+      ],
+      [
+        0.314,
+        0.34
+      ],
+      [
+        0.64,
+        0.635
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "artist": "Hornoxe（发布页）",
+    "audio": "heard",
+    "change": "延迟匙体失稳，匙面先塌落，柄端随后退缩，银滴在杯底合并成偏心液珠。",
+    "embedded": false,
+    "finding": "浸水后先保留匙形，约 21–23 秒匙面快速脱落，细柄端继续向上回缩。17–21 秒听到轻微碰响和环境底噪，无法确认是反应声，未取得再用许可。",
+    "lic": "仅分析，未获再分发许可",
+    "sound": null,
+    "status": "verified",
+    "title": "Schmelzender Löffel aus Gallium",
+    "type": "对应实验实拍",
+    "url": "https://www.hornoxe.com/schmelzender-loeffel-aus-gallium/",
+    "video": [
+      17,
+      33
+    ],
+    "z": 31
+  },
+  "32": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "锗窗透过率有明确资料，未核到同一锗窗可见光和热像切换录像。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "ISP Optics Germanium (Ge) Windows | Edmund Optics",
+    "url": "https://www.edmundoptics.com/f/isp-optics-germanium-ge-windows/39961/",
+    "video": null,
+    "z": 32
+  },
+  "33": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "题名与目标相符，但公开播放器提示登录验证，未核实实验镜头。",
+    "lic": "",
+    "sound": null,
+    "status": "candidate",
+    "title": "Pararealgar from #Realgar by light #minerals #Arsenic #toxic #geology #chemistry - YouTube",
+    "url": "https://www.youtube.com/watch?v=2SG8l5cVUkk",
+    "video": null,
+    "z": 33
+  },
+  "34": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "普通播放器提示登录验证，未取得表针响应画面。",
+    "lic": "",
+    "sound": null,
+    "status": "candidate",
+    "title": "Weston Selenium Light Meter Demo ( Lightmeter ) - YouTube",
+    "url": "https://www.youtube.com/watch?v=tPNFsGwtxrA",
+    "video": null,
+    "z": 34
+  },
+  "35": {
+    "anchors": [
+      [
+        0,
+        0
+      ],
+      [
+        0.058,
+        0.208
+      ],
+      [
+        0.277,
+        0.328
+      ],
+      [
+        0.486,
+        0.41
+      ],
+      [
+        0.601,
+        0.49
+      ],
+      [
+        0.771,
+        0.708
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "artist": "Ingrid Reisewitz-Swertz, Dr. Nico Meuter, Prof. Dr. C. Bohrmann-Linde · Bergische Universität Wuppertal (2022)",
+    "audio": "silent",
+    "change": "裁切去掉边注，静音转码。扩散层按有限柱扩散展开，保留底层色差，取消液体旋涡和焦散。",
+    "embedded": true,
+    "finding": "原片 50–76 秒出现隔板撤离、下瓶琥珀色气体跨界扩散、上瓶变淡黄、下瓶减淡。原片后半段加速，所选段 AAC 解码为全零。",
+    "lic": "by-sa/4.0",
+    "note": "节选、裁切或缩放、静音转码",
+    "sound": null,
+    "status": "verified",
+    "title": "Diffusion von Brom",
+    "type": "对应实验实拍",
+    "url": "https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/diffusion-von-brom/",
+    "video": [
+      50,
+      76
+    ],
+    "z": 35
+  },
+  "36": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "NIST 馆藏为实物图录，未见氪-86 光源干涉计条纹移动实拍。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Krypton 86 Lamp | NBS-NIST Museum Artifacts | NIST Digital Archives",
+    "url": "https://nistdigitalarchives.contentdm.oclc.org/digital/collection/p15421coll3/id/384/",
+    "video": null,
+    "z": 36
+  },
+  "37": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "题名与目标相符，但公开播放器提示登录验证，未核实实验镜头。",
+    "lic": "",
+    "sound": null,
+    "status": "candidate",
+    "title": "Beautiful rubidium emission spectrum",
+    "url": "https://www.youtube.com/watch?v=Xka3bM8Dfa8",
+    "video": null,
+    "z": 37
+  },
+  "38": {
+    "audio": "unchecked",
+    "change": "按飞散层次错开次级绽放与余烟，色彩为示意。",
+    "finding": "实测有锶的光谱，未见能逐帧对应这场空中红星绽放的成分证据。相同颜色可以来自不同发光物种。",
+    "status": "missing",
+    "title": "Eureca · Firework spectroscopy",
+    "url": "https://www.eureca.de/5013-1-Fireworks.html",
+    "z": 38
+  },
+  "41": {
+    "artist": "Blue Buddha Boutique",
+    "audio": "unchecked",
+    "change": "新增开口环样件，膜层按入射角和光程改变反光。圆片的膜厚分布为示意。",
+    "finding": "从约 23.02、28.73、34.42 秒画面确认铌环浸液显色，环面反光在暗色、蓝色和紫色间变化。片中用开口环，不是平板，未覆盖整片膜厚梯度。",
+    "lic": "仅观察，未获再分发许可",
+    "sound": null,
+    "status": "observed",
+    "title": "Anodizing Niobium Jump Rings",
+    "url": "https://www.youtube.com/watch?v=b3RyoXtLkwY",
+    "video": [
+      23,
+      34.42
+    ],
+    "z": 41
+  },
+  "42": {
+    "artist": "PoorMansChemist",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "影片主题涉及钼蓝，尚未核到淡黄至深蓝的连续反应镜头。",
+    "lic": "",
+    "sound": null,
+    "status": "candidate",
+    "title": "Easy Preps: 12-Molybdic Acid-1-Phosphate and Molybdenum Blue",
+    "url": "https://www.youtube.com/watch?v=1yZFA5A3Bdo",
+    "video": null,
+    "z": 42
+  },
+  "43": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "动态甲状腺锝扫描研究。未核到可连续解码的原始平面动态扫描。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "The role of dynamic phase pertechnetate scanning in thyroid malignant disease.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7597502/",
+    "video": null,
+    "z": 43
+  },
+  "44": {
+    "anchors": [
+      [
+        0,
+        0
+      ],
+      [
+        0.06856,
+        0.10875
+      ],
+      [
+        0.29,
+        0.31
+      ],
+      [
+        0.45863,
+        0.49645
+      ],
+      [
+        0.69,
+        0.695
+      ],
+      [
+        0.8487,
+        0.88652
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "artist": "Philip R. Buskohl & Richard A. Vaia (2016)",
+    "audio": "silent",
+    "change": "静音转码。依据真实波前的非对称显色、复色次序调整颜色、边界和恢复过程。",
+    "embedded": false,
+    "finding": "原片为钌配合物催化的 BZ 波前，4 倍速显微摄影。金黄底色从边缘向内短暂转淡，随后恢复。介质为凝胶，展项模拟培养皿液层，几何尺度和波速不宜照搬。原 AVI 无声轨。",
+    "lic": "by-nc/4.0",
+    "note": "仅列来源与历史测量，本版不含原片和录音。",
+    "sound": null,
+    "status": "verified",
+    "title": "Belousov-Zhabotinsky autonomic hydrogel composites: Regulating waves via asymmetry · Movie S1",
+    "type": "同反应 · 凝胶介质",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5035124/",
+    "video": [
+      0,
+      14.133333
+    ],
+    "z": 44
+  },
+  "45": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "珠宝供应商的原教程明确为戒指镀铑。内嵌播放器未完成独立解码，未确认镀层从金到白的时间变化。",
+    "lic": "",
+    "sound": null,
+    "status": "candidate",
+    "title": "Step-by-Step Guide: How to Rhodium Plate a Ring | Stuller",
+    "url": "https://www.stuller.com/video/watch/78114/?categoryId=27",
+    "video": null,
+    "z": 45
+  },
+  "46": {
+    "artist": "Steven J. McKeown et al.",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "已解码实验补充影片，记录真实钯梁形变的测高结果，属于仪器重建，未计作可见光实拍。",
+    "lic": "CC BY 4.0",
+    "sound": null,
+    "status": "candidate",
+    "title": "Realization of palladium-based optomechanical cantilever hydrogen sensor · Supplementary Movie 1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6445021/",
+    "video": null,
+    "z": 46
+  },
+  "49": {
+    "artist": "TOKAI OPTICAL CO.,LTD.",
+    "audio": "unchecked",
+    "change": "未采用该来源调参或配音。",
+    "finding": "制造商题名确认材料是 ITO，公开播放器要求登录验证，未核到除雾画面。",
+    "lic": "",
+    "sound": null,
+    "status": "candidate",
+    "title": "ITO透明導電膜ヒーターガラス",
+    "url": "https://www.youtube.com/watch?v=Rwmp1e2etCk",
+    "video": null,
+    "z": 49
+  },
+  "51": {
+    "artist": "Global Chemistry Classroom",
+    "audio": "unchecked",
+    "change": "模拟分开表现浅层翻卷、下沉和结团。两段原片的器皿与条件不同，不能拼成一条实测时间线。",
+    "finding": "约 54–60 秒，中间的烧杯标注 Sb³⁺。滴落位置先出现橙团，上层向两侧扩展，底部暂时澄清。补充影片 10:45 起可见试管中的沉积。",
+    "lic": "",
+    "sound": null,
+    "status": "observed",
+    "title": "Precipitation of arsenic sulfide, antimony sulfide and bismuth sulfide",
+    "url": "https://www.youtube.com/watch?v=98hGSnM5iXQ&t=54s",
+    "video": null,
+    "z": 51,
+    "more": "https://www.bilibili.com/video/BV1ZT421e7wS/?t=645"
+  },
+  "52": {
+    "anchors": [
+      [
+        0,
+        0.53
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "artist": "Ning‐Ning Zhang, Lin‐Xu Liu, Zhen‐Yu Li, Yong‐Fang Han, Wen‐Wen Zi, Kong‐Gang Qu, Ming‐Sheng Wang, Yong Yan",
+    "audio": "heard",
+    "change": "调整叶片数、塑料高光与运动模糊，启动段为模拟。",
+    "embedded": true,
+    "finding": "论文明确 TEC1-12701 使用碲化铋热电臂。实拍光热建立温差带动黄色三叶风轮，片头已起转。同期声包含实验室底噪，不能孤立为叶片声。",
+    "lic": "by/4.0",
+    "note": "节选、裁切或缩放、静音转码，另附片中录音节选",
+    "sound": [
+      0,
+      8
+    ],
+    "status": "verified",
+    "title": "Photochromism‐Driven Full Solar Spectrum Absorption for Efficient Photo‐Thermo‐Electric Conversion · Movie S1",
+    "type": "对应实验实拍",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12884802/",
+    "video": [
+      0,
+      8
+    ],
+    "z": 52
+  },
+  "54": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "作者记录氙弧灯通电，嵌入视频未解码，弧光建立未核。",
+    "lic": "",
+    "sound": null,
+    "status": "candidate",
+    "title": "First test run of 1000W Osram xenon lamp",
+    "url": "https://benkrasnow.blogspot.com/2010/04/first-test-run-of-1000w-osram-xenon.html",
+    "video": null,
+    "z": 54
+  },
+  "55": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "火焰颜色不能证明同时分辨出 455.53 与 459.32 nm 谱线。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Caesium flame test",
+    "url": "https://www.youtube.com/watch?v=nm8nyGXLZG4",
+    "video": null,
+    "z": 55
+  },
+  "56": {
+    "audio": "unchecked",
+    "change": "调整绿环的弧面层次与烟层散射，未据此推断空中光强。",
+    "finding": "现场光谱和夜间拍摄不能把特定空中绿环与钡发射带一一对应。缺少可核实的同实验影片。",
+    "status": "missing",
+    "title": "AstroMeters · Measurement of optical spectra from fireworks",
+    "url": "https://astrometers.eu/blog/fireworks-optical-spectra/",
+    "z": 56
+  },
+  "57": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "未同时确认含镧成分与平行光束会聚的动态实拍。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Lanthanum glass",
+    "url": "https://www.youtube.com/watch?v=CaJHqa1bnlg",
+    "video": null,
+    "z": 57
+  },
+  "59": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "标题指明钠黄光与混合稀土滤片，未获取可解码原片。",
+    "lic": "",
+    "sound": null,
+    "status": "candidate",
+    "title": "Didymium Glass Filtering Sodium Flare",
+    "url": "https://www.youtube.com/watch?v=VtFsp4Gtwu8",
+    "video": null,
+    "z": 59
+  },
+  "61": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "需钷-147 源、带材变化及计数读数，产品资料不足以核对。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Thickness gauge",
+    "url": "https://www.atigauge.com/thickness-gauge/",
+    "video": null,
+    "z": 61
+  },
+  "62": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "转子制造过程未能证明钐钴转子通电换向运行。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Custom SmCo rotor",
+    "url": "https://www.youtube.com/watch?v=2OnDR1d_qWw",
+    "video": null,
+    "z": 62
+  },
+  "63": {
+    "anchors": [
+      [
+        0,
+        0.67
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "artist": "Longqiang Li, Jiayin Zhou, Junyi Han, Depeng Liu, Min Qi, Juanfang Xu, Guangqiang Yin, Tao Chen",
+    "audio": "silent",
+    "change": "按红纹调色，收窄紫外扫光并降低环境光晕。",
+    "embedded": true,
+    "finding": "254 nm 紫外照明使防伪图案中的铕配合物发红光，关灯后红色先消失。绿叶及青色余辉来自其他组分。音轨为数字静音。",
+    "lic": "by/4.0",
+    "note": "节选、裁切或缩放、静音转码",
+    "sound": null,
+    "status": "verified",
+    "title": "Finely manipulating room temperature phosphorescence by dynamic lanthanide coordination toward multi-level information security · Supplementary Movie 2",
+    "type": "对应实验实拍",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11078970/",
+    "video": [
+      3.05,
+      7.8
+    ],
+    "z": 63
+  },
+  "64": {
+    "anchors": [
+      [
+        0,
+        0.02
+      ],
+      [
+        0.688,
+        0.486
+      ],
+      [
+        0.703,
+        0.524
+      ],
+      [
+        0.72,
+        0.56
+      ],
+      [
+        1,
+        0.56
+      ]
+    ],
+    "artist": "Technische Universität München",
+    "audio": "mixed",
+    "change": "升温阶段保持吸合，越过阈值后迅速脱离，随后阻尼回摆。",
+    "embedded": false,
+    "finding": "钆金属受热后与永磁体分离，约 54.5 秒落下。原片为自由落体，摆杆回摆属展项延伸。可听撞击声，前段含 64 倍延时，未确认音画原速同步及再用许可。",
+    "lic": "",
+    "sound": null,
+    "status": "verified",
+    "title": "2390 Curie-Temperatur von Gadolinium",
+    "type": "同一过程 · 仅脱离",
+    "url": "https://av.ph.nat.tum.de/Experiment/2000/Beschreibungen/ver2390.php",
+    "video": [
+      44,
+      59
+    ],
+    "z": 64
+  },
+  "65": {
+    "anchors": [
+      [
+        0,
+        0.67
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "artist": "Jinjian Wei, Mengxin Liu, Xinan Shi, Daocheng Pan",
+    "audio": "heard",
+    "change": "重建玻璃器皿、分散液内部发光与台面反射。仅稳定发光段有实拍，开灯过程为模拟。",
+    "embedded": false,
+    "finding": "论文指明为 Ce³⁺/Tb³⁺ 共掺 NaYF₄ 纳米晶。仅核对晶体分散液受激后的稳定绿色荧光。片中前段为混合过程，不能用来推断开灯时序或宏观晶簇外形。现场声为设备底噪。",
+    "lic": "by-nc/4.0",
+    "note": "仅列来源与历史测量，本版不含原片和录音。",
+    "sound": null,
+    "status": "verified",
+    "title": "A Room-Temperature Strategy to Synthesize Ce/Tb-Codoped NaYF4 Nanoparticles with a Photoluminescence Quantum Yield Exceeding 50%",
+    "type": "实拍 · 稳定绿光",
+    "url": "https://doi.org/10.1021/acs.inorgchem.4c00220.s002",
+    "video": [
+      23.3,
+      31.3
+    ],
+    "z": 65
+  },
+  "66": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "未确认镝合金驱动振动板形成颗粒节线。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Terfenol-D",
+    "url": "https://www.youtube.com/watch?v=V5iz4aZeQyc",
+    "video": null,
+    "z": 66
+  },
+  "67": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "未确认同一氧化钬粉末换光源。硫酸钬溶液不计入。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Holmium",
+    "url": "https://www.youtube.com/watch?v=v5CNMTfWVJ8",
+    "video": null,
+    "z": 67
+  },
+  "68": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "未取得掺铒光纤放大前后功率读数的连续视频。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "EDFA CW laser",
+    "url": "https://june.uoregon.edu/experiments/edfa-cwlaser/edfa-cwlaser.html",
+    "video": null,
+    "z": 68
+  },
+  "69": {
+    "anchors": [
+      [
+        0,
+        0.62
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "artist": "Xuan Liu, Heming Chen, Yiting Wang, Yueguang Si, Hongxin Zhang, Xiaomin Li, Zhengcheng Zhang, Biao Yan, Su Jiang, Fei Wang, Shijun Weng, Wendong Xu, Dongyuan Zhao, Jiayi Zhang, Fan Zhang",
+    "audio": "silent",
+    "change": "重建玻璃器皿、分散液内部发光与台面反射。仅稳定发光段有实拍，开灯过程为模拟。",
+    "embedded": true,
+    "finding": "论文注明 NaGdF₄:80%Yb,1%Tm。片中 980 nm 激发后瓶内出现蓝光。仅核对蓝光阶段，音轨静音。",
+    "lic": "by/4.0",
+    "note": "节选、裁切或缩放、静音转码",
+    "sound": null,
+    "status": "verified",
+    "title": "Near-infrared manipulation of multiple neuronal populations via trichromatic upconversion · Supplementary Movie 1",
+    "type": "实拍 · 稳定蓝光",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8476604/",
+    "video": [
+      5.76,
+      9.51
+    ],
+    "z": 69
+  },
+  "70": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "马普量子光学所首个绿色镱-174 磁光阱为照片，Zenodo 13177244 仅提供曲线及作图文件，未取得动态捕获影像。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Yb MOT at MPQ",
+    "url": "https://www.mpq.mpg.de/7101940/new-yb-mot",
+    "video": null,
+    "z": 70
+  },
+  "71": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "单个晶体的计数变化不能证明两侧探测器符合事件。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "LYSO",
+    "url": "https://www.youtube.com/watch?v=JUst71znNVs",
+    "video": null,
+    "z": 71
+  },
+  "72": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "未确认实际切割画面对应的电极使用铪嵌芯。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Plasma Cutting Basics",
+    "url": "https://www.longevity-inc.com/resources/resources/improving-your-skills/plasma-cutting-basics",
+    "video": null,
+    "z": 72
+  },
+  "73": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "无法证明是钽电容对灯泡放电。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "Lighting LEDs from high voltage",
+    "url": "https://commons.wikimedia.org/wiki/File:Lighting_LEDs_from_high_voltage.webm",
+    "video": null,
+    "z": 73
+  },
+  "75": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "待确认钨铼热电偶实际加热与同步电压读数。",
+    "lic": "",
+    "sound": null,
+    "status": "candidate",
+    "title": "G Type Thermocouple Experiment",
+    "url": "https://www.youtube.com/watch?v=tT50tRtLaIE",
+    "video": null,
+    "z": 75
+  },
+  "77": {
+    "anchors": [
+      [
+        0,
+        0.14
+      ],
+      [
+        0.182,
+        0.318
+      ],
+      [
+        0.205,
+        0.382
+      ],
+      [
+        0.51,
+        0.601
+      ],
+      [
+        0.548,
+        0.687
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "artist": "Minwoo Choi, Sa-Rang Bae, Luhing Hu, Anh Tuan Hoang, Soo Young Kim, Jong-Hyun Ahn",
+    "audio": "silent",
+    "change": "按实拍分离红绿蓝子像素，红蓝为铱发光，绿色为其他材料。",
+    "embedded": false,
+    "finding": "原文器件制备列出蓝光 FIrpic 和红光铱配合物，绿光来自 C545T。可见矩阵切换 RGB 字形，原文件无音轨。仅限非商业使用。",
+    "lic": "by-nc/4.0",
+    "note": "仅列来源与历史测量，本版不含原片和录音。",
+    "sound": null,
+    "status": "verified",
+    "title": "Full-color active-matrix organic light-emitting diode display on human skin based on a large-area MoS2 backplane · Movie S1",
+    "type": "对应实验实拍",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7455500/",
+    "video": [
+      3.3,
+      6.98
+    ],
+    "z": 77
+  },
+  "79": {
+    "artist": "George Lisensky · Beloit College / UW–Madison MRSEC",
+    "audio": "silent",
+    "change": "让混合前沿从瓶底向上移动，保留左瓶红色，右瓶末段为低饱和灰紫色。",
+    "embedded": false,
+    "finding": "左侧金溶胶保持红色，右管加盐后自底部向上转为灰紫，原片无音轨。仅作对照，未确认再分发许可。",
+    "lic": "",
+    "sound": null,
+    "status": "verified",
+    "title": "Citrate Synthesis of Gold Nanoparticles · Step 6",
+    "type": "对应实验实拍",
+    "url": "https://chemistry.beloit.edu/edetc/nanolab/gold/",
+    "video": [
+      4,
+      23
+    ],
+    "z": 79
+  },
+  "81": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "缺少可逐帧核对的同实验原片，当前画面为模拟。",
+    "finding": "历史介绍不足以确认 535 nm 铊发射谱的真实采集。",
+    "lic": "",
+    "sound": null,
+    "status": "missing",
+    "title": "A New Element Appeared as a Green Line",
+    "url": "https://www.youtube.com/watch?v=8bREDgc138A",
+    "video": null,
+    "z": 81
+  },
+  "83": {
+    "artist": "老大南",
+    "audio": "unchecked",
+    "change": "按观察到的过程调整金属夹持、液面浮渣、初始银灰和后期干涉色。阶梯生长与出液时序经过演绎。",
+    "finding": "约 02:49–03:07 可见反光金属液面、夹具和提起时显色的铋晶体。原片有剪辑，未拍到内部逐层成核。",
+    "lic": "",
+    "sound": null,
+    "status": "observed",
+    "title": "铋晶体是什么？它为什么能变出这么多颜色",
+    "url": "https://www.bilibili.com/video/BV1nF41147wK/?t=169",
+    "video": null,
+    "z": 83
+  },
+  "84": {
+    "artist": "PSSC · Quentin Brown · Education Development Center",
+    "audio": "mixed",
+    "change": "按原片中径迹亮度的局部峰值校准出现时刻和快速衰退。模拟径迹的空间方向经重新分布。",
+    "direct": "https://archive.org/download/RutherfordAtom/RutherfordAtom.mp4",
+    "embedded": false,
+    "finding": "Hulsizer 在原片约 80 秒口述确认使用钋源。随后云室近景可辨多次细直的凝结径迹、扩散及消退。仅有讲解和底噪，未听到独立的径迹事件声。",
+    "frames": 420,
+    "lic": null,
+    "sound": null,
+    "status": "verified",
+    "title": "PSSC · The Rutherford Atom (1961)",
+    "type": "凝结径迹实拍",
+    "url": "https://archive.org/details/RutherfordAtom?t=78",
+    "video": [
+      98,
+      112
+    ],
+    "z": 84
+  },
+  "85": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "靶面闪烁只能用于标记探测事件。",
+    "finding": "原始论文报告照射铋后鉴定出 85 号元素的证据。未见同次实验靶面与计数同步记录。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Artificially Radioactive Element 85",
+    "url": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.58.672",
+    "video": [
+      0,
+      0
+    ],
+    "z": 85
+  },
+  "86": {
+    "artist": "Belén Juste · Universitat Politècnica de València",
+    "audio": "unchecked",
+    "change": "只有看清目标蚀迹及计数过程才可核对本场景。",
+    "finding": "UPV 原片约 547 秒可见读出界面上的编码，568 秒出现径迹密度计算表。未能分辨 CR-39 薄片的微观蚀迹。",
+    "lic": null,
+    "sound": null,
+    "status": "candidate",
+    "title": "UPV · Práctica de medida de radón con trazas",
+    "url": "https://www.youtube.com/watch?v=pBjA79wsgD8&t=540s",
+    "video": [
+      0,
+      0
+    ],
+    "z": 86
+  },
+  "87": {
+    "artist": "S. Aubin Research Group · William & Mary",
+    "audio": "silent",
+    "change": "按第 6 帧的光团出现时间、椭圆轮廓和后期信噪比下降重绘观察窗，原图未收录。",
+    "direct": "https://saaubi.people.wm.edu/ResearchGroup/Research/Francium_Research/FranciumMOTmovie_bis.gif",
+    "embedded": false,
+    "finding": "研究组明确标为钫-210 磁光阱的实测荧光影像。第 6 帧开始中心出现集中光团，后段信噪比逐渐下降。蓝、黄、红是成像假色，非肉眼光色。",
+    "frames": 160,
+    "lic": null,
+    "sound": null,
+    "status": "verified",
+    "title": "Movie of a high efficiency ²¹⁰Fr MOT · Aubin Group",
+    "type": "实测假色序列",
+    "url": "https://saaubi.people.wm.edu/ResearchGroup/Research/Francium_Research/Francium_Trapping.html",
+    "video": [
+      0,
+      16
+    ],
+    "z": 87
+  },
+  "88": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "老化荧光粉的亮度不能直接换算成镭活度，避免套用紫外激发画面。",
+    "finding": "1918 年腕表的实物照片记录了镭夜光漆开裂和缺损。未找到初制状态的暗室曝光连续记录。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Museum Wales · Radioactive Watches",
+    "url": "https://museum.wales/blog/1388/Radioactive-Watches-at-Amgueddfa-Cymru/",
+    "video": [
+      0,
+      0
+    ],
+    "z": 88
+  },
+  "89": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "四次 α 发射跨越不同时间尺度，脉冲间隔为压缩示意。",
+    "finding": "原始测量分辨了锕及子体的信号。未找到逐次跟踪同一衰变链的影像。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "²²⁵Ac · Digital anti-coincidence spectroscopy",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37793241/",
+    "video": [
+      0,
+      0
+    ],
+    "z": 89
+  },
+  "90": {
+    "artist": "francischeefilms",
+    "audio": "unchecked",
+    "change": "排除无钍纱罩替代品，纱罩因受热发光。",
+    "finding": "作者说明使用 Primus 含钍纱罩，播放器要求登录，未核实亮度变化和声音。",
+    "lic": null,
+    "sound": null,
+    "status": "candidate",
+    "title": "Super Bright White Light and Radioactivity · Thorium Gas Mantle",
+    "url": "https://www.youtube.com/watch?v=LGZwy1r_Zwg",
+    "video": [
+      0,
+      0
+    ],
+    "z": 90
+  },
+  "91": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "深度和同位素比值属于数据，彩色颗粒是标记。",
+    "finding": "岩芯实测的 ²³¹Pa/²³⁰Th 比值用于重建洋流。没有对应沉积过程的延时拍摄。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "NOAA NCEI · North Atlantic core GGC5",
+    "url": "https://www.ncei.noaa.gov/access/paleo-search/study/6406",
+    "video": [
+      0,
+      0
+    ],
+    "z": 91
+  },
+  "93": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "独立样品的色相受介质与浓度影响，不能推断变色顺序和速率。",
+    "finding": "五管不同价态的镎溶液有同框实物照片。未见这五份样品的连续影像。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Neptunium · Oxidation states III–VII",
+    "url": "https://commons.wikimedia.org/wiki/File:Np_ox_st.jpg",
+    "video": [
+      0,
+      0
+    ],
+    "z": 93
+  },
+  "94": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "热辉光来自衰变热积累，避免闪烁火苗或同步爆裂声。",
+    "finding": "可核对钚-238 热源芯块的炽热实物照片，未找到对应芯块在热电机内的连续实拍。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Plutonium-238 pellet",
+    "url": "https://commons.wikimedia.org/wiki/File%3APlutonium-238_pellet.jpg",
+    "video": [
+      0,
+      0
+    ],
+    "z": 94
+  },
+  "95": {
+    "artist": "William S. Hammack · EngineerGuy",
+    "audio": "mixed",
+    "change": "放宽贴近金属腔体的横向烟流，增大覆盖后的消光。警报取自剪辑影片，无法推断触发延迟。",
+    "embedded": true,
+    "finding": "实拍同一镅电离式烟感器，原片 5 秒左右第一股烟横向掠过，约 5.3 秒出现警报，6–7 秒金属壳几乎被遮住。离子轨迹属于示意，影片没有实测电流曲线。",
+    "lic": "by-sa/3.0",
+    "note": "节选、裁切或缩放、静音转码，另附片中录音节选",
+    "sound": [
+      5.25,
+      6.09
+    ],
+    "status": "verified",
+    "title": "Smoke Detector · Bill Hammack",
+    "type": "同实验 · 外部烟流",
+    "url": "https://commons.wikimedia.org/wiki/File:Smoke-engineerguy.ogv",
+    "video": [
+      3,
+      8.5
+    ],
+    "z": 95
+  },
+  "97": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "只让管尖液体带色，保留透明玻璃与弯月面。",
+    "finding": "原始照片可辨认试管尖端少量泛绿的含锫溶液。缺少同一样品在移动光源下的影像。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "ORNL · Berkelium-249",
+    "url": "https://commons.wikimedia.org/wiki/File%3ABerkelium-249_%284499934514%29.jpg",
+    "video": [
+      0,
+      0
+    ],
+    "z": 97
+  },
+  "98": {
+    "anchors": [
+      [
+        0,
+        0.302
+      ],
+      [
+        0.45,
+        0.58
+      ],
+      [
+        0.82,
+        0.823
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "artist": "Andrew Seltzman",
+    "audio": "unchecked",
+    "change": "用公开播放器逐帧检查 6.68–11.00 秒表头区域，确认指针的回落、过冲和回摆。没有提取音轨。",
+    "embedded": false,
+    "finding": "作者明确使用锎源及 BF₃ 比例计数器。实际播放中 4.48 秒指针偏右，移开慢化块后指针回落。可见的是机械表头的计数率，单次脉冲波形仍属示意。",
+    "frames": 108,
+    "lic": null,
+    "sound": null,
+    "status": "verified",
+    "title": "Californium neutron source and Nancy Wood enriched BF3 proportional counter tube",
+    "type": "仪表实拍 · 仅计数率",
+    "url": "https://www.youtube.com/watch?v=oKFcGmLgZb0",
+    "video": [
+      6.68,
+      11
+    ],
+    "z": 98
+  },
+  "99": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "吸收边位于数据图上，谱线按能量扫描。",
+    "finding": "论文记录锿配合物的 X 射线吸收光谱。没有样品随吸收边变化而可见发光的证据。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Structural and spectroscopic characterization of an einsteinium complex",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33536647/",
+    "video": [
+      0,
+      0
+    ],
+    "z": 99
+  },
+  "100": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "尘样到鉴定结果之间含有分离和测量步骤。",
+    "finding": "发现论文依据样品中分离出的放射性组分鉴定镄。未核实原样分析的活动影像。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "New Elements Einsteinium and Fermium",
+    "url": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.99.1048",
+    "video": [
+      0,
+      0
+    ],
+    "z": 100
+  },
+  "101": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "金箔上的标记代表收集位置，不赋予单原子可见亮度。",
+    "finding": "首篇鉴定论文记录反冲收集和后续鉴别，未找到同次实验的金箔受击影片。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "New Element Mendelevium",
+    "url": "https://journals.aps.org/pr/abstract/10.1103/PhysRev.98.1518",
+    "video": [
+      0,
+      0
+    ],
+    "z": 101
+  },
+  "102": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "横轴表示扫描波数，峰值对应共振位置。",
+    "finding": "研究者扫描频率并测量共振电离信号。仅能核对发射与探测的统计关系。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Laser spectroscopy of nobelium",
+    "url": "https://www.nature.com/articles/nature19345",
+    "video": [
+      0,
+      0
+    ],
+    "z": 102
+  },
+  "103": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "热表面的可见光与测得的电离效率分开解释。",
+    "finding": "表面电离实验测得第一电离能为 4.96 eV，上下不确定度为 +0.08 和 −0.07 eV。未核实同次实验视频。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Measurement of the first ionization potential of lawrencium",
+    "url": "https://cds.cern.ch/record/2008656/files/TKSato-Lr-IP_prep_nature.pdf#page=8",
+    "video": [
+      0,
+      0
+    ],
+    "z": 103
+  },
+  "104": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "样品浓度不足以肉眼辨认色带，用位置标记表征吸附。",
+    "finding": "实验室公布了 ²⁶¹Rf 的离子交换测定和分离记录。没有柱中可见色带的实拍。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "JAEA · Chemical experiments on ²⁶¹Rf",
+    "url": "https://rdreview.jaea.go.jp/tayu/ACT05E/07/0702.htm",
+    "video": [
+      0,
+      0
+    ],
+    "z": 104
+  },
+  "105": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "并排比较属于展览设计，避免把颜色当作可见浓度。",
+    "finding": "公开资料有 Db 卤化物的分离测量和对照结果。未证实两根柱子同步运行。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "JAEA · Dubnium halide complexes",
+    "url": "https://jopss.jaea.go.jp/pdfdata/AA2014-0925.pdf#page=16",
+    "video": [
+      0,
+      0
+    ],
+    "z": 105
+  },
+  "106": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "螺旋管说明输运，移动光点只表示位置。",
+    "finding": "检测到挥发性羰基配合物，论文给出色谱证据。未找到螺旋管内单个分子的可见影像。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Synthesis and detection of a seaborgium carbonyl complex",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25237098/",
+    "video": [
+      0,
+      0
+    ],
+    "z": 106
+  },
+  "107": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "挥发性通过保留行为体现，避免凭空生成肉眼可见烟雾。",
+    "finding": "含氧氯化物的挥发性由气相色谱和衰变信号确认。未核实连续实拍。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Chemical characterization of bohrium",
+    "url": "https://www.nature.com/articles/35024044",
+    "video": [
+      0,
+      0
+    ],
+    "z": 107
+  },
+  "108": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "冷暖色标出温度变化，事件所在通道表示沉积位置。",
+    "finding": "四氧化物沿温度梯度的沉积分布有实际探测结果。缺少同次实验的动态影像。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Chemical investigation of hassium",
+    "url": "https://www.nature.com/articles/nature00980",
+    "video": [
+      0,
+      0
+    ],
+    "z": 108
+  },
+  "109": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "位置相符和时间先后共同关联事件，硅条不会随探测自行发光。",
+    "finding": "发现团队记录了 109 号元素的植入和后续关联衰变。仅有探测信号可比对。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "GSI · The discovery of elements 107 to 112",
+    "url": "https://repository.gsi.de/record/200481/files/epjconf-NS160-06001.pdf#page=5",
+    "video": [
+      0,
+      0
+    ],
+    "z": 109
+  },
+  "110": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "分离器内的轨迹用于说明筛选。",
+    "finding": "GSI 记录 SHIP 分离和鉴定 ²⁶⁹Ds 的经过，未见该反冲核穿过选速场的直接影像。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "GSI · Element 110",
+    "url": "https://www.gsi.de/en/work/forschung/nustarenna/nustarenna_divisions/she_physik/research/super_heavy_elements/element_110?no_cache=1",
+    "video": [
+      0,
+      0
+    ],
+    "z": 110
+  },
+  "111": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "将靶轮机械运动与下游探测信号分开。",
+    "finding": "镍束作用于铋靶产生 ²⁷²Rg，有探测关联记录。未核实鉴定事件与靶轮运行同步影像。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "GSI · Element 111",
+    "url": "https://www.gsi.de/work/forschung/nustarenna/nustarenna_divisions/she_physik/research/super_heavy_elements/element_111?FS=1&m=1",
+    "video": [
+      0,
+      0
+    ],
+    "z": 111
+  },
+  "112": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "金表面保留反光，落点表达探测器位置。",
+    "finding": "论文通过镀金探测面上的衰变定位研究吸附。缺少对应单原子的宏观实拍。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Chemical characterization of element 112",
+    "url": "https://www.nature.com/articles/nature05761",
+    "video": [
+      0,
+      0
+    ],
+    "z": 112
+  },
+  "113": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "偏转属于路径说明，证据来自探测器记录的衰变链。",
+    "finding": "理研公布了 113 号元素的关联衰变序列。未见分离器内单个反冲核的光学记录。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "RIKEN · Element 113",
+    "url": "https://www.riken.jp/en/about/history/story/113/",
+    "video": [
+      0,
+      0
+    ],
+    "z": 113
+  },
+  "114": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "区分离散的探测位置和计算分布。",
+    "finding": "论文列出 COMPACT 阵列记录的沉积位置，并与模型计算比较。未见对应宏观影像。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Frontiers · Flerovium adsorption on gold",
+    "url": "https://www.frontiersin.org/journals/chemistry/articles/10.3389/fchem.2022.976635/full",
+    "video": [
+      0,
+      0
+    ],
+    "z": 114
+  },
+  "115": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "轨迹用于解释质量分离，读数对应质量数。",
+    "finding": "团队报告镆和鿭的直接质量数测定。未核实同一离子在仪器中飞行的实时影像。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Berkeley Lab · FIONA measures mass numbers",
+    "url": "https://newscenter.lbl.gov/2018/11/28/fiona-measures-mass-number-2-superheavy-elements-moscovium-nihonium/",
+    "video": [
+      0,
+      0
+    ],
+    "z": 115
+  },
+  "116": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "靶轮角速度不能从衰变数据倒推。",
+    "finding": "论文配套公布 ²⁹⁰Lv 及子体的实测衰变链。未核实旋转靶与当次事件的同步实拍。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Berkeley Lab · Production of Livermorium with ⁵⁰Ti",
+    "url": "https://nuclearscience.lbl.gov/2024/10/01/towards-the-discovery-of-new-elements-production-of-livermorium-z116-with-50ti/",
+    "video": [
+      0,
+      0
+    ],
+    "z": 116
+  },
+  "117": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "六分区属于展览结构，不能据此标定运转周期。",
+    "finding": "原始论文报告 117 号元素的鉴定。无法核实六扇区靶轮在当次实验中的连续录像。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Synthesis of a new element with atomic number Z = 117",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20481935/",
+    "video": [
+      0,
+      0
+    ],
+    "z": 117
+  },
+  "118": {
+    "artist": "",
+    "audio": "unchecked",
+    "change": "半衰期是统计量，展览的秒级回声只提示相关事件。",
+    "finding": "原文表列 ²⁹⁴Og 的三次事件，报告的半衰期中心值为 0.89 毫秒。没有光学衰变实拍。",
+    "lic": null,
+    "sound": null,
+    "status": "record",
+    "title": "Oganessian et al. · Physical Review C 74, 044602",
+    "url": "https://journals.aps.org/prc/pdf/10.1103/PhysRevC.74.044602#page=8",
+    "video": [
+      0,
+      0
+    ],
+    "z": 118
+  },
+  "119": {
+    "title": "Reaction of copper sulfate with iron",
+    "status": "verified",
+    "type": "同反应 · 铁屑",
+    "embedded": true,
+    "url": "https://commons.wikimedia.org/wiki/File:Reaction_of_copper_sulfate_with_iron.webm",
+    "artist": "Hugo",
+    "audio": "unchecked",
+    "note": "原片含延时，本展再次压缩为约 10 秒，缩放并静音。",
+    "lic": "by/4.0",
+    "video": [
+      0,
+      121.288
+    ],
+    "finding": "原片中铁屑进入蓝色溶液，液色逐渐变浅，后段铁屑上可见红褐色沉积。",
+    "change": "模拟换用铁片以观察浸没线。颗粒经放大，碎屑下落与提片是演示动作，时间为相对进度。",
+    "more": "https://www.chem.indiana.edu/faculty-research/faculty-resources/chemistry-demos/demo/copper-plating-a-nail/",
+    "z": 119
+  }
+}

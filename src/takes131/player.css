@@ -1,0 +1,355 @@
+#study.taking :is(.review-card, .review-panel, .magnify, .review-nav span),
+#study.taking .duo video:not(.take-film) {
+  display: none;
+}
+#study .take-menu,
+#study .take-tools,
+#study .tk-info,
+#study .tk-cues {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#study .take-menu {
+  color: var(--review-dim);
+  font-size: 12px;
+  margin: -4px 0 12px;
+  line-height: 1.6;
+}
+#study .take-menu input {
+  font-size: 12px;
+  max-width: 100%;
+}
+#study .take-menu[hidden],
+#study .take-panel [hidden] {
+  display: none;
+}
+#study :is(.take-menu, .take-panel) button {
+  border: 1px solid var(--review-seam);
+  color: var(--review-text);
+  font-size: 12px;
+  min-height: 32px;
+  padding-inline: 12px;
+  gap: 6px;
+}
+:root #study.taking .study-body :is(.take-menu, .take-panel) button[aria-pressed='true'],
+:root #study.taking .study-body .take-panel .tk-play {
+  background: var(--review-active);
+  color: var(--review-ink);
+}
+#study .take-panel :is(.tk-play, .tk-prev, .tk-next) {
+  padding: 0;
+}
+#study .take-panel svg {
+  width: 16px;
+  height: 16px;
+}
+#study .take-panel button:disabled {
+  opacity: 0.4;
+}
+#study .take-panel {
+  padding-top: 12px;
+  color: var(--review-text);
+  font-size: 13px;
+  line-height: 1.6;
+}
+#study .tk-index,
+#study .tk-info {
+  font: 11px var(--mono);
+  color: var(--review-dim);
+  font-variant-numeric: tabular-nums;
+}
+#study .tk-index {
+  margin-right: auto;
+}
+#study .tk-track {
+  margin: 9px 1px 6px;
+  background: var(--review-tint);
+  position: relative;
+  border-radius: 4px;
+}
+#study .tk-track svg {
+  display: block;
+  width: 100%;
+  height: 38px;
+  stroke: var(--review-focus);
+  opacity: 0.7;
+}
+#study .tk-track i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--review-text);
+  transform: translateX(-50%);
+}
+#study .tk-track input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: ew-resize;
+  margin: 0;
+}
+#study .tk-track:focus-within {
+  outline: 2px solid var(--review-focus);
+  outline-offset: 1px;
+}
+#study .tk-info {
+  justify-content: space-between;
+}
+#study .tk-cues {
+  margin: 10px 0 7px;
+}
+#study .tk-credit {
+  font-size: 11px;
+  color: var(--review-dim);
+  margin-top: 6px;
+}
+#study :is(.tk-credit, .take-menu) a {
+  color: var(--review-focus);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#study.taking .take-film {
+  cursor: pointer;
+}
+@media (max-width: 560px) {
+  #study .take-tools {
+    gap: 4px;
+  }
+  #study :is(.take-menu, .take-panel) button {
+    font-size: 11px;
+    min-width: 29px;
+    padding-inline: 7px;
+  }
+  #study .tk-track svg {
+    height: 30px;
+  }
+  #study.taking .duo figure {
+    height: clamp(120px, 22dvh, 240px);
+  }
+  #study .tk-info,
+  #study .tk-index {
+    font-size: 10px;
+  }
+}
+#study .tk-track.file-track {
+  height: 12px;
+  border-radius: 12px;
+  background: var(--review-seam);
+}
+#study .tk-track.file-track svg {
+  display: none;
+}
+#study .publisher {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--review-text);
+  padding: 12px 14px;
+  background: var(--review-tint);
+  border: 1px solid var(--review-seam);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+#study .publisher small {
+  color: var(--review-dim);
+  font-size: 11px;
+  display: block;
+  margin-top: 7px;
+}
+#study .publisher > div,
+#study .tk-offset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+#study .publisher a {
+  color: var(--review-focus);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-right: auto;
+}
+#study .publisher p {
+  margin: 8px 0;
+}
+#study .publisher button {
+  border: 1px solid var(--review-seam);
+  color: var(--review-text);
+  font-size: 12px;
+  padding: 5px 9px;
+  min-height: 31px;
+}
+:root #study.taking .study-body .publisher button:is([aria-pressed='true'], [aria-expanded='true']) {
+  color: var(--review-ink);
+  background: var(--review-active);
+}
+#study .tk-offset {
+  margin-top: 8px;
+}
+#study .tk-offset input {
+  background: var(--review-tint);
+  border: 1px solid var(--review-seam);
+  color: inherit;
+  padding: 6px;
+  border-radius: 5px;
+  width: 93px;
+  font: 12px var(--mono);
+}
+#study .publisher-film {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  aspect-ratio: 1.48;
+  min-height: 195px;
+  height: auto;
+}
+#study.taking .duo.solo {
+  float: none;
+  margin: 0 auto;
+  width: min(100%, 620px);
+}
+@media (max-width: 560px) {
+  #study .publisher-film {
+    max-height: 220px;
+  }
+  #study .publisher button {
+    font-size: 11px;
+  }
+}
+#study .publisher [hidden] {
+  display: none;
+}
+#study .publisher-choices span {
+  margin-right: auto;
+}
+#study .pub-timeline {
+  margin: 6px 0;
+  min-height: 23px;
+}
+#study .pub-timeline input {
+  accent-color: var(--review-focus);
+  min-width: 110px;
+  flex: 1;
+  cursor: pointer;
+}
+#study .pub-timeline output {
+  font: 11px var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--review-text);
+}
+
+#study .archive-picker {
+  width: 100%;
+  padding-top: 10px;
+  margin: 8px 0 0;
+  border-top: 1px solid var(--review-seam);
+}
+#study .archive-picker label {
+  position: relative;
+  display: flex;
+  cursor: pointer;
+  color: var(--review-text);
+  align-items: center;
+  min-height: 32px;
+  border: 1px solid var(--review-seam);
+  border-radius: 18px;
+  padding: 4px 12px;
+}
+#study .archive-picker label:focus-within {
+  outline: 2px solid var(--review-focus);
+}
+#study .archive-picker input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+#study .archive-picker span {
+  flex: 1;
+  min-width: 150px;
+}
+#study .archive-picker a {
+  display: inline-block;
+  margin-right: 4px;
+}
+#study .archive-picker output {
+  overflow-wrap: anywhere;
+}
+#study.taking .duo:has(.publisher-film) {
+  align-items: center;
+}
+#study .publisher-film {
+  min-height: 200px;
+}
+#study .publisher :is(.publisher-play, .publisher-open) {
+  font-weight: 600;
+}
+#study .publisher .publisher-open {
+  border-color: var(--review-active);
+}
+
+#study .take-shelf {
+  font:
+    12px/1.65 system-ui,
+    sans-serif;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--review-dim);
+}
+#study .take-shelf > span {
+  overflow-wrap: anywhere;
+  color: var(--review-focus);
+}
+#study .take-shelf small {
+  flex-basis: 100%;
+  font-size: 11px;
+}
+#study .take-shelf button {
+  min-height: 32px;
+  padding-inline: 10px;
+  font-size: 12px;
+  color: var(--review-text);
+  border: 1px solid var(--review-seam);
+}
+#study .take-shelf [hidden] {
+  display: none;
+}
+#study .take-shelf .shelf-open {
+  border-color: var(--review-active);
+}
+#study .take-panel:not([hidden]) + .archive-picker {
+  border-top: 1px solid var(--review-seam);
+  margin: 14px 0 6px;
+  padding-top: 10px;
+}
+
+#study .take-photo button {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #08090c;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+#study .take-photo button[aria-pressed='true'] {
+  cursor: zoom-out;
+}
+#study .take-photo button[aria-pressed='true'] img {
+  transform: scale(2.5);
+}
+#study .take-photo figcaption {
+  pointer-events: none;
+}

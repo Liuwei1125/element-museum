@@ -1,0 +1,1339 @@
+Three.js and addons
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Lucide
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2023 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2025.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The MIT License (MIT) (for portions derived from Feather)
+
+Copyright (c) 2013-2023 Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Element Museum | Third-party media and data
+
+The code licence does not cover third-party media or data. Credit the authors and retain the respective terms and the changes stated below. ShareAlike adaptations keep the listed licence. Source times are in seconds.
+
+NASA and JPL material is included for education. No endorsement is implied. Courtesy NASA/JPL-Caltech. See https://www.jpl.nasa.gov/jpl-image-use-policy/ and https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+合辑中的媒体与物性数据按各自条款署名和使用。相同方式共享的改编片段沿用标示的许可。音效含环境录音及合成拟音，非全部同期原声。时间以秒计。
+
+src/data/elements-glyphs.woff2 · Noto Sans CJK SC Regular 2.004 · © 2014–2021 Adobe
+https://github.com/notofonts/noto-cjk/tree/main/Sans/OTF/SimplifiedChinese
+SIL OFL 1.1  https://openfontlicense.org/open-font-license-official-text/
+15-glyph WOFF2 subset renamed Element Glyphs. See elements-font-OFL.txt.
+
+src/data/thermal.json · Periodic Table JSON · Bowserinator & contributors
+https://github.com/Bowserinator/Periodic-Table-JSON/tree/a4859536499c2cb7ddf2666d8273e4ec98084d0a
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Extracted 118 triples, converted K to °C, omitted uncertain entries, used diamond density from NIST SCD Z00220 (https://srdata.nist.gov/CeramicDataPortal/Scd/Z00220).
+
+src/evidence/119.mp4 · Reaction of copper sulfate with iron · Hugo
+https://commons.wikimedia.org/wiki/File:Reaction_of_copper_sulfate_with_iron.webm
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+0–121.288 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/evidence/35.mp4 · Diffusion von Brom · Ingrid Reisewitz-Swertz, Dr. Nico Meuter, Prof. Dr. C. Bohrmann-Linde · Bergische Universität Wuppertal (2022)
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/diffusion-von-brom/
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+50–76 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/evidence/52.mp4 · Photochromism‐Driven Full Solar Spectrum Absorption for Efficient Photo‐Thermo‐Electric Conversion · Movie S1 · Ning‐Ning Zhang, Lin‐Xu Liu, Zhen‐Yu Li, Yong‐Fang Han, Wen‐Wen Zi, Kong‐Gang Qu, Ming‐Sheng Wang, Yong Yan
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12884802/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+0–8 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/evidence/63.mp4 · Finely manipulating room temperature phosphorescence by dynamic lanthanide coordination toward multi-level information security · Supplementary Movie 2 · Longqiang Li, Jiayin Zhou, Junyi Han, Depeng Liu, Min Qi, Juanfang Xu, Guangqiang Yin, Tao Chen
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11078970/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+3.05–7.8 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/evidence/69.mp4 · Near-infrared manipulation of multiple neuronal populations via trichromatic upconversion · Supplementary Movie 1 · Xuan Liu, Heming Chen, Yiting Wang, Yueguang Si, Hongxin Zhang, Xiaomin Li, Zhengcheng Zhang, Biao Yan, Su Jiang, Fei Wang, Shijun Weng, Wendong Xu, Dongyuan Zhao, Jiayi Zhang, Fan Zhang
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8476604/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+5.76–9.51 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/evidence/95.mp4 · Smoke Detector · Bill Hammack · William S. Hammack · EngineerGuy
+https://commons.wikimedia.org/wiki/File:Smoke-engineerguy.ogv
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+3–8.5 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/evidence/take52.mp3 · Photochromism‐Driven Full Solar Spectrum Absorption for Efficient Photo‐Thermo‐Electric Conversion · Movie S1 · Ning‐Ning Zhang, Lin‐Xu Liu, Zhen‐Yu Li, Yong‐Fang Han, Wen‐Wen Zi, Kong‐Gang Qu, Ming‐Sheng Wang, Yong Yan
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12884802/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+0–8 s. Excerpt mixed and encoded as MP3.
+
+src/evidence/take95.mp3 · Smoke Detector · Bill Hammack · William S. Hammack · EngineerGuy
+https://commons.wikimedia.org/wiki/File:Smoke-engineerguy.ogv
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+5.25–6.09 s. Excerpt mixed and encoded as MP3.
+
+src/field/bubbles.mp3 · Water bubbles chortling.ogg · stephan · PDSounds 397
+https://commons.wikimedia.org/wiki/File:Water_bubbles_chortling.ogg
+Public domain
+31.8–35.8 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/buzz.mp3 · Aggressive electric buzzing.ogg · stephan · PDSounds 93
+https://commons.wikimedia.org/wiki/File:Aggressive_electric_buzzing.ogg
+Public domain
+0.65–4.65 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/drip.mp3 · Emptying syringe in water slow.ogg · ezwa · PDSounds 144
+https://commons.wikimedia.org/wiki/File:Emptying_syringe_in_water_slow.ogg
+Public domain
+0.027–1.227 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/fire.mp3 · Fire Crackle.wav · Dma62
+https://commons.wikimedia.org/wiki/File:Fire_Crackle.wav
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+5.765–10.765 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/fireworks.mp3 · Fireworks in distance 3.ogg · ezwa · PDSounds 711
+https://commons.wikimedia.org/wiki/File:Fireworks_in_distance_3.ogg
+Public domain
+20.444–24.444 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/glass.mp3 · Binging glass.ogg · hugh · PDSounds 548
+https://commons.wikimedia.org/wiki/File:Binging_glass.ogg
+Public domain
+10.759–12.359 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/k-water.mp3 · Alkalimetalle · Ingrid Reisewitz-Swertz, Dr. Nico Meuter, Prof. Dr. C. Bohrmann-Linde, Bergische Universität Wuppertal 2020
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/reaktion-mit-wasser-lithium-natrium-und-kalium/
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+286.96–290.51 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/knob.mp3 · Metal rotary knob.ogg · stephan · PDSounds 172
+https://commons.wikimedia.org/wiki/File:Metal_rotary_knob.ogg
+Public domain
+2.8–4 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/lighter.mp3 · Cheap cigarette lighter.ogg · stephan · PDSounds 233
+https://commons.wikimedia.org/wiki/File:Cheap_cigarette_lighter.ogg
+Public domain
+0.118–1.318 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/metal.mp3 · Metal box springs open.ogg · stephan · PDSounds 173
+https://commons.wikimedia.org/wiki/File:Metal_box_springs_open.ogg
+Public domain
+0.043–1.043 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/mg-room.mp3 · Erdalkalimetallversuche · Ingrid Reisewitz-Swertz, Dr. Nico Meuter, Bergische Universität Wuppertal 2019
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/erdalkalimetallversuche-calcium-und-magnesium/
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+129.6–135.4 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/motor.mp3 · Compressor motor.ogg · stephan · PDSounds 63
+https://commons.wikimedia.org/wiki/File:Compressor_motor.ogg
+Public domain
+0.102–3.402 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/pour.mp3 · Boiling water being poured into a mug for tea.ogg · cori · PDSounds 508
+https://commons.wikimedia.org/wiki/File:Boiling_water_being_poured_into_a_mug_for_tea.ogg
+Public domain
+6.5–9.5 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/sizzle.mp3 · Dry grass burning in open fireplace.ogg · ezwa · PDSounds 303
+https://commons.wikimedia.org/wiki/File:Dry_grass_burning_in_open_fireplace.ogg
+Public domain
+0.025–4.025 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/sloshing.mp3 · Water sloshing in a small bottle.ogg · tamanders · PDSounds 248
+https://commons.wikimedia.org/wiki/File:Water_sloshing_in_a_small_bottle.ogg
+Public domain
+1–3 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/splash.mp3 · Bathtub water splashes.ogg · gradha · PDSounds 775
+https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg
+Public domain
+37.525–39.125 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/steam.mp3 · Water vaporizing on hot stones.ogg · natalie · PDSounds 217
+https://commons.wikimedia.org/wiki/File:Water_vaporizing_on_hot_stones.ogg
+Public domain
+0.102–4.102 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/switch.mp3 · Dipswitch on off.ogg · stephan · PDSounds 87
+https://commons.wikimedia.org/wiki/File:Dipswitch_on_off.ogg
+Public domain
+0.133–1.133 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/field/vent.mp3 · Zzrrrp sizzle.ogg · stephan · PDSounds 383
+https://commons.wikimedia.org/wiki/File:Zzrrrp_sizzle.ogg
+Public domain
+0.116–1.116 s. Excerpt downmixed to mono, level adjusted and encoded as MP3.
+
+src/lighting/measuring.hdr · Vintage Measuring Lab · Oliksiy Yakovlyev
+https://polyhaven.com/a/vintage_measuring_lab
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+HDR environment map used for lighting.
+
+src/room/source02.mp3 · Geiger Counter 0,13 µS/h (Normal Background Radiation) · TimoSchmied
+https://freesound.org/people/TimoSchmied/sounds/640511/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+12–15.2 s. Excerpt mixed and encoded as MP3.
+
+src/room/source04.mp3 · Geiger counter clicks (BG, NO RADIATION) · cookies+policy
+https://freesound.org/people/cookies%2Bpolicy/sounds/555922/
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+6.4–9.6 s. Excerpt mixed and encoded as MP3.
+
+src/room/source12.mp3 · vacuum pump.wav · reg7783
+https://freesound.org/people/reg7783/sounds/632646/
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+15.6–18.8 s. Excerpt mixed and encoded as MP3.
+
+src/room/source41.mp3 · Glass_Bottles_02.wav · dheming
+https://freesound.org/people/dheming/sounds/197563/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+30.8–34 s. Excerpt mixed and encoded as MP3.
+
+src/room/source52.mp3 · high-voltage-discharge-1.wav · follytowers
+https://freesound.org/people/follytowers/sounds/415960/
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+7.4–10.6 s. Excerpt mixed and encoded as MP3.
+
+src/room/source61.mp3 · Torch - Ignite flame on soft · ldezem
+https://freesound.org/people/ldezem/sounds/386385/
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+0–0.75 s. Excerpt mixed and encoded as MP3.
+
+src/room/source63.mp3 · Gas burner test · SpinOpel
+https://freesound.org/people/SpinOpel/sounds/827989/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+6.3–9.5 s. Excerpt mixed and encoded as MP3.
+
+src/room/source70.mp3 · boiling-water.wav · radwoc
+https://freesound.org/people/radwoc/sounds/256788/
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+2.5–5.7 s. Excerpt mixed and encoded as MP3.
+
+src/room/source82.mp3 · Metal Flap Magnet.flac · Slivinson
+https://freesound.org/people/Slivinson/sounds/582620/
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+5.5–8.7 s. Excerpt mixed and encoded as MP3.
+
+src/room/source92.mp3 · Relay · MrAuralization
+https://freesound.org/people/MrAuralization/sounds/203600/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+6.4–9.6 s. Excerpt mixed and encoded as MP3.
+
+src/room/sourcea0.mp3 · Clicky Knob Turning.wav · shewbox
+https://freesound.org/people/shewbox/sounds/30827/
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+9.2–12.4 s. Excerpt mixed and encoded as MP3.
+
+src/room/sourcea2.mp3 · Radial knob clicks turning dial · el_boss
+https://freesound.org/people/el_boss/sounds/643563/
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+3–6.2 s. Excerpt mixed and encoded as MP3.
+
+src/room/sourcec0.mp3 · Fluorescent Lamp 090324.wav · LG
+https://freesound.org/people/LG/sounds/69868/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+0–3.2 s. Excerpt mixed and encoded as MP3.
+
+src/room/sourcec3.mp3 · Fluorescent Shop Light with Magnetic Ballast Startup · TehBreakerPanel
+https://freesound.org/people/TehBreakerPanel/sounds/513210/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+5.4–8.6 s. Excerpt mixed and encoded as MP3.
+
+src/specimen-photos/1.webp · Hydrogenglow.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Hydrogenglow.jpg
+https://images-of-elements.com/hydrogen.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/10.webp · Neon-glow.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Neon-glow.jpg
+https://images-of-elements.com/neon.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/100.webp · Fermium-Ytterbium Alloy.jpg · Ben E. Lewis
+https://commons.wikimedia.org/wiki/File:Fermium-Ytterbium_Alloy.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/101.webp · Berkeley 60-inch cyclotron.jpg · U.S. Department of Energy · Office of Public Affairs
+https://commons.wikimedia.org/wiki/File:Berkeley_60-inch_cyclotron.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/102.webp · Part of UNILAC GSI.jpg · LSDSL
+https://commons.wikimedia.org/wiki/File:Part_of_UNILAC_GSI.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/103.webp · 96904536.thumb3.jpeg · Lawrence Berkeley National Laboratory
+https://commons.wikimedia.org/wiki/File:96904536.thumb3.jpeg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/104.webp · Californium.jpg · U.S. Department of Energy
+https://commons.wikimedia.org/wiki/File:Californium.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/105.webp · Диплом на открытие 105 элемента.jpg · 苏联部长会议发明和发现事务委员会
+https://commons.wikimedia.org/wiki/File:%D0%94%D0%B8%D0%BF%D0%BB%D0%BE%D0%BC_%D0%BD%D0%B0_%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D0%B8%D0%B5_105_%D1%8D%D0%BB%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/106.webp · Seaborg in lab - restoration.jpg · 摄影者未署名 · Bammesk 修复
+https://commons.wikimedia.org/wiki/File:Seaborg_in_lab_-_restoration.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/107.webp · GSI-Darmstadt-Südbau.jpg · commander-pirx at German Wikipedia
+https://commons.wikimedia.org/wiki/File:GSI-Darmstadt-S%C3%BCdbau.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/108.webp · GSI, Darmstadt, Juli 2015 (4).JPG · Alexander Blecher · blecher.info
+https://commons.wikimedia.org/wiki/File:GSI,_Darmstadt,_Juli_2015_(4).JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/109.webp · Particle detector in revision.jpg · LSDSL
+https://commons.wikimedia.org/wiki/File:Particle_detector_in_revision.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/11.webp · Na (Sodium).jpg · Dnn87
+https://commons.wikimedia.org/wiki/File:Na_(Sodium).jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/110.webp · ESR01.jpg · LSDSL
+https://commons.wikimedia.org/wiki/File:ESR01.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/111.webp · Backdrop for presentation of Röntgenium, element 111, at GSI Darmstadt.JPG · Alexander Blecher · blecher.info
+https://commons.wikimedia.org/wiki/File:Backdrop_for_presentation_of_R%C3%B6ntgenium,_element_111,_at_GSI_Darmstadt.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/112.webp · Lonely magnet.jpg · Maxim Bilovitskiy
+https://commons.wikimedia.org/wiki/File:Lonely_magnet.jpg
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/113.webp · At Tokyo 2024 135.jpg · Mike Peel · www.mikepeel.net
+https://commons.wikimedia.org/wiki/File:At_Tokyo_2024_135.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/114.webp · SCIENCE (54934885834).jpg · U.S. Department of Energy
+https://commons.wikimedia.org/wiki/File:SCIENCE_(54934885834).jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/115.webp · SCIENCE (54934885839).jpg · U.S. Department of Energy
+https://commons.wikimedia.org/wiki/File:SCIENCE_(54934885839).jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/116.webp · SCIENCE (54934948025).jpg · U.S. Department of Energy
+https://commons.wikimedia.org/wiki/File:SCIENCE_(54934948025).jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/117.webp · Berkelium.jpg · Oak Ridge National Laboratory · USDOE
+https://commons.wikimedia.org/wiki/File:Berkelium.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/118.webp · RIAN archive 110291 Kozulin checking the experiment readiness of the supersensitive analyzer.jpg · RIA Novosti archive, image #110291 / Sergey Pyatakov / CC-BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:RIAN_archive_110291_Kozulin_checking_the_experiment_readiness_of_the_supersensitive_analyzer.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/12.webp · Mg ribbon.jpg · 2x910
+https://commons.wikimedia.org/wiki/File:Mg_ribbon.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/13.webp · Aluminium.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Aluminium.jpg
+https://images-of-elements.com/aluminium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/14.webp · Silicon wafer.jpg · Inductiveload
+https://commons.wikimedia.org/wiki/File:Silicon_wafer.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/15.webp · Red phosphorus.jpg · GOKLuLe
+https://commons.wikimedia.org/wiki/File:Red_phosphorus.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/16.webp · Native sulfur (Vodinskoe Deposit; quarry near Samara, Russia) 9.jpg · James St. John
+https://commons.wikimedia.org/wiki/File:Native_sulfur_(Vodinskoe_Deposit;_quarry_near_Samara,_Russia)_9.jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/17.webp · Chlorine-sample-flip.jpg · Benjah-bmm27 · Materialscientist
+https://commons.wikimedia.org/wiki/File:Chlorine-sample-flip.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/18.webp · Argon-glow.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Argon-glow.jpg
+https://images-of-elements.com/argon.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/19.webp · Potassium.JPG · Dnn87
+https://commons.wikimedia.org/wiki/File:Potassium.JPG
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/2.webp · Helium-glow.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Helium-glow.jpg
+https://images-of-elements.com/helium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/20.webp · Calcium.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Calcium.jpg
+https://images-of-elements.com/calcium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/21.webp · Scandium, Sc.jpg · JanDerChemiker
+https://commons.wikimedia.org/wiki/File:Scandium,_Sc.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/22.webp · Titanium.jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Titanium.jpg
+https://images-of-elements.com/titanium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/23.webp · Vanadium-pieces.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Vanadium-pieces.jpg
+https://images-of-elements.com/vanadium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/24.webp · Chromium.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Chromium.jpg
+https://images-of-elements.com/chromium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/25.webp · Manganese element.jpg · W. Oelen
+https://commons.wikimedia.org/wiki/File:Manganese_element.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/26.webp · Visualisation magnetic field.jpg · Timovn
+https://commons.wikimedia.org/wiki/File:Visualisation_magnetic_field.jpg
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/27.webp · Kobalt 13g.jpg · Alchemist-hp · www.pse-mendelejew.de
+https://commons.wikimedia.org/wiki/File:Kobalt_13g.jpg
+CC BY-SA 3.0 de  https://creativecommons.org/licenses/by-sa/3.0/de/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/28.webp · Nickel chunk.jpg · Materialscientist at English Wikipedia
+https://commons.wikimedia.org/wiki/File:Nickel_chunk.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/29.webp · NATIVE COPPER - DENDRITES, MADJAROVO DEPOSIT - EARTH AND MAN NATIONAL MUSEUM, SOFIA.jpg · Motekov
+https://commons.wikimedia.org/wiki/File:NATIVE_COPPER_-_DENDRITES,_MADJAROVO_DEPOSIT_-_EARTH_AND_MAN_NATIONAL_MUSEUM,_SOFIA.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/3.webp · 0.5 grams lithium under argon.jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:0.5_grams_lithium_under_argon.jpg
+https://images-of-elements.com/lithium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/30.webp · Galvanized surface.jpg · Splarka
+https://commons.wikimedia.org/wiki/File:Galvanized_surface.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/31.webp · Solid gallium (Ga).jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Solid_gallium_(Ga).jpg
+https://images-of-elements.com/gallium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/32.webp · Polycrystalline-germanium.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Polycrystalline-germanium.jpg
+https://images-of-elements.com/germanium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/33.webp · Arsenic (33 As).jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Arsenic_(33_As).jpg
+https://images-of-elements.com/arsenic.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/34.webp · Selenium.jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Selenium.jpg
+https://images-of-elements.com/selenium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/35.webp · Bromine-ampoule.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Bromine-ampoule.jpg
+https://images-of-elements.com/bromine.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/36.webp · Krypton-glow.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Krypton-glow.jpg
+https://images-of-elements.com/krypton.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/37.webp · Rb5.JPG · Dnn87
+https://commons.wikimedia.org/wiki/File:Rb5.JPG
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/38.webp · Strontium-1.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Strontium-1.jpg
+https://images-of-elements.com/strontium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/39.webp · Piece of Yttrium.jpg · Jan Anskeit
+https://commons.wikimedia.org/wiki/File:Piece_of_Yttrium.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/4.webp · Gold-coated Engineering Design Unit (EDU) Primary Mirror Segment (4809492454).jpg · Drew Noel · NASA Webb
+https://commons.wikimedia.org/wiki/File:Gold-coated_Engineering_Design_Unit_(EDU)_Primary_Mirror_Segment_(4809492454).jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/40.webp · Zirconium-pieces.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Zirconium-pieces.jpg
+https://images-of-elements.com/zirconium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/41.webp · Niobium strips.JPG · Mauro Cateb
+https://commons.wikimedia.org/wiki/File:Niobium_strips.JPG
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/42.webp · Molybdenum.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Molybdenum.jpg
+https://images-of-elements.com/molybdenum.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/43.webp · Technetium-sample-cropped.jpg · Marco Cardin · Double sharp 裁切
+https://commons.wikimedia.org/wiki/File:Technetium-sample-cropped.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/44.webp · Ruthenium crystal.jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Ruthenium_crystal.jpg
+https://images-of-elements.com/ruthenium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/45.webp · Rhodium (Rh).jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Rhodium_(Rh).jpg
+https://images-of-elements.com/rhodium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/46.webp · Palladium (46 Pd).jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Palladium_(46_Pd).jpg
+https://images-of-elements.com/palladium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/47.webp · Silver crystal.jpg · Alchemist-hp · www.pse-mendelejew.de · Waugsberg 后期
+https://commons.wikimedia.org/wiki/File:Silver_crystal.jpg
+CC BY-SA 3.0 de  https://creativecommons.org/licenses/by-sa/3.0/de/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/48.webp · Cadmium (48 Cd).jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Cadmium_(48_Cd).jpg
+https://images-of-elements.com/cadmium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/49.webp · Indium wire.jpg · Dschwen
+https://commons.wikimedia.org/wiki/File:Indium_wire.jpg
+CC BY 2.5  https://creativecommons.org/licenses/by/2.5/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/5.webp · Boron.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Boron.jpg
+https://images-of-elements.com/boron.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/50.webp · Tin-2.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Tin-2.jpg
+https://images-of-elements.com/tin.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/51.webp · Antimony-4.jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Antimony-4.jpg
+https://images-of-elements.com/antimony.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/52.webp · Tellurium2.jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Tellurium2.jpg
+https://images-of-elements.com/tellurium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/53.webp · Iodine-sample.jpg · Benjah-bmm27
+https://commons.wikimedia.org/wiki/File:Iodine-sample.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/54.webp · Xenon-glow.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Xenon-glow.jpg
+https://images-of-elements.com/xenon.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/55.webp · Cesium.jpg · Dnn87
+https://commons.wikimedia.org/wiki/File:Cesium.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/56.webp · Barium (56 Ba).jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Barium_(56_Ba).jpg
+https://images-of-elements.com/barium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/57.webp · Lanthanum.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Lanthanum.jpg
+https://images-of-elements.com/lanthanum.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/58.webp · Cerium2.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Cerium2.jpg
+https://images-of-elements.com/cerium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/59.webp · Praseodymium.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Praseodymium.jpg
+https://images-of-elements.com/praseodymium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/6.webp · Round Brilliant Cut Diamond.jpg · Petra Gems
+https://commons.wikimedia.org/wiki/File:Round_Brilliant_Cut_Diamond.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/60.webp · 4 Neodymium magnets from hard disks-6175.jpg · © Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons)
+https://commons.wikimedia.org/wiki/File:4_Neodymium_magnets_from_hard_disks-6175.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/61.webp · Promethium-147 solution.jpg · Oak Ridge National Laboratory
+https://commons.wikimedia.org/wiki/File:Promethium-147_solution.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/62.webp · Samarium-2.jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Samarium-2.jpg
+https://images-of-elements.com/samarium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/63.webp · Europium.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Europium.jpg
+https://images-of-elements.com/europium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/64.webp · Gadolinium-2.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Gadolinium-2.jpg
+https://images-of-elements.com/gadolinium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/65.webp · Terbium-2.jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Terbium-2.jpg
+https://images-of-elements.com/terbium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/66.webp · Dysprosium-2.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Dysprosium-2.jpg
+https://images-of-elements.com/dysprosium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/67.webp · Holmium(III) oxide.jpg · wiki[ät]filousoph.sent.com
+https://commons.wikimedia.org/wiki/File:Holmium(III)_oxide.jpg
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/68.webp · Erbium-2.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Erbium-2.jpg
+https://images-of-elements.com/erbium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/69.webp · Thulium-2.jpg · Jurii · images-of-elements.com
+https://commons.wikimedia.org/wiki/File:Thulium-2.jpg
+https://images-of-elements.com/thulium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/7.webp · Nitrogen-glow.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Nitrogen-glow.jpg
+https://images-of-elements.com/nitrogen.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/70.webp · Ytterbium-3.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Ytterbium-3.jpg
+https://images-of-elements.com/ytterbium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/71.webp · Lutetium.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Lutetium.jpg
+https://images-of-elements.com/lutetium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/72.webp · Hafnium (72 Hf).jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Hafnium_(72_Hf).jpg
+https://images-of-elements.com/hafnium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/73.webp · Tantalum.jpg · Jurii
+https://commons.wikimedia.org/wiki/File:Tantalum.jpg
+https://images-of-elements.com/tantalum.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/74.webp · Tungsten filament in an incandescent light.JPG · Pixelmaniac pictures
+https://commons.wikimedia.org/wiki/File:Tungsten_filament_in_an_incandescent_light.JPG
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/75.webp · Pure rhenium bead, arc melted, 21 grams. Original size in cm - 1.5 x 1.7.jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Pure_rhenium_bead,_arc_melted,_21_grams._Original_size_in_cm_-_1.5_x_1.7.jpg
+https://images-of-elements.com/rhenium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/76.webp · Osmium microstructure.jpg · Noblemetals
+https://commons.wikimedia.org/wiki/File:Osmium_microstructure.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/77.webp · Iridium-2.jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Iridium-2.jpg
+https://images-of-elements.com/iridium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/78.webp · Platinum crystals.jpg · Periodictableru
+https://commons.wikimedia.org/wiki/File:Platinum_crystals.jpg
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/79.webp · Gold nugget (Australia) 4 (16848647509).jpg · James St. John
+https://commons.wikimedia.org/wiki/File:Gold_nugget_(Australia)_4_(16848647509).jpg
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/8.webp · Liquid oxygen in a beaker (cropped and retouched).jpg · Nika Glover · USAF
+https://commons.wikimedia.org/wiki/File:Liquid_oxygen_in_a_beaker_(cropped_and_retouched).jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/80.webp · Drops of Mercury.jpg · Faysal0Mahmud
+https://commons.wikimedia.org/wiki/File:Drops_of_Mercury.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/81.webp · Thallium (81 Tl).jpg · Images of Elements
+https://commons.wikimedia.org/wiki/File:Thallium_(81_Tl).jpg
+https://images-of-elements.com/thallium.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/82.webp · Lead-2.jpg · Chemical Elements
+https://commons.wikimedia.org/wiki/File:Lead-2.jpg
+https://images-of-elements.com/lead.php
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/83.webp · Bismuth Crystals.JPG · Maxim Bilovitskiy
+https://commons.wikimedia.org/wiki/File:Bismuth_Crystals.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/84.webp · Polonium on brass sheet.jpg · 范皓程
+https://commons.wikimedia.org/wiki/File:Polonium_on_brass_sheet.jpg
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/85.webp · Astatine-211 in bismuth target.jpg · Sadahiro Naka, Kazuhiro Ooe, Yoshifumi Shirakami, Kenta Kurimoto, Toshihiro Sakai, Kazuhiro Takahashi, Atsushi Toyoshima, Yang Wang, Hiromitsu Haba, Hiroki Kato, Noriyuki Tomiyama & Tadashi Watabe
+https://commons.wikimedia.org/wiki/File:Astatine-211_in_bismuth_target.jpg
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/86.webp · Radon detector.jpg · CKristiansen
+https://commons.wikimedia.org/wiki/File:Radon_detector.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/87.webp · Cold atoms experiment 04.JPG · Tomasz Kawalec
+https://commons.wikimedia.org/wiki/File:Cold_atoms_experiment_04.JPG
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/88.webp · WWI German altimeter radium painted.jpg · Smithsonian National Air and Space Museum
+https://commons.wikimedia.org/wiki/File:WWI_German_altimeter_radium_painted.jpg
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/89.webp · Actinium sample (31481701837).png · Oak Ridge National Laboratory
+https://commons.wikimedia.org/wiki/File:Actinium_sample_(31481701837).png
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/9.webp · Fluoro liquido a -196°C 1.jpg · Fulvio314
+https://commons.wikimedia.org/wiki/File:Fluoro_liquido_a_-196%C2%B0C_1.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/90.webp · Thorium-1.jpg · W. Oelen
+https://commons.wikimedia.org/wiki/File:Thorium-1.jpg
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/91.webp · Protactinium-233.jpg · ENERGY.GOV
+https://commons.wikimedia.org/wiki/File:Protactinium-233.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/92.webp · Ames Process uranium biscuit.jpg · The Ames Laboratory · USDOE
+https://commons.wikimedia.org/wiki/File:Ames_Process_uranium_biscuit.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/93.webp · Np ox st.jpg · Los Alamos National Laboratory
+https://commons.wikimedia.org/wiki/File:Np_ox_st.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/94.webp · Plutonium pellet.jpg · U.S. Department of Energy
+https://commons.wikimedia.org/wiki/File:Plutonium_pellet.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/95.webp · Americium microscope.jpg · Bionerd
+https://commons.wikimedia.org/wiki/File:Americium_microscope.jpg
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/96.webp · Curium-248.png · Martyn Poliakoff
+https://commons.wikimedia.org/wiki/File:Curium-248.png
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/97.webp · Berkelium metal.jpg · Oak Ridge National Laboratory · USDOE
+https://commons.wikimedia.org/wiki/File:Berkelium_metal.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/98.webp · CfShield.JPG · U.S. Department of Energy
+https://commons.wikimedia.org/wiki/File:CfShield.JPG
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/specimen-photos/99.webp · Einsteinium.jpg · R. G. Haire · USDOE · Materialscientist 修整
+https://commons.wikimedia.org/wiki/File:Einsteinium.jpg
+Public domain
+Original or Commons thumbnail encoded as WebP, composition preserved.
+
+src/takes131/bi-001.jpg · Cristalización de bismuto.001 - Santiago.jpg · Fernando Losada Rodríguez
+https://commons.wikimedia.org/wiki/File:Cristalizaci%C3%B3n_de_bismuto.001_-_Santiago.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Commons thumbnail.
+
+src/takes131/bi-002.jpg · Cristalización de bismuto.002 - Santiago.jpg · Fernando Losada Rodríguez
+https://commons.wikimedia.org/wiki/File:Cristalizaci%C3%B3n_de_bismuto.002_-_Santiago.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Commons thumbnail.
+
+src/takes131/bi-101.jpg · Cristalización de bismuto.101 - Santiago.jpg · Fernando Losada Rodríguez
+https://commons.wikimedia.org/wiki/File:Cristalizaci%C3%B3n_de_bismuto.101_-_Santiago.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+Commons thumbnail.
+
+src/takes131/iron-in.mp4 · Reaktionen zwischen Metallen und Metallsalzlösungen · Ingrid Reisewitz-Swertz, Dr. Nico Meuter · Bergische Universität Wuppertal 2019
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/reaktionen-zwischen-metallen-und-metallsalzloesungen/
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+19.8–28.44 s. Trimmed and encoded as MP4. crop=400:560:452:100, silent.
+
+src/takes131/iron-out.mp4 · Reaktionen zwischen Metallen und Metallsalzlösungen · Ingrid Reisewitz-Swertz, Dr. Nico Meuter · Bergische Universität Wuppertal 2019
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/reaktionen-zwischen-metallen-und-metallsalzloesungen/
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+65.8–73.76 s. Trimmed and encoded as MP4. crop=400:560:452:100, silent.
+
+src/takes131/k-bowl.mp4 · Potassium metal in water.webm · Maxim Bilovitskiy
+https://commons.wikimedia.org/wiki/File:Potassium_metal_in_water.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+14.8–27.52 s. Trimmed and encoded as MP4. scale=768:432, audio gain -2 dB.
+
+src/takes131/k-side.mp4 · Reaktion mit Wasser — Lithium, Natrium und Kalium · Ingrid Reisewitz-Swertz, Dr. Nico Meuter, Prof. Dr. C. Bohrmann-Linde · Bergische Universität Wuppertal 2020
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/reaktion-mit-wasser-lithium-natrium-und-kalium/
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+296.08–304.88 s. Trimmed and encoded as MP4. scale=768:432, audio gain -9 dB.
+
+src/takes131/k-top.mp4 · Reaktion mit Wasser — Lithium, Natrium und Kalium · Ingrid Reisewitz-Swertz, Dr. Nico Meuter, Prof. Dr. C. Bohrmann-Linde · Bergische Universität Wuppertal 2020
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/reaktion-mit-wasser-lithium-natrium-und-kalium/
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+286.16–294.96 s. Trimmed and encoded as MP4. scale=768:432, audio gain -9 dB.
+
+src/takes131/mg-front.mp4 · Erdalkalimetallversuche — Calcium und Magnesium · Ingrid Reisewitz-Swertz, Dr. Nico Meuter · Bergische Universität Wuppertal 2019
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/erdalkalimetallversuche-calcium-und-magnesium/
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+129.6–135.4 s. Trimmed and encoded as MP4. scale=768:432, audio gain 24 dB.
+
+src/takes131/mg-shade.mp4 · 11. Добивање базен оксид.webm · Petrovskyz
+https://commons.wikimedia.org/wiki/File:11._%D0%94%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D1%9A%D0%B5_%D0%B1%D0%B0%D0%B7%D0%B5%D0%BD_%D0%BE%D0%BA%D1%81%D0%B8%D0%B4.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+3.25325–9.634625 s. Trimmed and encoded as MP4. scale=720:404, audio gain 0 dB.
+
+src/takes131/precipitate.jpg · Orangenes Antimonsulfid (Sb2S3) fällt beim Ansäuern der Arsengruppe aus.jpg · Johannes Schneider
+https://commons.wikimedia.org/wiki/File:Orangenes_Antimonsulfid_(Sb2S3)_f%C3%A4llt_beim_Ans%C3%A4uern_der_Arsengruppe_aus.jpg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+JPEG as supplied.
+
+src/takes131/rain.mp4 · Golden rain demonstration.webm · Sartnuphon
+https://commons.wikimedia.org/wiki/File:Golden_rain_demonstration.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+141.474667–150.083267 s. Trimmed and encoded as MP4. setsar=1, silent.
+
+src/takes131/silver-coil.mp4 · Single Displacement AgNO3 and Cu.ogv · North Carolina School of Science and Mathematics · NCSSMDistanceEd
+https://commons.wikimedia.org/wiki/File:Single_Displacement_AgNO3_and_Cu.ogv
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+15.482133–22.989633 s. Trimmed and encoded as MP4. scale=640:480, audio gain -3 dB.
+
+src/takes131/silver-mass.mp4 · Single Displacement AgNO3 and Cu.ogv · North Carolina School of Science and Mathematics · NCSSMDistanceEd
+https://commons.wikimedia.org/wiki/File:Single_Displacement_AgNO3_and_Cu.ogv
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+37.6376–44.8448 s. Trimmed and encoded as MP4. scale=640:480, audio gain -3 dB.
+
+src/takes131/silver.mp4 · Reaktionen zwischen Metallen und Metallsalzlösungen · Ingrid Reisewitz-Swertz, Dr. Nico Meuter · Bergische Universität Wuppertal 2019
+https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/reaktionen-zwischen-metallen-und-metallsalzloesungen/
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+25.8–43.6 s. Trimmed and encoded as MP4. crop=400:560:770:100, silent.
+
+src/takes131/tin.mp4 · Zinc displaces Tin.webm · Qiang Fu
+https://commons.wikimedia.org/wiki/File:Zinc_displaces_Tin.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+20.92–32.32 s. Trimmed and encoded as MP4. setsar=1, silent.
+
+src/trials/10-real.mp4 · Plasma globe 23s.webm · Colin
+https://commons.wikimedia.org/wiki/File:Plasma_globe_23s.webm
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+From src/witness/10.mp4, frames 22–93, crop 308:198:0:55, resized and muted.
+
+src/trials/47-real.mp4 · Silver.webm · Bilovitskiy
+https://commons.wikimedia.org/wiki/File:Silver.webm
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+From src/witness/47.mp4, frames 25–96, crop 336:216:72:20, resized and muted.
+
+src/trials/50-real.mp4 · Zinc displaces Tin.webm · Qiang Fu
+https://commons.wikimedia.org/wiki/File:Zinc_displaces_Tin.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+From src/witness/50.mp4, frames 21–92, crop 336:216:32:32, resized and muted.
+
+src/witness/1.mp4 · Hydrogen balloon explosion 2.webm · Maxim Bilovitskiy
+https://commons.wikimedia.org/wiki/File:Hydrogen_balloon_explosion_2.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+4.5–20.5 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/10.mp4 · Plasma globe 23s.webm · Colin
+https://commons.wikimedia.org/wiki/File:Plasma_globe_23s.webm
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+8–12.8 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/11.mp4 · Sodium Metal in Water.ogv · Alan Kuehner
+https://commons.wikimedia.org/wiki/File:Sodium_Metal_in_Water.ogv
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+32.36–39 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/12.mp4 · 11. Добивање базен оксид.webm · Petrovskyz
+https://commons.wikimedia.org/wiki/File:11._%D0%94%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D1%9A%D0%B5_%D0%B1%D0%B0%D0%B7%D0%B5%D0%BD_%D0%BE%D0%BA%D1%81%D0%B8%D0%B4.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+3.57–9.4 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/13.mp4 · PH EM IN DEMO 70016A V0526 Thompson Jumping Ring AC Part 1.webm · UniServeScienceVIDEO
+https://commons.wikimedia.org/wiki/File:PH_EM_IN_DEMO_70016A_V0526_Thompson_Jumping_Ring_AC_Part_1.webm
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+202–208 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/16.mp4 · 104. Горење на сулфур во кислород.webm · Deni Ingilizovski
+https://commons.wikimedia.org/wiki/File:104._%D0%93%D0%BE%D1%80%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D1%81%D1%83%D0%BB%D1%84%D1%83%D1%80_%D0%B2%D0%BE_%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%80%D0%BE%D0%B4.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+29–35 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/19.mp4 · Potassium metal in water.webm · Maxim Bilovitskiy
+https://commons.wikimedia.org/wiki/File:Potassium_metal_in_water.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+20.96–26.75 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/2.mp4 · Emissions Spectra · Helium · North Carolina School of Science and Mathematics
+https://commons.wikimedia.org/wiki/File:Emissions_Spectra.webm
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+202–208 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/20.mp4 · 83. Боење на пламен.ogg · Дени Ингилизовски
+https://commons.wikimedia.org/wiki/File:83._%D0%91%D0%BE%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D0%BF%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD.ogg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+39.6–43.26 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/23.mp4 · 125. Хемиски чај (оксидациски состојби на ванадиумот).webm · Deni Ingilizovski
+https://commons.wikimedia.org/wiki/File:125._%D0%A5%D0%B5%D0%BC%D0%B8%D1%81%D0%BA%D0%B8_%D1%87%D0%B0%D1%98_(%D0%BE%D0%BA%D1%81%D0%B8%D0%B4%D0%B0%D1%86%D0%B8%D1%81%D0%BA%D0%B8_%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%98%D0%B1%D0%B8_%D0%BD%D0%B0_%D0%B2%D0%B0%D0%BD%D0%B0%D0%B4%D0%B8%D1%83%D0%BC%D0%BE%D1%82).webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+46–56 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/24.mp4 · Concentration Effect on Chemical Equilibrium (chromate and dichromate).webm · NCSSMDistanceEd
+https://commons.wikimedia.org/wiki/File:Concentration_Effect_on_Chemical_Equilibrium_(chromate_and_dichromate).webm
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+55–64 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/25.mp4 · 59. Камелеон со лижавче.ogg · Deni Ingilizovski
+https://commons.wikimedia.org/wiki/File:59._%D0%9A%D0%B0%D0%BC%D0%B5%D0%BB%D0%B5%D0%BE%D0%BD_%D1%81%D0%BE_%D0%BB%D0%B8%D0%B6%D0%B0%D0%B2%D1%87%D0%B5.ogg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+33–39 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/26.mp4 · Lj13DCrueI0-Burning Steel Wool.webm · Dahlin Science
+https://commons.wikimedia.org/wiki/File:Lj13DCrueI0-Burning_Steel_Wool.webm
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+21–28 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/29.mp4 · 83. Боење на пламен.ogg · Дени Ингилизовски
+https://commons.wikimedia.org/wiki/File:83._%D0%91%D0%BE%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D0%BF%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD.ogg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+71.4–74.2 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/3.mp4 · 83. Боење на пламен.ogg · Дени Ингилизовски
+https://commons.wikimedia.org/wiki/File:83._%D0%91%D0%BE%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D0%BF%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD.ogg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+10.7–14.3 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/30.mp4 · Growing electrolytic zinc crystal (40x fast forward).webm · François Nguyen
+https://commons.wikimedia.org/wiki/File:Growing_electrolytic_zinc_crystal_(40x_fast_forward).webm
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+5–35 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/39.mp4 · YBCO video.webm · Maxim Bilovitskiy
+https://commons.wikimedia.org/wiki/File:YBCO_video.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+74–80 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/47.mp4 · Silver.webm · Bilovitskiy
+https://commons.wikimedia.org/wiki/File:Silver.webm
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+2.8–9.1 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/48.mp4 · Real-time monitoring of CdTe quantum dots growth in aqueous solution · Supplementary Video S1 · P. F. G. M. da Costa et al.
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10991554/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+11.5–24.1 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/5.mp4 · Plonacy boran etylu.ogv · Antek123
+https://commons.wikimedia.org/wiki/File:Plonacy_boran_etylu.ogv
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+0.05–6.44 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/50.mp4 · Zinc displaces Tin.webm · Qiang Fu
+https://commons.wikimedia.org/wiki/File:Zinc_displaces_Tin.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+0.8–6.8 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/53.mp4 · Physical Properties of Iodine.ogv · NCSSMDistanceEd
+https://commons.wikimedia.org/wiki/File:Physical_Properties_of_Iodine.ogv
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+8–16 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/58.mp4 · FeCe · Skatebiker at English Wikipedia
+https://commons.wikimedia.org/wiki/File:FeCe.gif
+Public domain
+0–6 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/60.mp4 · What can you do with a Neodymium magnet and a copper pipe-.webm · Avichal Sharma
+https://commons.wikimedia.org/wiki/File:What_can_you_do_with_a_Neodymium_magnet_and_a_copper_pipe-.webm
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+19.6–25 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/7.mp4 · 57. Ружа во течен азот.ogg · Deni Ingilizovski
+https://commons.wikimedia.org/wiki/File:57._%D0%A0%D1%83%D0%B6%D0%B0_%D0%B2%D0%BE_%D1%82%D0%B5%D1%87%D0%B5%D0%BD_%D0%B0%D0%B7%D0%BE%D1%82.ogg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+35.45–41.21 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/74.mp4 · Light-Bulb-Filament-engineerguy.ogv · Bill Hammack (William S. Hammack)
+https://commons.wikimedia.org/wiki/File:Light-Bulb-Filament-engineerguy.ogv
+CC BY-SA 3.0  https://creativecommons.org/licenses/by-sa/3.0/
+1.55–6.05 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/76.mp4 · Osmium crystal strips grown using CVD method.webm · François Nguyen
+https://commons.wikimedia.org/wiki/File:Osmium_crystal_strips_grown_using_CVD_method.webm
+CC BY 2.0  https://creativecommons.org/licenses/by/2.0/
+4–9 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/78.mp4 · 34. Каталитичка оксидација на амонијак · Карас Студио
+https://commons.wikimedia.org/wiki/File:34._%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%D1%87%D0%BA%D0%B0_%D0%BE%D0%BA%D1%81%D0%B8%D0%B4%D0%B0%D1%86%D0%B8%D1%98%D0%B0_%D0%BD%D0%B0_%D0%B0%D0%BC%D0%BE%D0%BD%D0%B8%D1%98%D0%B0%D0%BA.ogv
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+19.6–25.6 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/8.mp4 · O2test.ogv · Markus Klawonn
+https://commons.wikimedia.org/wiki/File:O2test.ogv
+CC BY-SA 2.0 de  https://creativecommons.org/licenses/by-sa/2.0/de/
+16.72–20.18 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/80.mp4 · Fluorescent lamp-electronic ballast starter-movie VNr°0001.ogv · D-Kuru/Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Fluorescent_lamp-electronic_ballast_starter-movie_VNr%C2%B00001.ogv
+CC BY-SA 3.0 at  https://creativecommons.org/licenses/by-sa/3.0/at/
+0–3.13 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/82.mp4 · Golden rain demonstration.webm · Sartnuphon
+https://commons.wikimedia.org/wiki/File:Golden_rain_demonstration.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+129.35–133.35, 139–141 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/92.mp4 · Testing homemade Geiger counter with a uranium glass vase.webm · jo0ls
+https://commons.wikimedia.org/wiki/File:Testing_homemade_Geiger_counter_with_a_uranium_glass_vase.webm
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+3–7 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/96.mp4 · mars-pathfinder-deploying-apxs · NASA/JPL-Caltech
+https://science.nasa.gov/resource/mars-pathfinder-deploying-apxs/
+NASA media guidelines  https://www.nasa.gov/nasa-brand-center/images-and-media/
+0–7.58 s. Excerpt resized or cropped, muted and encoded as MP4.
+
+src/witness/mic1.mp3 · Hydrogen balloon explosion 2.webm · Maxim Bilovitskiy
+https://commons.wikimedia.org/wiki/File:Hydrogen_balloon_explosion_2.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+1.18–2.05 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic104.mp3 · Integrated SAM · NASA/GSFC · Rob Andreoli
+https://svs.gsfc.nasa.gov/10206/
+NASA media guidelines  https://www.nasa.gov/nasa-brand-center/images-and-media/
+2–7 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic105.mp3 · Integrated SAM · NASA/GSFC · Rob Andreoli
+https://svs.gsfc.nasa.gov/10206/
+NASA media guidelines  https://www.nasa.gov/nasa-brand-center/images-and-media/
+50–55 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic109.mp3 · GLAST LAT Testing · B-Roll · NASA/GSFC
+https://svs.gsfc.nasa.gov/10165/
+NASA media guidelines  https://www.nasa.gov/nasa-brand-center/images-and-media/
+42–47 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic11.mp3 · Sodium Metal in Water.ogv · Alan Kuehner
+https://commons.wikimedia.org/wiki/File:Sodium_Metal_in_Water.ogv
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+33.8–41.51 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic118.mp3 · GLAST LAT Testing · B-Roll · NASA/GSFC
+https://svs.gsfc.nasa.gov/10165/
+NASA media guidelines  https://www.nasa.gov/nasa-brand-center/images-and-media/
+65–70 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic12.mp3 · 11. Добивање базен оксид.webm · Petrovskyz
+https://commons.wikimedia.org/wiki/File:11._%D0%94%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D1%9A%D0%B5_%D0%B1%D0%B0%D0%B7%D0%B5%D0%BD_%D0%BE%D0%BA%D1%81%D0%B8%D0%B4.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+3.4–7.5 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic19.mp3 · Potassium metal in water.webm · Maxim Bilovitskiy
+https://commons.wikimedia.org/wiki/File:Potassium_metal_in_water.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+23.38–27.43 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic20.mp3 · 83. Боење на пламен.ogg · Дени Ингилизовски
+https://commons.wikimedia.org/wiki/File:83._%D0%91%D0%BE%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D0%BF%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD.ogg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+40.66–45.4 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic25.mp3 · 59. Камелеон со лижавче.ogg · Deni Ingilizovski
+https://commons.wikimedia.org/wiki/File:59._%D0%9A%D0%B0%D0%BC%D0%B5%D0%BB%D0%B5%D0%BE%D0%BD_%D1%81%D0%BE_%D0%BB%D0%B8%D0%B6%D0%B0%D0%B2%D1%87%D0%B5.ogg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+20–24.76 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic26.mp3 · Lj13DCrueI0-Burning Steel Wool.webm · Dahlin Science
+https://commons.wikimedia.org/wiki/File:Lj13DCrueI0-Burning_Steel_Wool.webm
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+20–28.7 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic29.mp3 · 83. Боење на пламен.ogg · Дени Ингилизовски
+https://commons.wikimedia.org/wiki/File:83._%D0%91%D0%BE%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D0%BF%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD.ogg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+72.23–77.25 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic3.mp3 · 83. Боење на пламен.ogg · Дени Ингилизовски
+https://commons.wikimedia.org/wiki/File:83._%D0%91%D0%BE%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D0%BF%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD.ogg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+14.35–17.49 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic38.mp3 · Fireworks happy new year..webm · EEIM
+https://commons.wikimedia.org/wiki/File:Fireworks_happy_new_year..webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+17.515–21.152 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic39.mp3 · YBCO video.webm · Maxim Bilovitskiy
+https://commons.wikimedia.org/wiki/File:YBCO_video.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+26–32 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic56.mp3 · Fireworks happy new year..webm · EEIM
+https://commons.wikimedia.org/wiki/File:Fireworks_happy_new_year..webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+8.56–11.27 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic57.mp3 · Lichtbrechung (Linsen) · Rhetos
+https://commons.wikimedia.org/wiki/File:Lichtbrechung_(Linsen).webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+63–68 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic58.mp3 · Firesteel.wav · Benboncan
+https://freesound.org/people/Benboncan/sounds/66457/
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+1.72–5.17 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic60.mp3 · What can you do with a Neodymium magnet and a copper pipe-.webm · Avichal Sharma
+https://commons.wikimedia.org/wiki/File:What_can_you_do_with_a_Neodymium_magnet_and_a_copper_pipe-.webm
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+23.38–23.96 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic7.mp3 · 57. Ружа во течен азот.ogg · Deni Ingilizovski
+https://commons.wikimedia.org/wiki/File:57._%D0%A0%D1%83%D0%B6%D0%B0_%D0%B2%D0%BE_%D1%82%D0%B5%D1%87%D0%B5%D0%BD_%D0%B0%D0%B7%D0%BE%D1%82.ogg
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+39.38–41.62 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic72.mp3 · Torch cutting machine · Sounds of Changes
+https://commons.wikimedia.org/wiki/File:Torch_cutting_machine.webm
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+11–16 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic73.mp3 · Lighting LEDs from high voltage · DrAntonioCarlosMdeQueiroz
+https://commons.wikimedia.org/wiki/File:Lighting_LEDs_from_high_voltage.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+95–99.5 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic74.mp3 · lamp click_on_off.wav · simosco
+https://freesound.org/people/simosco/sounds/235540/
+CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+0.23–0.69 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic78.mp3 · 34. Каталитичка оксидација на амонијак · Карас Студио
+https://commons.wikimedia.org/wiki/File:34._%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%B8%D1%82%D0%B8%D1%87%D0%BA%D0%B0_%D0%BE%D0%BA%D1%81%D0%B8%D0%B4%D0%B0%D1%86%D0%B8%D1%98%D0%B0_%D0%BD%D0%B0_%D0%B0%D0%BC%D0%BE%D0%BD%D0%B8%D1%98%D0%B0%D0%BA.ogv
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+17–22.65 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic8.mp3 · O2test.ogv · Markus Klawonn
+https://commons.wikimedia.org/wiki/File:O2test.ogv
+CC BY-SA 2.0 de  https://creativecommons.org/licenses/by-sa/2.0/de/
+16.67–18.52 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic80.mp3 · Fluorescent lamp-electronic ballast starter-movie VNr°0001.ogv · D-Kuru/Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Fluorescent_lamp-electronic_ballast_starter-movie_VNr%C2%B00001.ogv
+CC BY-SA 3.0 at  https://creativecommons.org/licenses/by-sa/3.0/at/
+0–3.11 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic88.mp3 · Radioactive Radium Clock.webm · RadRadiation
+https://commons.wikimedia.org/wiki/File:Radioactive_Radium_Clock.webm
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+3–7 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic92.mp3 · Testing homemade Geiger counter with a uranium glass vase.webm · jo0ls
+https://commons.wikimedia.org/wiki/File:Testing_homemade_Geiger_counter_with_a_uranium_glass_vase.webm
+CC BY 3.0  https://creativecommons.org/licenses/by/3.0/
+3–7 s. Excerpt mixed and encoded as MP3.
+
+src/witness/mic95.mp3 · Blinking smoke alarm.webm · Fumikas Sagisavas
+https://commons.wikimedia.org/wiki/File:Blinking_smoke_alarm.webm
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+1–5 s. Excerpt mixed and encoded as MP3.
+
+src/witness/miccontact.mp3 · Potassium metal in water.webm · Maxim Bilovitskiy
+https://commons.wikimedia.org/wiki/File:Potassium_metal_in_water.webm
+CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+7.7–11 s. Excerpt mixed and encoded as MP3.

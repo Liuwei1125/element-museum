@@ -1,0 +1,648 @@
+#plates,
+#portfolio {
+  width: min(1210px, 95vw);
+  max-width: 95vw;
+  max-height: 95dvh;
+  height: fit-content;
+  margin: auto;
+  padding: 0;
+  inset: 0;
+  border-radius: 20px;
+  background: #10151e;
+  border: 1px solid #ffffff20;
+  box-shadow: 0 20px 110px #000b;
+  overflow: auto;
+  color: #ebf1f9;
+}
+#plates[open],
+#portfolio[open] {
+  display: block;
+  animation: plate-open 0.2s ease-out;
+}
+@keyframes plate-open {
+  from {
+    opacity: 0.4;
+    transform: translateY(7px);
+  }
+}
+.plateHeading,
+.plateStep,
+.provenance,
+.provenance nav,
+.provenance a,
+.plateZoom {
+  display: flex;
+  align-items: center;
+}
+.plateHeading {
+  gap: 18px;
+  padding: 17px 23px;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #10151ef9;
+  border-bottom: 1px solid #ffffff0c;
+}
+.plateHeading small {
+  font: 10px var(--mono);
+  letter-spacing: 0.15em;
+  color: #9baec8;
+}
+.plateHeading h2 {
+  font-size: 21px;
+  letter-spacing: 0.03em;
+  margin: 5px 0 0;
+}
+.plateStep {
+  margin-left: auto;
+  gap: 10px;
+  color: #a3b3c9;
+  font: 12px var(--mono);
+}
+.plateHeading button,
+.plateZoom button {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #c7d3e4;
+}
+.plateHeading button:hover,
+.plateZoom button:hover,
+.plateZoom [aria-pressed='true'] {
+  background: #ffffff20;
+  color: white;
+}
+.plateHeading .dismiss {
+  background: #ffffff0e;
+}
+.plateViews {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: #ffffff17;
+}
+.plateViews figure {
+  position: relative;
+  height: min(57dvh, 37vw, 575px);
+  margin: 0;
+  isolation: isolate;
+  background: #05070b;
+  overflow: hidden;
+}
+.plateViews .plateMesh {
+  background: radial-gradient(ellipse, #212b3b, #080c12 77%);
+}
+.plateViews .holder,
+.photoPan,
+#plates #scene,
+#plates .fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.photoPan img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+.plateZoom,
+.plateViews figcaption {
+  position: absolute;
+  background: #080d15b8;
+  border: 1px solid #ffffff28;
+  backdrop-filter: blur(15px);
+  border-radius: 30px;
+}
+.plateZoom {
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 4px;
+}
+.plateZoom button:nth-child(2) {
+  font: 12px var(--mono);
+  width: 42px;
+}
+.plateViews figcaption {
+  top: 14px;
+  left: 14px;
+  font-size: 12px;
+  padding: 7px 13px;
+  pointer-events: none;
+}
+.plateFoot {
+  padding: 19px 24px 20px;
+}
+.plateFoot h3 {
+  font-size: 17px;
+  line-height: 1.5;
+}
+.plateFoot p {
+  color: #b8c3d5;
+  line-height: 1.65;
+  margin: 6px 0 13px;
+}
+.provenance {
+  font-size: 12px;
+  color: #9baac2;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.provenance span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.provenance nav {
+  margin-left: auto;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.provenance a {
+  gap: 4px;
+  color: #c0dcff;
+}
+.provenance a:hover {
+  text-decoration: underline;
+}
+.provenance svg {
+  height: 12px;
+  width: 12px;
+}
+.comparePlate {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  right: 3%;
+  padding: 8px 14px;
+  gap: 7px;
+  border-radius: 21px;
+  font-size: 13px;
+  border: 1px solid #b5c5ff36;
+  color: #d6dbff;
+  background: #121621bc;
+  backdrop-filter: blur(15px);
+}
+.comparePlate svg {
+  width: 16px;
+  height: 16px;
+}
+.comparePlate:hover {
+  border-color: #c4c8ff99;
+}
+.full .comparePlate {
+  top: 78px;
+  right: 20px;
+}
+@media (max-width: 760px) {
+  #plates,
+  #portfolio {
+    width: 96vw;
+    max-width: 96vw;
+    border-radius: 14px;
+  }
+  .plateHeading {
+    gap: 5px;
+    padding: 11px 9px 11px 14px;
+  }
+  .plateHeading small {
+    font-size: 8px;
+    letter-spacing: 0.05em;
+  }
+  .plateHeading h2 {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+  .plateStep {
+    gap: 0;
+    font-size: 10px;
+  }
+  .plateViews {
+    grid-template-columns: 1fr;
+  }
+  .plateViews figure {
+    height: min(30dvh, 74vw);
+  }
+  .plateZoom {
+    bottom: 7px;
+    right: 8px;
+    left: auto;
+    transform: none;
+  }
+  .plateZoom button {
+    width: 30px;
+    height: 31px;
+  }
+  .plateViews figcaption {
+    top: 7px;
+    left: 8px;
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+  .plateFoot {
+    padding: 13px 15px;
+  }
+  .plateFoot p {
+    font-size: 13px;
+  }
+  .provenance nav {
+    gap: 10px;
+    margin-left: 0;
+  }
+  .comparePlate {
+    top: 8px;
+    right: 1px;
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+}
+.focusPlate,
+.plateSwap {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  left: 3%;
+  gap: 6px;
+  padding: 8px 13px;
+  min-height: 33px;
+  color: #d6dbff;
+  background: #121621bc;
+  border-radius: 20px;
+  border: 1px solid #b5c5ff36;
+  backdrop-filter: blur(14px);
+  font-size: 13px;
+}
+.focusPlate[aria-pressed='true'],
+#plates .plateZoom button[aria-pressed='true'] {
+  color: #d7fff5;
+  background: #275953c7;
+  border-color: #a2dbda58;
+}
+#plates .plateSwap {
+  top: 14px;
+  right: 14px;
+  left: auto;
+  font-size: 12px;
+  min-height: 30px;
+  padding: 6px 12px;
+}
+#plates .plateMesh figcaption {
+  max-width: calc(100% - 158px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plateSwap svg,
+.focusPlate svg {
+  width: 15px;
+  height: 15px;
+}
+.plateSwap:hover,
+.focusPlate:hover {
+  border-color: #c4c8ff99;
+}
+.lab .focusPlate,
+.static .focusPlate {
+  display: none;
+}
+.full .focusPlate {
+  top: 78px;
+  left: 20px;
+}
+#plates.plateSolo {
+  width: 96vw;
+  max-width: 96vw;
+}
+#plates.plateSolo .plateViews {
+  grid-template-columns: 1fr;
+}
+#plates.plateSolo .plateMesh {
+  height: calc(94dvh - 90px);
+}
+#plates.plateSolo .platePhoto,
+#plates.plateSolo .plateFoot {
+  display: none;
+}
+@media (max-width: 760px) {
+  .focusPlate {
+    top: 8px;
+    left: 1px;
+    font-size: 12px;
+    padding: 7px 10px;
+    min-height: 30px;
+  }
+  #plates .plateSwap {
+    top: 7px;
+    right: 8px;
+    font-size: 11px;
+    min-height: 26px;
+    padding: 5px 9px;
+  }
+  #plates .plateMesh figcaption {
+    max-width: calc(100% - 133px);
+  }
+  #plates .plateZoom button:nth-child(2) {
+    width: 35px;
+  }
+  #plates.plateSolo .plateMesh {
+    height: calc(94dvh - 70px);
+  }
+}
+
+/* Calibrated comparison keeps the actual WebGL specimen interactive. */
+#plates {
+  --guide: #9ee2d5;
+  --guideBg: #1d3738;
+  --guideText: #c5d4e6;
+}
+[data-theme='light'] #plates {
+  --guide: #11675f;
+  --guideBg: #dcefea;
+  --guideText: #485c76;
+}
+#plates .plateBar,
+#plates .plateAdjustment,
+#plates .plateModes,
+#plates .plateAdjustment label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#plates .plateBar,
+#plates .plateAdjustment {
+  color: var(--guideText);
+  font-size: 12px;
+  padding: 9px 22px;
+  border-bottom: 1px solid var(--edge);
+}
+#plates .plateModes {
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  gap: 2px;
+  padding: 3px;
+}
+#plates .plateBar button,
+#plates .plateFit {
+  color: inherit;
+  border-radius: 9px;
+  gap: 6px;
+  padding: 7px 11px;
+  min-height: 31px;
+  font-size: 13px;
+}
+#plates .plateBar button:hover,
+#plates .plateFit:hover {
+  background: var(--edge);
+}
+#plates .plateBar button[aria-pressed='true'] {
+  background: var(--guideBg);
+  color: var(--guide);
+}
+#plates .plateBar svg,
+#plates .plateFit svg {
+  width: 15px;
+  height: 15px;
+}
+#plates .plateBar i {
+  width: 15px;
+  height: 12px;
+  border: 1px solid;
+  border-radius: 3px;
+  background: linear-gradient(to right, currentColor 44%, transparent 44%);
+}
+#plates .plateCue {
+  line-height: 1.6;
+}
+#plates .plateViews {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#plates:not(.plateSolo)[data-align]:not([data-align='pair']) .plateViews {
+  grid-template-columns: 1fr;
+}
+#plates:not(.plateSolo)[data-align]:not([data-align='pair']) .plateMesh {
+  height: min(53dvh, 69vw, 525px);
+  isolation: auto;
+}
+#plates:not([data-align='pair']) .platePhoto {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  z-index: 1;
+  background: transparent;
+  pointer-events: none;
+}
+#plates .photoPan {
+  pointer-events: auto;
+  overflow: hidden;
+  background: #05070b;
+}
+#plates[data-align='wipe'] .photoPan {
+  clip-path: inset(0 calc(100% - var(--seam)) 0 0);
+}
+#plates[data-align='blend'] .photoPan {
+  background: transparent;
+}
+#plates:not(.plateSolo):not([data-align='pair']) .plateZoom {
+  left: auto;
+  right: 14px;
+  pointer-events: auto;
+  transform: none;
+  z-index: 2;
+}
+#plates:not([data-align='pair']) .platePhoto .plateZoom {
+  left: 14px;
+  right: auto;
+}
+#plates:not(.plateSolo):not([data-align='pair']) .plateMesh figcaption {
+  left: auto;
+  right: 14px;
+  z-index: 2;
+  max-width: calc(100% - 170px);
+}
+#plates:not(.plateSolo):not([data-align='pair']) .plateMesh:has(.plateSwap:not([hidden])) figcaption {
+  right: 152px;
+  max-width: calc(100% - 320px);
+}
+#plates .plateDivider {
+  position: absolute;
+  left: var(--seam);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  z-index: 2;
+  background: linear-gradient(transparent, #f0fff7e0 50px, #f0fff7e0 calc(100% - 50px), transparent);
+  pointer-events: none;
+  cursor: ew-resize;
+  touch-action: none;
+  transform: translateX(-1px);
+}
+#plates .plateDivider i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 42px;
+  height: 42px;
+  background: #101a25ce;
+  border: 1px solid #e4fcfae6;
+  border-radius: 50%;
+  box-shadow: 0 1px 10px #061b2575;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+#plates .plateDivider:before {
+  content: '';
+  position: absolute;
+  inset: min(56px, 25%) -22px;
+  pointer-events: auto;
+}
+#plates .plateDivider:focus-visible {
+  outline: none;
+}
+#plates .plateDivider:focus-visible i,
+#plates .plateDivider:hover i {
+  background: #acede3;
+  color: #123d39;
+  box-shadow: 0 0 0 3px #061b2575;
+}
+#plates .plateDivider[aria-valuenow='0'] i {
+  left: 21px;
+  pointer-events: auto;
+}
+#plates .plateDivider[aria-valuenow='100'] i {
+  left: -19px;
+  pointer-events: auto;
+}
+#plates .plateAdjustment {
+  flex-wrap: wrap;
+  padding-block: 7px;
+  justify-content: center;
+}
+#plates .plateAdjustment label {
+  gap: 8px;
+  white-space: nowrap;
+}
+#plates .plateAdjustment input {
+  width: min(16vw, 184px);
+  padding: 0;
+  margin: 0;
+  accent-color: var(--guide);
+  cursor: pointer;
+  min-height: 28px;
+}
+#plates .plateAdjustment output {
+  width: 37px;
+  font: 12px var(--mono);
+  text-align: right;
+}
+#plates .plateFit {
+  border: 1px solid var(--edge);
+}
+#plates .plateGuide {
+  margin: -4px 0 14px;
+  color: var(--guide);
+  font-size: 13px;
+  line-height: 1.6;
+}
+#plates .plateGuide::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  margin: 0 8px 2px 0;
+}
+#plates.plateSolo :is(.plateBar, .plateAdjustment, .plateDivider) {
+  display: none;
+}
+@media (max-width: 760px) {
+  #plates .plateBar {
+    flex-direction: column;
+    gap: 6px;
+    padding: 7px 10px;
+    align-items: stretch;
+  }
+  #plates .plateCue {
+    font-size: 11px;
+    text-align: center;
+  }
+  #plates .plateModes button {
+    flex: 1;
+    padding-inline: 3px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  #plates .plateAdjustment {
+    padding: 6px 10px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  #plates .plateAdjustment label:first-child {
+    flex: 1;
+  }
+  #plates .plateAdjustment input {
+    flex: 1;
+    min-width: 60px;
+  }
+  #plates[data-align='blend'] .plateAdjustment label:first-child {
+    flex-basis: 100%;
+  }
+  #plates[data-align='blend'] .plateAdjustment label:nth-child(2) {
+    flex: 1;
+  }
+  #plates .plateAdjustment label {
+    gap: 4px;
+  }
+  #plates .plateFit {
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  #plates .plateGuide {
+    font-size: 12px;
+  }
+  #plates:not(.plateSolo):not([data-align='pair']) .plateZoom {
+    right: 7px;
+  }
+  #plates:not([data-align='pair']) .platePhoto .plateZoom {
+    left: 7px;
+    right: auto;
+  }
+  #plates:not(.plateSolo):not([data-align='pair']) .plateMesh figcaption {
+    right: 7px;
+    max-width: calc(100% - 145px);
+  }
+  #plates:not(.plateSolo):not([data-align='pair']) .plateMesh:has(.plateSwap:not([hidden])) figcaption {
+    right: 135px;
+    max-width: calc(100% - 265px);
+  }
+}
+@media (max-width: 370px) {
+  #plates:not([data-align='pair']) .plateZoom {
+    padding-inline: 2px;
+  }
+  #plates:not([data-align='pair']) .plateZoom button {
+    width: 26px;
+    font-size: 10px;
+  }
+  #plates:not([data-align='pair']) .plateZoom button:nth-child(2) {
+    width: 34px;
+  }
+}
+
+#plates .photoPan:focus-visible {
+  outline: 2px solid #b4f1df;
+  outline-offset: -3px;
+}
+#plates .plateDivider:focus-visible i {
+  outline: 2px solid #113c36;
+}

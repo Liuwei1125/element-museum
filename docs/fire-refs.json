@@ -1,0 +1,122 @@
+[
+  {
+    "z": 1,
+    "url": "https://commons.wikimedia.org/wiki/File:Hydrogen_balloon_explosion_2.webm",
+    "title": "Hydrogen balloon explosion 2",
+    "kind": "film",
+    "seen": true,
+    "audio": "mixed",
+    "finding": "原速段约 1.3 秒听到短促爆响，伴有人声。慢镜段火团向两侧展开，明亮的下缘先退，上部红橙色卷流后散。慢动作有后期音效。",
+    "change": "用三维旋涡替换原有重叠发光团，重做球颈皱褶、破膜碎片、残留胶片和绳结。"
+  },
+  {
+    "z": 3,
+    "url": "https://commons.wikimedia.org/wiki/File:83._%D0%91%D0%BE%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D0%BF%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD.ogg",
+    "title": "Flame tests · Lithium",
+    "kind": "film",
+    "seen": true,
+    "audio": "mixed",
+    "finding": "约 11–14 秒，先出现细长的绯红丝带，随即横向铺开。能听到名称、器具和喷雾声。实拍使用喷雾。",
+    "change": "让显色区扭转、折叠，提亮粉红薄边，保留蓝色火焰内锥。"
+  },
+  {
+    "z": 5,
+    "url": "https://commons.wikimedia.org/wiki/File:Plonacy_boran_etylu.ogv",
+    "title": "Burning triethyl borate",
+    "kind": "film",
+    "seen": true,
+    "audio": "silent",
+    "finding": "0–6 秒可见下部白亮、边缘泛绿的火舌，上端时而收窄、时而分叉。整段音轨为静音。",
+    "change": "叠加不同深度的火焰，区分黄白焰心和绿色外层，让火舌在上升中扭动分叉。"
+  },
+  {
+    "z": 8,
+    "url": "https://commons.wikimedia.org/wiki/File:O2test.ogv",
+    "title": "Glowing splint test for oxygen",
+    "kind": "film",
+    "seen": true,
+    "audio": "heard",
+    "finding": "约 17–19 秒，第二个容器内木条突然复燃，玻璃和桌面同时被照亮。录音里较突出的声音是器皿碰响。",
+    "change": "调整复燃时的亮度突升和衰减，让瓶身反射高光随视角和热源改变，增加瓶底暖色反光。"
+  },
+  {
+    "z": 12,
+    "url": "https://commons.wikimedia.org/wiki/File:11._%D0%94%D0%BE%D0%B1%D0%B8%D0%B2%D0%B0%D1%9A%D0%B5_%D0%B1%D0%B0%D0%B7%D0%B5%D0%BD_%D0%BE%D0%BA%D1%81%D0%B8%D0%B4.webm",
+    "title": "Preparation of a basic oxide · Magnesium ribbon",
+    "kind": "film",
+    "seen": true,
+    "audio": "heard",
+    "finding": "约 3–9 秒，发光点附近过曝，白烟先拧成窄股再卷成团。能听见燃烧器底噪和细小裂响，原片并非纯镁带声。",
+    "change": "为镁带夹具加上横轴、立柱和底座。过曝亮芯与残留白灰分开着色，白烟沿移动的发光点升起。"
+  },
+  {
+    "z": 16,
+    "url": "https://commons.wikimedia.org/wiki/File:104._%D0%93%D0%BE%D1%80%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D1%81%D1%83%D0%BB%D1%84%D1%83%D1%80_%D0%B2%D0%BE_%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%80%D0%BE%D0%B4.webm",
+    "title": "Burning sulfur in oxygen",
+    "kind": "film",
+    "seen": true,
+    "audio": "silent",
+    "finding": "约 19–35 秒，看到熔融后的局部蓝紫焰与管壁反光。原片后段为富氧条件，音轨无可辨认的声音。",
+    "change": "让黄色颗粒先塌陷成可反光的熔池，蓝焰分成不同高度的舌形薄层。空气中燃烧的展项不复刻富氧亮度。"
+  },
+  {
+    "z": 20,
+    "url": "https://commons.wikimedia.org/wiki/File:83._%D0%91%D0%BE%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D0%BF%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD.ogg",
+    "title": "Flame tests · Calcium",
+    "kind": "film",
+    "seen": true,
+    "audio": "mixed",
+    "finding": "约 40–42 秒，橙红色外层围着接近白色的明亮内区。伴有名称口述、气流和器具声。实拍使用喷雾。",
+    "change": "将中心调向暖黄，保留橙红色有褶皱的外层，降低人工光晕。"
+  },
+  {
+    "z": 22,
+    "url": "https://commons.wikimedia.org/wiki/File:Sparkler_in_Ultra-HD_4k_(5k-crop).webm",
+    "title": "Sparkler in Ultra-HD 4k (5k-crop)",
+    "kind": "related",
+    "seen": true,
+    "audio": "silent",
+    "finding": "四倍慢动作可以看见亮点在飞行中分裂、渐暗。原片无音轨，未证实火星来自钛。",
+    "change": "新增分裂后各自熄灭的火星和随飞溅亮度变化的金属座反光。钛的色泽另参考材料资料。"
+  },
+  {
+    "z": 26,
+    "url": "https://commons.wikimedia.org/wiki/File:Lj13DCrueI0-Burning_Steel_Wool.webm",
+    "title": "Burning Steel Wool",
+    "kind": "film",
+    "seen": true,
+    "audio": "heard",
+    "finding": "约 20–31 秒，红热点沿细丝团成片推进，中心变暗后仍有余烬，玻璃皿下方随之变亮。可听到轻微密集的细响。",
+    "change": "按纤维空间位置安排四千多个发光点，减少长条火星，增加表面皿、金属托盘与移动热反射。"
+  },
+  {
+    "z": 29,
+    "url": "https://commons.wikimedia.org/wiki/File:83._%D0%91%D0%BE%D0%B5%D1%9A%D0%B5_%D0%BD%D0%B0_%D0%BF%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD.ogg",
+    "title": "Flame tests · Copper",
+    "kind": "film",
+    "seen": true,
+    "audio": "mixed",
+    "finding": "约 71–74 秒，口述铜之后多次出现略带绿色的过曝薄焰。实拍采用喷雾，原声包含解说、气流及机械声。",
+    "change": "把蓝绿色外缘和黄绿色亮部区分开，模拟薄焰的卷动。载样器具和显色强度与实拍有差异。"
+  },
+  {
+    "z": 38,
+    "url": "https://commons.wikimedia.org/wiki/File:Fireworks_happy_new_year..webm",
+    "title": "Fireworks happy new year · red burst",
+    "kind": "related",
+    "seen": true,
+    "audio": "mixed",
+    "finding": "约 17–21 秒，亮星绽放时一侧烟团被照红，随后只剩零星亮点。听到连续爆响与人声。原片未标明烟花成分。",
+    "change": "让烟雾随每一束礼花局部点亮和漂移，添加分离的二次星点。"
+  },
+  {
+    "z": 56,
+    "url": "https://commons.wikimedia.org/wiki/File:Fireworks_happy_new_year..webm",
+    "title": "Fireworks happy new year · green burst",
+    "kind": "related",
+    "seen": true,
+    "audio": "mixed",
+    "finding": "约 9–11 秒，绿色烟光间有白色亮点和断续短轨迹。原片有环境声和人声，未说明烟花成分。",
+    "change": "保留展项设计的环形分布，为绿星增加短暂白色子火星和独立衰减。"
+  }
+]

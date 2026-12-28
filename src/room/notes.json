@@ -1,0 +1,277 @@
+{
+  "02": {
+    "artist": "TimoSchmied",
+    "url": "https://freesound.org/people/TimoSchmied/sounds/640511/",
+    "title": "Geiger Counter 0,13 µS/h (Normal Background Radiation)",
+    "lic": "by/4.0",
+    "note": "计数管的背景计数",
+    "sound": [
+      12.0,
+      15.2
+    ],
+    "ids": [
+      61,
+      85,
+      98,
+      100
+    ]
+  },
+  "04": {
+    "artist": "cookies+policy",
+    "url": "https://freesound.org/people/cookies%2Bpolicy/sounds/555922/",
+    "title": "Geiger counter clicks (BG, NO RADIATION)",
+    "lic": "CC0",
+    "note": "背景辐射探测器",
+    "sound": [
+      6.4,
+      9.6
+    ],
+    "ids": [
+      89,
+      101,
+      109,
+      118
+    ]
+  },
+  "12": {
+    "artist": "reg7783",
+    "url": "https://freesound.org/people/reg7783/sounds/632646/",
+    "title": "vacuum pump.wav",
+    "lic": "CC0",
+    "note": "手持真空泵",
+    "sound": [
+      15.6,
+      18.8
+    ],
+    "ids": [
+      14,
+      46,
+      70,
+      87,
+      102,
+      103,
+      110,
+      113,
+      115
+    ]
+  },
+  "41": {
+    "artist": "dheming",
+    "url": "https://freesound.org/people/dheming/sounds/197563/",
+    "title": "Glass_Bottles_02.wav",
+    "lic": "by/4.0",
+    "note": "玻璃瓶碰响",
+    "sound": [
+      30.8,
+      34.0
+    ],
+    "ids": [
+      17,
+      23,
+      24,
+      25,
+      35,
+      42,
+      44,
+      47,
+      50,
+      51,
+      53,
+      57,
+      59,
+      79,
+      82,
+      83,
+      91,
+      93,
+      104,
+      105
+    ]
+  },
+  "52": {
+    "artist": "follytowers",
+    "url": "https://freesound.org/people/follytowers/sounds/415960/",
+    "title": "high-voltage-discharge-1.wav",
+    "lic": "CC0",
+    "note": "线圈电弧",
+    "sound": [
+      7.4,
+      10.6
+    ],
+    "ids": [
+      10,
+      54
+    ]
+  },
+  "61": {
+    "artist": "ldezem",
+    "url": "https://freesound.org/people/ldezem/sounds/386385/",
+    "title": "Torch - Ignite flame on soft",
+    "lic": "CC0",
+    "note": "喷灯点火",
+    "sound": [
+      0.0,
+      0.75
+    ],
+    "ids": [
+      16,
+      22,
+      75,
+      78
+    ]
+  },
+  "63": {
+    "artist": "SpinOpel",
+    "url": "https://freesound.org/people/SpinOpel/sounds/827989/",
+    "title": "Gas burner test",
+    "lic": "by/4.0",
+    "note": "燃烧器气流",
+    "sound": [
+      6.3,
+      9.5
+    ],
+    "ids": [
+      5,
+      28,
+      37,
+      55,
+      64
+    ]
+  },
+  "70": {
+    "artist": "radwoc",
+    "url": "https://freesound.org/people/radwoc/sounds/256788/",
+    "title": "boiling-water.wav",
+    "lic": "CC0",
+    "note": "烧瓶内的沸水",
+    "sound": [
+      2.5,
+      5.7
+    ],
+    "ids": [
+      31
+    ]
+  },
+  "82": {
+    "artist": "Slivinson",
+    "url": "https://freesound.org/people/Slivinson/sounds/582620/",
+    "title": "Metal Flap Magnet.flac",
+    "lic": "CC0",
+    "note": "磁铁吸合金属片",
+    "sound": [
+      5.5,
+      8.7
+    ],
+    "ids": [
+      13,
+      62
+    ]
+  },
+  "92": {
+    "artist": "MrAuralization",
+    "url": "https://freesound.org/people/MrAuralization/sounds/203600/",
+    "title": "Relay",
+    "lic": "by/4.0",
+    "note": "继电器开合",
+    "sound": [
+      6.4,
+      9.6
+    ],
+    "ids": [
+      2,
+      18,
+      34,
+      43,
+      49,
+      68,
+      69,
+      71,
+      73,
+      77,
+      94,
+      96,
+      108,
+      114
+    ]
+  },
+  "a0": {
+    "artist": "shewbox",
+    "url": "https://freesound.org/people/shewbox/sounds/30827/",
+    "title": "Clicky Knob Turning.wav",
+    "lic": "by/3.0",
+    "note": "机械旋钮",
+    "sound": [
+      9.2,
+      12.4
+    ],
+    "ids": [
+      4,
+      6,
+      15,
+      32,
+      33,
+      36,
+      40,
+      52,
+      66,
+      76,
+      81,
+      97,
+      99,
+      112
+    ]
+  },
+  "a2": {
+    "artist": "el_boss",
+    "url": "https://freesound.org/people/el_boss/sounds/643563/",
+    "title": "Radial knob clicks turning dial",
+    "lic": "CC0",
+    "note": "多挡转盘",
+    "sound": [
+      3.0,
+      6.2
+    ],
+    "ids": [
+      30,
+      41,
+      45,
+      48,
+      67,
+      86,
+      107,
+      111,
+      116,
+      117
+    ]
+  },
+  "c0": {
+    "artist": "LG",
+    "url": "https://freesound.org/people/LG/sounds/69868/",
+    "title": "Fluorescent Lamp 090324.wav",
+    "lic": "by/4.0",
+    "note": "日光灯开关与电流声",
+    "sound": [
+      0.0,
+      3.2
+    ],
+    "ids": [
+      9,
+      63,
+      65
+    ]
+  },
+  "c3": {
+    "artist": "TehBreakerPanel",
+    "url": "https://freesound.org/people/TehBreakerPanel/sounds/513210/",
+    "title": "Fluorescent Shop Light with Magnetic Ballast Startup",
+    "lic": "by/4.0",
+    "note": "电感镇流器",
+    "sound": [
+      5.4,
+      8.6
+    ],
+    "ids": [
+      21
+    ]
+  }
+}

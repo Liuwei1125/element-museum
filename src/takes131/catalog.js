@@ -1,0 +1,307 @@
+// Each take uses indices into the original constant-rate video, before transcoding.
+// No interpolation of film frames. Model phases are editorial landmarks.
+import rights from '../witness/rights.js'
+const university =
+  'https://chemiedidaktik.uni-wuppertal.de/de/digitale-medien/videos-zu-klassischen-schulversuchen/allgemeine-chemie-i-anorganische-chemie/'
+const faculty = 'Ingrid Reisewitz-Swertz, Dr. Nico Meuter'
+const uni = (file, slug, year, author = faculty) => ({
+  file: file + '.mp4',
+  url: university + slug + '/',
+  artist: author + ' · Bergische Universität Wuppertal ' + year,
+  fps: 25,
+})
+const commons = (z, file, fps = 25) => ({ file, fps, artist: rights[z].artist, url: rights[z].url })
+export const sources = {
+  coil: {
+    artist: 'North Carolina School of Science and Mathematics · NCSSMDistanceEd',
+    url: 'https://commons.wikimedia.org/wiki/File:Single_Displacement_AgNO3_and_Cu.ogv',
+    file: 'ag.ogv',
+    fps: 30000 / 1001,
+    terms: 'https://creativecommons.org/licenses/by/3.0/',
+    licence: 'CC BY 3.0',
+    narration: true,
+    gain: -3,
+    filter: 'scale=640:480',
+  },
+  water: uni(
+    'uniK',
+    'reaktion-mit-wasser-lithium-natrium-und-kalium',
+    2020,
+    faculty + ', Prof. Dr. C. Bohrmann-Linde',
+  ),
+  ribbon: uni('uniMg', 'erdalkalimetallversuche-calcium-und-magnesium', 2019),
+  salts: uni('uni', 'reaktionen-zwischen-metallen-und-metallsalzloesungen', 2019),
+  spark: commons(19, '19.webm'),
+  burner: commons(12, 'Mg2.vid', 24000 / 1001),
+  leaf: commons(50, '50.webm'),
+  gold: commons(82, '82.webm', 30000 / 1001),
+}
+export const license = 'https://creativecommons.org/licenses/by-sa/4.0/'
+const waterNote = [
+  '两机位重播同一次实验，共用音轨。蓝色来自指示剂。注意强光和突然的响声。',
+  'Two views replay one experiment with the same audio. The blue is an indicator. Bright flashes and a sudden pop.',
+]
+export const takes = [
+  {
+    id: 'k-side',
+    z: 19,
+    key: 'water',
+    title: ['侧面', 'Side'],
+    camera: [1.45, 0, -0.095, -0.263],
+    start: 7402,
+    count: 220,
+    gain: -9,
+    filter: 'scale=768:432',
+    note: waterNote,
+    keys: [
+      [0, 0.026],
+      [24, 0.11, '接触', 'Contact'],
+      [32, 0.162],
+      [84, 0.35, '火舌', 'Flame'],
+      [177, 0.446, '声峰', 'Pop'],
+      [189, 0.53],
+      [219, 0.735, '回落', 'Fallout'],
+    ],
+  },
+  {
+    id: 'k-top',
+    z: 19,
+    key: 'water',
+    title: ['俯拍', 'Top'],
+    start: 7154,
+    count: 220,
+    gain: -9,
+    filter: 'scale=768:432',
+    camera: [1.08, 0, -0.08, 1.16],
+    note: waterNote,
+    keys: [
+      [0, 0.026],
+      [24, 0.11, '接触', 'Contact'],
+      [32, 0.162],
+      [85, 0.35, '火光', 'Flare'],
+      [177, 0.446, '声峰', 'Pop'],
+      [189, 0.53],
+      [219, 0.735, '回落', 'Fallout'],
+    ],
+  },
+  {
+    id: 'k-bowl',
+    z: 19,
+    key: 'spark',
+    title: ['暗场', 'Low light'],
+    start: 370,
+    count: 318,
+    gain: -2,
+    filter: 'scale=768:432',
+    camera: [1.18, 0.046, -0.229, 0.295],
+    note: [
+      '接触后先有一次短闪，随后贴壁滑行、熄灭。亮度峰与最大声峰出现在不同时间。注意强光与突然的响声。',
+      'A brief flash precedes travel to the wall and extinction. Light and audio peak separately. Bright flashes and loud pops.',
+    ],
+    keys: [
+      [0, 0.012],
+      [27, 0.11, '触水', 'Contact'],
+      [28, 0.1175, '闪燃', 'Flash'],
+      [35, 0.17, '起火', 'Flame'],
+      [154, 0.346],
+      [217, 0.435],
+      [220, 0.447, '熄灭', 'Extinction'],
+      [226, 0.506],
+      [230, 0.558],
+      [246, 0.558 + (16 * (0.643 - 0.558)) / 28, '声峰', 'Peak'],
+      [258, 0.643, '余波', 'Ripples'],
+      [317, 0.89],
+    ],
+  },
+  {
+    id: 'mg-front',
+    z: 12,
+    key: 'ribbon',
+    title: ['正面', 'Front'],
+    start: 3240,
+    count: 145,
+    gain: 24,
+    filter: 'scale=768:432',
+    note: [
+      '注意强光。留意白热区边缘的烟丝。现场声很轻，含燃烧器和夹具杂声。',
+      'Bright light. Watch smoke at the edge of the white core. Quiet recording with burner and tool noise.',
+    ],
+    keys: [
+      [0, 0],
+      [48, 0.065, '起燃', 'Ignite'],
+      [64, 0.196, '白热', 'Glare'],
+      [97, 0.536],
+      [123, 0.747, '余烬', 'Ember'],
+      [144, 0.92],
+    ],
+  },
+  {
+    id: 'mg-shade',
+    z: 12,
+    key: 'burner',
+    title: ['暗场', 'Low light'],
+    start: 78,
+    count: 153,
+    gain: 0,
+    filter: 'scale=720:404',
+    note: [
+      '注意强光。对照桌面反光和烟羽。原片能听到燃烧器和操作杂声。',
+      'Bright light. Watch the table reflection and plume. The burner and handling are audible.',
+    ],
+    keys: [
+      [0, 0.012],
+      [18, 0.065, '起燃', 'Ignite'],
+      [57, 0.348, '烟羽', 'Smoke'],
+      [111, 0.736, '减弱', 'Fade'],
+      [117, 0.8],
+      [152, 0.953],
+    ],
+  },
+  {
+    id: 'iron-in',
+    z: 119,
+    key: 'salts',
+    title: ['入液', 'Immersion'],
+    start: 495,
+    count: 216,
+    filter: 'crop=400:560:452:100',
+    note: [
+      '取中间烧杯。铁片越过液面后，浸入部分先变暗。原片音轨静音。',
+      'Centre beaker. The submerged metal darkens below the liquid line. Silent soundtrack.',
+    ],
+    keys: [
+      [0, 0],
+      [36, 0.024, '触液', 'Touch'],
+      [60, 0.218, '浸入', 'Dip'],
+      [144, 0.25, '变暗', 'Darken'],
+      [215, 0.31],
+    ],
+  },
+  {
+    id: 'iron-out',
+    z: 119,
+    key: 'salts',
+    title: ['提起', 'Withdrawal'],
+    start: 1645,
+    count: 199,
+    filter: 'crop=400:560:452:100',
+    note: [
+      '取中间烧杯。提起时对照湿润反光和铜层的边界。两段之间有省略，原片静音。',
+      'Centre beaker. Watch the wet reflection and coating edge on withdrawal. There is a gap between clips. Silent soundtrack.',
+    ],
+    keys: [
+      [0, 0.685],
+      [62, 0.792, '提起', 'Lift'],
+      [74, 0.902, '水线', 'Waterline'],
+      [94, 0.988, '铜层', 'Copper'],
+      [198, 1],
+    ],
+  },
+  {
+    id: 'silver',
+    z: 47,
+    key: 'salts',
+    title: ['铜片析银', 'Silver on sheet'],
+    start: 645,
+    count: 445,
+    filter: 'crop=400:560:770:100',
+    note: [
+      '右侧烧杯里是铜片，模型用铜丝。仅对照早期表面覆盖，无法分辨枝梢。原片静音。',
+      'Right beaker. A copper sheet in the film, a wire in the model. Compare early coverage only. Tips are unresolved. Silent soundtrack.',
+    ],
+    keys: [
+      [0, 0.01],
+      [12, 0.061, '入液', 'Dip'],
+      [105, 0.138, '覆盖', 'Coating'],
+      [321, 0.264, '加深', 'Darken'],
+      [444, 0.342],
+    ],
+  },
+  {
+    id: 'silver-coil',
+    z: 47,
+    key: 'coil',
+    title: ['铜丝近景', 'Copper coil'],
+    start: 464,
+    count: 225,
+    camera: [1.33, 0, 0.035],
+    note: [
+      '铜丝在镜头开始前已经浸入溶液。对照早期附着和弯折处的覆盖。英文讲解与入液动作不同步。',
+      'The wire is already immersed. Watch the coating along the bends. English narration is not synced to immersion.',
+    ],
+    keys: [
+      [0, 0.104, '附着', 'Deposit'],
+      [112, 0.152, '弯折', 'Bend'],
+      [224, 0.182, '覆盖', 'Coating'],
+    ],
+  },
+  {
+    id: 'silver-mass',
+    z: 47,
+    key: 'coil',
+    title: ['约半小时后', 'After ~30 min'],
+    start: 1128,
+    count: 216,
+    camera: [1.52, 0, -0.12],
+    note: [
+      '剪辑后切至约半小时后的晶簇。对照银层遮挡铜丝和青蓝色溶液。英文讲解，未核实反应现场声。',
+      'A cut to deposits after about 30 minutes. Compare the obscured wire and blue solution. English narration, no verified reaction sound.',
+    ],
+    keys: [
+      [0, 0.922],
+      [26, 0.933, '晶簇', 'Clusters'],
+      [120, 0.948, '遮挡', 'Overlap'],
+      [215, 0.957, '溶液', 'Solution'],
+    ],
+  },
+  {
+    id: 'tin',
+    z: 50,
+    key: 'leaf',
+    title: ['晶片近景', 'Tin plates'],
+    start: 523,
+    count: 285,
+    filter: 'setsar=1',
+    camera: [2.9, 0, 0.225],
+    note: [
+      '显微延时。观察晶面边缘交错、遮挡和反光。原片没有音轨。',
+      'Microscope time-lapse. Watch overlapping facets, shadows and glints. No audio track.',
+    ],
+    keys: [
+      [0, 0.252],
+      [55, 0.371, '棱边', 'Edges'],
+      [159, 0.585, '错层', 'Layers'],
+      [253, 0.782, '遮挡', 'Occlusion'],
+      [284, 0.85],
+    ],
+  },
+  {
+    id: 'rain',
+    z: 82,
+    key: 'gold',
+    title: ['冷却后', 'After cooling'],
+    start: 4240,
+    count: 258,
+    filter: 'setsar=1',
+    note: [
+      '观察悬浮晶片随瓶内液流转动时的明暗。本段从结晶后开始，原片没有音轨。',
+      'Look for glints as crystals turn with the liquid. Crystals are already present. No audio track.',
+    ],
+    keys: [
+      [0, 0.353],
+      [53, 0.446, '悬浮', 'Suspension'],
+      [117, 0.612, '翻转', 'Turning'],
+      [230, 0.833, '闪点', 'Glints'],
+      [257, 0.88],
+    ],
+  },
+].map((t) => ({ ...sources[t.key], ...t }))
+export function takePhase(t, i) {
+  const points = t.keys
+  for (let j = 1; j < points.length; j++) {
+    const [a, p] = points[j - 1],
+      [b, q] = points[j]
+    if (i <= b) return p + ((q - p) * Math.max(0, i - a)) / (b - a)
+  }
+  return points.at(-1)[1]
+}
