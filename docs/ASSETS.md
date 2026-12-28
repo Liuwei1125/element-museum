@@ -48,11 +48,14 @@ Other profile references include [CIAAW atomic weights](https://ciaaw.org/abridg
 # Offline, using Node.js 24 or newer
 npm run audit
 
+# After npm run build
+node scripts/audit-assets-dist.mjs
+
 # Optional network checks, using Python 3 and its standard library
 python3 scripts/audit-assets-commons.py
 python3 scripts/audit-assets-thermal.py
 ```
 
-The offline audit reads source bytes, checks the recorded photo hashes and media categories, rejects unknown licence codes and known excluded encodings, then compares the generated manifest and credits with their committed versions. The optional Commons check requests metadata only. It compares licence labels and upstream photo revisions. The thermal check retrieves a small pinned JSON file, verifies its SHA-256 and reproduces the extract.
+The offline audit reads source bytes, checks the recorded photo hashes and media categories, rejects unknown licence codes and known excluded encodings, then compares the generated manifest and credits with their committed versions. After building, the distribution check matches media hashes, the inlined thermal data and legal notices in the web museum, the published museum copy when present, and the standalone HTML. The optional Commons check requests metadata only. It compares licence labels and upstream photo revisions. The thermal check retrieves a small pinned JSON file, verifies its SHA-256 and reproduces the extract.
 
 When adding material, verify the work, creator, licence, third-party exceptions and permitted changes at the publisher. Keep non-commercial, unclear or unneeded media outside the public tree. A source link can remain as a research reference. Record edits and credits in the source catalogue, update the review rules deliberately, then run `node scripts/audit-assets.mjs --write`. Review both generated files and run the offline audit again. Do not regenerate silently when upstream files or claims change. These checks detect drift and do not establish ownership or clear unrelated logos, privacy or publicity rights.
