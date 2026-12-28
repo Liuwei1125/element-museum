@@ -1,0 +1,29 @@
+name: "Visit report · 参观反馈"
+description: "Report a control, loading, offline, layout or rendering problem. 可用中文填写。"
+body:
+  - type: markdown
+    attributes:
+      value: "This issue is public. Remove personal details before sharing. 请先移除个人信息，提交后公开可见。"
+  - type: input
+    id: place
+    attributes:
+      label: "Element, exhibit or link · 元素、展项或链接"
+      placeholder: "Fe · Copper on iron · 铁片析铜"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: "Version, device, OS and browser · 版本、设备、系统和浏览器"
+      placeholder: "13.3.5 · Web / Offline · Chrome"
+  - type: textarea
+    id: result
+    attributes:
+      label: "What happened and what did you expect? · 实际与预期现象"
+    validations:
+      required: true
+  - type: textarea
+    id: repeat
+    attributes:
+      label: "Steps, view, theme, language and timeline · 步骤、视角、主题、语言与时间点"
+      description: "Add a still if helpful. Mark any flashes. 可附静帧，强光请标注。"

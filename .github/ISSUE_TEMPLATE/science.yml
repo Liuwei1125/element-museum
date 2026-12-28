@@ -1,0 +1,21 @@
+name: "Scientific correction · 科学纠错"
+description: "Suggest a correction to a fact, model, experiment or attribution. 勘误与来源补充。"
+body:
+  - type: input
+    id: exhibit
+    attributes:
+      label: "Element and scene · 元素与场景"
+    validations:
+      required: true
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: "Observation, conditions and proposed correction · 观察、条件与修正建议"
+      description: "Mention the sample form, temperature, lighting or time point if relevant. 请尽量说明样品形态、温度、光照或具体时间点。"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Publication, DOI or original source link · 论文、DOI 或原始出处"
+      description: "Link to the source instead of uploading restricted material. 请保留原始链接，避免上传未授权的资料。"
