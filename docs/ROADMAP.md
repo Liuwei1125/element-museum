@@ -13,3 +13,25 @@ The next round starts with feedback about a specific moment or control. A better
 | 14.0 | A journey through the museum | 从铁、铜、银展线走通标本、实验、实拍和摄影。跨展区返回时保留相机与观察状态。 |
 
 Each iteration should include a bilingual desktop and mobile check, an offline launch, source review, and a before/after comparison. Record physical devices separately from emulation. A missing recording remains a documented gap until the subject, provenance and redistribution terms can all be verified.
+
+## The atomic world · 微观世界
+
+[设计调研、分镜与科学边界](atomic-world/微观世界调研.md) · [119 项实验选题表](atomic-world/119项演示微观选题表.md)
+
+13.3.5 is the preserved baseline. Keep the earlier visual-fidelity backlog above. The new priority is to carry one observation through material, atomic and experimental views. The following milestones refine the previous 14.0 plan. These are acceptance targets, not a claim of measured atomic trajectories.
+
+原 13.4–13.7 精度优化计划保留待排。14.0 优先打通宏观现象、微观模型和证据，后续再扩展展项。用户可以随时退出观察，回到原来的位置。
+
+| 版本 | 主题 | 验收目标 |
+| --- | --- | --- |
+| 14.0 | 铜与铁片 · Copper on iron | 选择铜的同位素与离子。浅浸、重浸、回放及接手能改变 A/B 位置的沉积史，宏观镜头和微观观察可往返。 |
+| 14.1 | 银树与锡枝 · Metal displacement | 铜、锌氧化与银、锡还原同步，分别核对 1∶2 和 1∶1 的净反应比例。 |
+| 14.2 | 氢的电子云 · Hydrogen | 1s、2s、2p、切片、概率采样、相干叠加。区别计数、概率、时间演化。 |
+| 14.3 | 质子接力 · Protons | 分开追踪一个氢核与过量正电荷，核子计数和空间示意明确比例。 |
+| 14.4 | 118 份原子档案 · Atomic atlas | 分层、排布、方框图和可核实的同位素与离子。超重元素保留预测标记。 |
+| 14.5 | 玻璃管里的光 · Spectra | 氢、氖的参考谱线及跃迁与放电标本联动，区分纯气体和混合气体。 |
+| 15.0 | 八件微距实验 · Eight close-ups | 补齐硫化锑、黄金雨、铋晶、镁带、钾遇水。局部成因与宏观证据分层。 |
+| 15.x | 扩展展线 · Further studies | 按选题表逐项核实发光、结晶、输运、载流、探测记录等模型，分别发布覆盖情况。 |
+| 16.0 | 自由探索 · Open exploration | 跨实验比较、可重复观察、开放的证据与模型对照。 |
+
+每个阶段都要验证中英文、深浅主题、移动布局、离线启动、重播与科学误解风险。现象与模型按事件对齐，教学时间不得冒充实测。标本外观保持独立，轨道、核子或光谱模型只在明确选择的观察视图中展示。
