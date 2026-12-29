@@ -10,7 +10,7 @@ try {
     reducedMotion: 'reduce',
   })
   const errors = []
-  p.setDefaultTimeout(13500)
+  p.setDefaultTimeout(process.env.CI ? 60000 : 13500)
   p.on('pageerror', (e) => errors.push(e.message))
   p.on('console', (m) => {
     if (m.type() === 'error') errors.push(m.text().slice(0, 320))

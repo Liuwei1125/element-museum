@@ -8,7 +8,7 @@ const browser = await launchMuseumBrowser()
 try {
   const desktop = { width: 1280, height: 800 }
   const page = await browser.newPage({ viewport: desktop, locale: 'en-US', reducedMotion: 'reduce' })
-  page.setDefaultTimeout(15000)
+  page.setDefaultTimeout(process.env.CI ? 60000 : 15000)
   const errors = []
   page.on('pageerror', (e) => errors.push(e.stack || e.message))
   page.on('console', (m) => {

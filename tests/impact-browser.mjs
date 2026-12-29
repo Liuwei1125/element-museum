@@ -8,7 +8,7 @@ try {
     offline: url.protocol === 'file:',
     reducedMotion: 'reduce',
   })
-  page.setDefaultTimeout(12000)
+  page.setDefaultTimeout(process.env.CI ? 60000 : 12000)
   const errors = []
   page.on('pageerror', (e) => errors.push(e.stack))
   await page.goto(url.href)

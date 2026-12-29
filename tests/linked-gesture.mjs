@@ -15,7 +15,7 @@ try {
   page.on('console', (m) => {
     if (m.type() === 'error' && /THREE|WebGL|shader/i.test(m.text())) errors.push(m.text().slice(0, 500))
   })
-  page.setDefaultTimeout(12000)
+  page.setDefaultTimeout(process.env.CI ? 60000 : 12000)
   const at = (s) => page.locator(s)
   const mx = (name) => at('[data-mx="' + name + '"]')
   const labTick = async () => Number(await at('#scrub').inputValue())

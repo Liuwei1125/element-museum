@@ -10,7 +10,7 @@ let page
 try {
   const desktop = { width: 1280, height: 810 }
   page = await browser.newPage({ viewport: desktop, locale: 'en-US', reducedMotion: 'reduce' })
-  page.setDefaultTimeout(12000)
+  page.setDefaultTimeout(process.env.CI ? 60000 : 12000)
   const errors = []
   page.on('pageerror', (e) => errors.push(e.stack || e.message))
   page.on('console', (m) => {

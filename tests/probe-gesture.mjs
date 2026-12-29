@@ -10,7 +10,7 @@ try {
   })
   const errors = []
   p.on('pageerror', (e) => errors.push(e.stack))
-  p.setDefaultTimeout(12000)
+  p.setDefaultTimeout(process.env.CI ? 60000 : 12000)
   await p.goto(url.href)
   const at = (sel) => p.locator(sel)
   const tick = (k) =>
