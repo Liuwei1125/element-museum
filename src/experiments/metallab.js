@@ -1,3 +1,4 @@
+import { pipes157 } from './bench157.js'
 import { coupleInstrument } from './couple156.js'
 import { generatorInstrument } from './generator156.js'
 import { capacitorInstrument } from './capacitor155.js'
@@ -301,7 +302,7 @@ const recipes = `
 57|含镧玻璃聚焦|折射|8ef0ff|平行光束|镜片移入|会聚成点|氧化镧能提高光学玻璃的折射率。凸透镜使平行光会聚，光线是辅助标记，焦距按展台大小调整。
 58|铈铁合金火花雨|燃烧|ffad53|打火轮转动|熔亮碎屑|火星熄落|打火轮刮下细小的含铈合金碎屑。碎屑在空气中迅速氧化，放出的热让它们亮得像一道金色瀑布。拖尾模拟长曝光。
 59|护目镜滤掉黄光|滤光|c6e577|钠黄光束|滤片移入|黄色衰减|含镨和钕的混合稀土玻璃能显著吸收钠的黄色发射线。对照光束保留，滤光一侧变暗，光线为示意。
-60|磁铁慢落铜管|电磁|78cdff|同步释放|涡流制动|先后抵达|两枚钕铁硼磁体分别落下。右侧铜管中感应出的涡流阻碍运动，磁体下落较慢。管壁以剖视展示，蓝环标记涡流。
+60|磁铁慢落铜管|电磁|78cdff|同步释放|涡流制动|抵达底座|左侧绝缘管提供自由落体对照。右侧铜管的完整环流阻碍磁体运动，将部分机械能转化为焦耳热。透明观察窗是剖视效果。
 61|穿过薄带的信号|测量|9cffaf|薄带移动|厚段遮挡|计数恢复|钷-147 的 β 辐射可用于工业测厚。材料变厚时穿过它的粒子减少，探测端计数降低。光迹为示意，辐射肉眼不可见。
 62|钐钴永磁转子|电磁|ffb263|转子静止|磁场换向|连续旋转|钐钴磁体具有良好的高温磁稳定性。定子线圈中变化的电流形成旋转磁场，带动永磁转子。线圈上的光代表激励顺序。
 63|紫外灯下的密纹|荧光|ff5079|普通照明|紫外扫过|红纹显现|三价铕配合物能发出鲜红的特征荧光。虚构的防伪纹样随激发区域逐段显现，紫色光带标示不可见的紫外照明。
@@ -1182,42 +1183,6 @@ function pixelMatrix(z) {
     spot.gain(s(p, 0.013, 0.7) * 0.18)
   })
 }
-function pipes() {
-  const { root, dark, cu, chrome, show } = lib(60)
-  const magnets = []
-  for (const k of [-1, 1]) {
-    const g = group(root, k * 0.594, 0)
-    const m = k < 0 ? glass(0xb5efff, 0.153) : cu
-    if (k > 0) {
-      const wall = mesh(g, new T.CylinderGeometry(0.353, 0.353, 1.73, 80, 1, true, 0.83, TAU - 1.66), m)
-      m.side = T.DoubleSide
-      for (const x of [-1, 1]) box(g, cu, 0.022, 1.73, 0.043, x * 0.258, 0, 0.234)
-    } else cyl(g, m, 0.354, 1.73)
-    for (const side of [-1, 1]) rim(g, k === 1 ? cu : chrome, 0.353, 0.031, 0, side * 0.861)
-    const bob = group(g)
-    cyl(bob, chrome, 0.221, 0.281)
-    rim(bob, dark, 0.221, 0.012)
-    magnets.push(bob)
-    cyl(g, dark, 0.481, 0.11, 0, -1.066)
-  }
-  const swirls = seq(10, (_, i) => {
-    const m = basic(0x50deff)
-    const o = mesh(root, new T.TorusGeometry(0.385, 0.008, 8, 72, PI * 1.73), m, 0.594, -0.726 + i * 0.154)
-    o.rotation.x = PI / 2
-    return o
-  })
-  root.rotation.set(0.121, 0.071, 0)
-  return show((p) => {
-    const a = clamp((p - 0.09) * 3.7)
-    magnets[0].position.y = 1.002 - 1.864 * a * a + 0.058 * beat(p, 0.36, 0.372, 0.382, 0.408)
-    magnets[1].position.y = 1.002 - 1.864 * clamp((p - 0.09) * 1.273)
-    swirls.forEach((o, i) => {
-      const d = o.position.y - magnets[1].position.y
-      o.rotation.z = (d < 0 ? 1 : -1) * (13 * p) + 0.33 * i
-      o.material.opacity = 0.195 * exp(-11 * d * d) * beat(p, 0.08, 0.18, 0.78, 0.9)
-    })
-  })
-}
 function magneticPendulum() {
   const { root, chrome, dark, cu, black, brass, show } = lib(64)
   const pivot = group(root, 0, 1.002)
@@ -1657,7 +1622,7 @@ const builders = {
   57: optics,
   58: sparks,
   59: optics,
-  60: pipes,
+  60: pipes157,
   61: gauge,
   62: motor,
   63: pixelMatrix,

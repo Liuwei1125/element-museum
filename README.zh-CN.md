@@ -17,6 +17,20 @@
 
 **观看提示**　宣传片和部分演示含短暂强光。短片无声，手动播放。馆内音量可调。所有操作仅供虚拟观察，请勿在现实中尝试。
 
+## 15.7 · 电流反向了，磁力也反向吗？
+
+进入 **微观世界 → 实验联动 → Nd**，盯住铜管上的同一截，从 49% 慢慢拖到 51.3%。磁铁经过时，俯视这圈铜，电流先顺时针，短暂停下，再逆时针。为什么整根管子对磁铁的力始终向上？试着把磁铁向上提，看哪支箭头会掉头。
+
+| Nd · 钕磁铁慢落铜管 | Al · 汤姆孙跳环 |
+| --- | --- |
+| [![双管落磁实验和铜管里的涡流](press/linked157/zh/brake.jpg)](press/linked157/zh/brake.jpg) | [![铝环跃起，旁边同步显示磁场和环流](press/linked157/zh/jump.jpg)](press/linked157/zh/jump.jpg) |
+
+切到 **Al**，把时间拖回 **9 毫秒**。此刻磁力向下，铝环却还在上升。到 10 毫秒，线圈电流过零，环中却仍有约 +403 A 的电流。给铝环开一道缝，重放同一段脉冲，看看它还能不能跳起来。
+
+共 **36 组宏微联动**。[官网电磁感应展区](https://liuwei1125.github.io/element-museum/zh/#induction) · [28 秒无声导览](press/linked157/zh/tour.mp4) · [双语图版](press/linked157/README.md) · [模型原理](docs/atomic-world/linked157.md) · [实拍帧号](docs/atomic-world/evidence157.md)
+
+用 15.7 源码执行 `npm run dev`，可直达[钕磁铁慢落铜管](http://127.0.0.1:5482/?lang=zh#micro/reaction/60)和[汤姆孙跳环](http://127.0.0.1:5482/?lang=zh#micro/reaction/13)。公开站点和下载页可能仍是较早版本。
+
 ## 15.6 · 风轮停了两次，哪次还有电流？
 
 进入 **微观世界 → 实验联动 → Te**，选「稳态」。切换「开路」和「短路」，风轮两次都停了。一次有 5.08 V 的电压，另一次有 2.54 A 的电流。打开「输运分解」，看看电子和空穴的净运动有什么不同。再选「匹配负载」，播放到 70% 以后。风轮转向变了，电阻收到的功率呢？
@@ -27,7 +41,7 @@
 
 切到 **Re**，依次选「读数」「锁定对照」「平移温区」。温差仍为 1300 K，指针读数从 23.704 mV 降到 23.520 mV。试着在「沿程电势」里拖动游标，观察电压怎样沿着合金丝逐段累积。
 
-共 **34 组宏微联动**。[官网热电展区](https://liuwei1125.github.io/element-museum/zh/#thermal) · [无声导览](press/linked156/zh/tour.mp4) · [双语图版](press/linked156/README.md) · [公式与模型边界](docs/atomic-world/linked156.md)
+15.6 版共 **34 组宏微联动**。[官网热电展区](https://liuwei1125.github.io/element-museum/zh/#thermal) · [无声导览](press/linked156/zh/tour.mp4) · [双语图版](press/linked156/README.md) · [公式与模型边界](docs/atomic-world/linked156.md)
 
 用 15.6 源码执行 `npm run dev`，可直达[温差发电](http://127.0.0.1:5482/?lang=zh#micro/reaction/52)和[钨铼热电偶](http://127.0.0.1:5482/?lang=zh#micro/reaction/75)。公开站点和下载页可能仍是较早版本。
 

@@ -175,6 +175,32 @@ for (const locale of ['', 'zh/']) {
     }
   }
   check('press/linked156/' + lang + '/tour.mp4')
+  for (const id of [60, 13]) assert(landing.includes('lang=' + lang + '#micro/reaction/' + id + '"'))
+  for (const name of [
+    'brake',
+    'release',
+    'approach',
+    'retreat',
+    'electron',
+    'lift',
+    'slit',
+    'static',
+    'jump',
+    'radial',
+    'attract',
+    'carrier',
+    'apex',
+    'gap',
+  ]) {
+    const path = 'press/linked157/' + lang + '/' + name + '.jpg'
+    check(path)
+    if (['brake', 'jump'].includes(name)) {
+      const rel = 'media/linked157-' + lang + '-' + name + '.jpg'
+      assert(landing.includes(rel))
+      assert(readFileSync(site + rel).equals(readFileSync(path)))
+    }
+  }
+  check('press/linked157/' + lang + '/tour.mp4')
   for (const z of [1, 26, 39, 44, 48, 53, 79])
     assert(landing.includes('lang=' + lang + '#micro/reaction/' + z + '"'))
   for (const name of [
@@ -251,6 +277,9 @@ for (const file of [
   'press/linked151/README.md',
   'press/linked152/README.md',
   'press/linked153/README.md',
+  'press/linked157/README.md',
+  'docs/atomic-world/linked157.md',
+  'docs/atomic-world/evidence157.md',
   'press/linked156/README.md',
   'docs/atomic-world/linked156.md',
   'press/linked155/README.md',

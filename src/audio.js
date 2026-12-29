@@ -1,3 +1,4 @@
+import { inductionFrame, landmarks157, seek157 } from './micro/induction157-model.js'
 import { operationsByZ } from './experiments/operations.js'
 import beds from './room/notes.json'
 import credits from './field/credits.txt?raw'
@@ -66,7 +67,7 @@ export async function prepareAudio(z) {
 
 // Mix a physical event timeline, including the actual contact time of tossed
 // metal. Stereo placement records each source independently of camera panning.
-export function acousticScene(z, impact = 0.11, position = 0, collect) {
+export function acousticScene(z, impact = 0.11, position = 0, collect, induction = {}) {
   const op = operationsByZ[z]
   const left = collect ? null : new Float32Array(length),
     right = collect ? null : new Float32Array(length)
@@ -373,13 +374,22 @@ export function acousticScene(z, impact = 0.11, position = 0, collect) {
     case 'jump':
     case 'magnets':
       if (z === 60) {
-        emit('mic60', 3.488, 0.8, 1, -0.59)
-        emit('mic60', 8.645, 0.602, 0.96, 0.59)
+        if (!induction.motion || induction.motion === 'drop') {
+          const landing = (split) => 10 * landmarks157(60, { ...induction, split })[4]
+          emit('mic60', landing(true), 0.8, 1, -0.59)
+          emit('mic60', landing(!!induction.split), 0.6, 0.96, 0.59)
+        }
+        break
+      }
+      if (z === 13) {
+        const f = inductionFrame(13, induction, false)
+        if (f.amplitude) hum(0.5, 5.3, (0.116 * f.amplitude) / 30)
+        if (f.apex > 0) emit('metal', 10 * seek157(13, f.landing), 0.52 * Math.sqrt(f.apex / 0.36), 1.04, 0.1)
         break
       }
       hum(0.32, 3.7, 0.116)
-      emit('metal', z === 13 ? 3.024 : 3.566, 0.39, 1.16, -0.424)
-      emit('metal', z === 13 ? 7.62 : 8.696, 0.571, 0.929, 0.43)
+      emit('metal', 3.566, 0.39, 1.16, -0.424)
+      emit('metal', 8.696, 0.571, 0.929, 0.43)
       emit('glass', 3.54, 0.173, 1.4)
       break
     case 'crystal':
@@ -621,7 +631,7 @@ export class SoundStage {
     m.connect(v).connect(pan).connect(this.fader)
     m.start(0, 0, 0.45)
   }
-  sync(t, speed, active, camera) {
+  sync(t, speed, active, camera, induction) {
     if (!active || !this.enabled || !this.ready || !this.ctx || t >= 1 || this.ctx.state !== 'running') {
       this.silence()
       return
@@ -629,10 +639,25 @@ export class SoundStage {
     const ctx = this.ctx
     const part = this.hand.part,
       game = this.hand.space
-    const key = [this.id, part.hitTime, part.hitPoint?.x, game.userData.aim?.x].join('/')
+    const key = [
+      this.id,
+      part.hitTime,
+      part.hitPoint?.x,
+      game.userData.aim?.x,
+      induction?.motion,
+      induction?.split,
+      induction?.resistance,
+      induction?.amplitude,
+    ].join('/')
     if (!this.buffer || this.dragKey !== key) {
       this.silence()
-      const data = acousticScene(this.id, part.hitTime, part.hitPoint?.x ?? game.userData.aim?.x ?? 0)
+      const data = acousticScene(
+        this.id,
+        part.hitTime,
+        part.hitPoint?.x ?? game.userData.aim?.x ?? 0,
+        undefined,
+        induction,
+      )
       this.buffer = ctx.createBuffer(2, data.left.length, data.rate)
       this.buffer.copyToChannel(data.left, 0)
       this.buffer.copyToChannel(data.right, 1)

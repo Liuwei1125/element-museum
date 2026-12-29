@@ -37,10 +37,19 @@ Each iteration should include a bilingual desktop and mobile check, an offline l
 | 15.4 | 扩散与吸附 · Transport | 溴蒸气随机游走和连续扩散、钯吸放氢及反射光路。 |
 | 15.5 | 电荷输运与半导体 · Charge transport | In 薄膜除雾、Se 光电导和 Ta 充放电。方向、曲线、粒子追踪与同刻对照联动。 |
 | 15.6 | 热电效应与能量转换 · Thermoelectrics | Te 温差发电、Re 钨铼热电偶。比较热驱动与电响应、冷热互换、负载功率、合金配对和参考温度。 |
+| 15.7 | 电磁感应与涡流 · Induction | Nd 铜管慢落和 Al 跳环。对照磁通变化率、电子漂移、环流、磁力、速度和能量去向。 |
 | 15.x | 扩展展线 · Further studies | 按选题表逐项核实发光、结晶、输运、载流、探测记录等模型，分别发布覆盖情况。 |
 | 16.0 | 自由探索 · Open exploration | 跨实验比较、可重复观察、开放的证据与模型对照。 |
 
 每个阶段都要验证中英文、深浅主题、移动布局、离线启动、重播与科学误解风险。现象与模型按事件对齐，教学时间不得冒充实测。标本外观保持独立，轨道、核子或光谱模型只在明确选择的观察视图中展示。
+
+## 15.7.0 · 磁通、环流与磁力 / Flux, current and force
+
+联动覆盖 **36 / 119**，余下 83 项。[模型与操作](atomic-world/linked157.md) · [实拍和证据边界](atomic-world/evidence157.md) · [图版与导览](../press/linked157/README.md)。保留 15.6 热电查证任务。Nd 待补同尺寸整管与开缝管的同步位移记录，比较局部回路留下的阻力。Al 待补原线圈电流、环流和位移同时间基准的高速记录及独立起跳声。
+
+下一步建议比较 Ni 和 Gd 的居里点磁摆。把材料温度、局部磁矩、整体磁化与摆的位置放在同一时刻观察。过渡区前后都保留局部磁矩示意，标清外场与温度的作用。Sm 永磁转子和 Dy 磁致伸缩可作为后续对照。
+
+The next proposed comparison follows Ni and Gd pendulums through their Curie regions. Track local moments, net magnetisation and motion at the same temperature and applied field. For Nd, compare measured motion in matched intact and slotted tubes. For Al, seek high-speed footage with synchronised coil and ring currents, position and an isolated launch sound.
 
 ## 15.6.0 · 温差、电压与电功率 / Temperature, voltage and power
 

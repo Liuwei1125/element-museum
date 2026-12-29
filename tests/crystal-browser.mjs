@@ -60,7 +60,7 @@ try {
   await p.goto(url.href)
   await at('.mc-readout').waitFor()
   await wait()
-  assert.equal(await at('[data-link-id]').count(), 34)
+  assert.equal(await at('[data-link-id]').count(), 36)
   for (const id of [7, 14, 31]) {
     await fast(id)
     const s = initial153(id),

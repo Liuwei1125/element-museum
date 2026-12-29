@@ -1,5 +1,12 @@
 # Museum history · 版本记录
 
+## 15.7.0 · Electromagnetic induction and eddy currents / 电磁感应与涡流
+
+- Two new experiments bring the total to 36 links across 119 demonstrations. 新增 Nd 铜管慢落和 Al 汤姆孙跳环的宏微联动。
+- **Nd** · Watch a single slice of copper reverse its current as the magnet passes. Flip the magnet or lift it to see what reverses the force. 比较静止、下落和上提时的磁通、电子漂移、整管制动力和发热。
+- **Al** · Slow down two AC cycles. Compare ring current, magnetic force and velocity before the power cuts out. 改变励磁电流和环电阻，观察开缝为何阻止起跳，以及断电后铝环为何还能上升。
+- [Models / 模型](docs/atomic-world/linked157.md) · [Film references / 实拍对照](docs/atomic-world/evidence157.md) · [Plates and tours / 图版和导览](press/linked157/README.md)
+
 ## 15.6.0 · Thermoelectrics and energy conversion / 热电效应与能量转换
 
 - Two new links bring the total to 34 of 119 demonstrations. Te 温差发电和 Re 钨铼热电偶可在剧场与微观世界之间往返。

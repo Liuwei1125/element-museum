@@ -164,7 +164,7 @@ try {
 
   await page.goto(url.href, { waitUntil: 'commit' })
   await at('.mx-gallery').waitFor()
-  assert.equal(await at('[data-link-id]').count(), 34)
+  assert.equal(await at('[data-link-id]').count(), 36)
   assert.deepEqual(linked, [12, 19, 82, 51, 83])
   for (const id of linked) {
     await select(id, 'en')

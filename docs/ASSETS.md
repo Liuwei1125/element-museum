@@ -6,6 +6,17 @@
 
 The [MIT licence](../LICENSE) covers original project code. The media and data have separate terms. Find an asset by its source path in the manifest, then keep its author credit, source links, licence and description of edits with your copy. Adaptations of ShareAlike works retain the stated licence. A file tagged `Project material` is a museum render or a generated effect. This provenance tag does not grant additional reuse rights.
 
+## 15.7 电磁感应与涡流 / Induction and eddy currents
+
+[逐帧观察与研究文献 / Film frames and studies](atomic-world/evidence157.md) · [模型 / Model](atomic-world/linked157.md) · [模拟图版与导览 / Rendered plates and tours](../press/linked157/README.md)
+
+两段已有实拍均采用 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)，节选后调整画幅、静音并转为 MP4。馆藏片段均为每秒 24 帧。装置剖面、磁场、电子轨迹和仪表读数来自教学模型，本版未新增实拍或录音。
+
+Both existing excerpts are licensed under CC BY 3.0, trimmed, resized or cropped, muted and encoded as MP4 at 24 fps. The cutaways, fields, electron paths and readings are simulated. This update adds no new recordings.
+
+- **Nd** · [Avichal Sharma](https://commons.wikimedia.org/wiki/File%3AWhat_can_you_do_with_a_Neodymium_magnet_and_a_copper_pipe-.webm)，原片另致谢 HedgehogTH。[俯视铜管](../src/witness/60.mp4)节选 19.60–25.00 s。[碰撞录音](../src/witness/mic60.mp3)取自 23.38–23.96 s，混音后转为单声道 MP3。 / The source also credits HedgehogTH. A single tube is seen from above. The separate mono MP3 captures contact. The side-by-side race is simulated.
+- **Al** · [UniServeScienceVIDEO](https://commons.wikimedia.org/wiki/File%3APH_EM_IN_DEMO_70016A_V0526_Thompson_Jumping_Ring_AC_Part_1.webm)，[跳环实拍](../src/witness/13.mp4)节选 202–208 s。原片含课堂讲解，演示者在空中接住环。 / The original contains classroom speech. The presenter catches the ring in flight. The return to the base is simulated. No isolated launch sound is supplied.
+
 ## 15.6 热电效应 / Thermoelectrics
 
 [热电展项的参数、公式及局限 / Models and limits](atomic-world/linked156.md) · [模拟图版与导览 / Rendered plates and tours](../press/linked156/README.md)

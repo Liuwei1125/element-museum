@@ -72,6 +72,8 @@ export function theatre(viewer, icon, advance) {
         22: 0.1,
         26: 0.175,
         34: 0.09,
+        60: 0.156,
+        13: 0.05,
         52: 0.05,
         75: 0.1,
         49: 0.12,
@@ -87,6 +89,8 @@ export function theatre(viewer, icon, advance) {
               12: 0.8,
               19: 0.613,
               34: 0.66,
+              13: 0.53,
+              60: 0.94,
               52: 0.55,
               75: 0.6,
               49: 0.6,
@@ -134,7 +138,13 @@ export function theatre(viewer, icon, advance) {
           state(false)
         } else if (t >= 1.035) t = 0
       }
-      fx.sync(t, rate, playing && !document.querySelector('dialog[open]'), viewer.camera)
+      fx.sync(
+        t,
+        rate,
+        playing && !document.querySelector('dialog[open]'),
+        viewer.camera,
+        z === 13 || z === 60 ? viewer.model?.labOptions?.()?.induction?.settings : undefined,
+      )
       return draw()
     }
     viewer.onPlay = play
@@ -258,6 +268,8 @@ export function theatre(viewer, icon, advance) {
                 35: [0, 0.105, 0.95],
                 46: [0.181, 0.55, 0.81],
                 49: [0.065, 0.325, 0.98],
+                60: [0.09, 0.513, 0.961],
+                13: [0.03, 0.225, 0.719],
                 52: [0.025, 0.419, 0.925],
                 75: [0.05, 0.405, 0.71],
                 73: [0.13, 0.47, 0.585],

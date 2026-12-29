@@ -1,3 +1,21 @@
+# 15.7.0 · 电磁感应与涡流 / Induction and eddy currents
+
+[实验读数与公式 / Model values](atomic-world/linked157.md) · [实拍帧号 / Film frames](atomic-world/evidence157.md) · [图版和导览 / Plates and tours](../press/linked157/README.md) · [归档要求 / Preservation](ARCHIVING.md)
+
+以下为验收方法。生产构建后运行 `npm test`、`npm run test:browser`、`python3 tests/archive.py`。用 `MW_URL` 分别指定 Web 版的 museum/ 地址和解压后的单文件 URL，运行 `node tests/induction-browser.mjs`。 / These are acceptance checks. Repeat the induction browser suite against the served museum and the extracted offline file.
+
+| 范围 / Scope | 核对项 / Checks |
+| --- | --- |
+| `node tests/induction157.mjs` · Nd | 磁体正对探测截面时局部电流归零，其他截面仍有制动作用。核对翻转磁极、固定、上提、开缝、发热和落地能量。 / Check local zero crossing, total drag, pole reversal, hold, lift, slit and energy accounting. |
+| `node tests/induction157.mjs` · Al | 用默认参数核对 9 ms 时向下的磁力和向上的速度。40 ms 后外场撤去，环流衰减。比较开缝、反相、不同电阻、顶点和落点。 / Check signed force and velocity, residual current, gap, reversed drive, resistance, apex and landing. |
+| `node tests/field157.mjs` · 微观 / Micro | 俯视时逆时针为正电流。比较电子净漂移与环流，核对截面、跟踪和倒拖复现。 / Use the top view to compare electron drift with current. Check the selected slice, tracking and backward seeks. |
+| `node tests/bench157.mjs` · 宏观 / Macro | 核对同步释放、磁体位置、跳环高度与开缝外观。确认两台装置均服从同一模型时钟。 / Compare release, magnet position, ring height and gaps with the shared simulation clock. |
+| 浏览器 / Browser | 从 Nd 51.3% 与 Al 22.5% 进入，核对点选、回放、参数变更和剧场往返。切换语言、明暗主题和 320、390、812 像素视口。 / Check both routes, picks, playback, settings, return to the lab, languages, themes and emulated layouts. |
+| 证据 / Evidence | 在支持 AVC 的环境下断网核对两段实拍。Nd 单管俯拍，Al 在空中被接住。开缝管的局部涡流和工频环流换向均不能由这两段影片直接读出。 / Record any decoder skips. Separate the films from the model’s predictions. |
+| 交付 / Delivery | 每种语言 14 幅图版、1 条 28 秒无声导览，7 段各 4 秒。核对文件、解压启动和独立回下载。 / Check each language’s 14 stills and 28 s silent tour, launch the extracted edition and verify all five downloaded files. |
+
+请分别记录浏览器模拟视口、真机、装置实测和云盘核验结果。 / Record viewport emulation, physical devices, bench measurements and archive verification separately.
+
 # 15.6.0 · 热电效应与能量转换 / Thermoelectrics
 
 [操作、参考值和模型边界](atomic-world/linked156.md) · [图版与短片](../press/linked156/README.md) · [归档要求](ARCHIVING.md)

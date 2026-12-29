@@ -86,8 +86,8 @@
   {
     "title": "Thomson’s jumping ring",
     "kind": "Electromagnetism",
-    "note": "A changing magnetic field induces a current in the closed aluminium ring. The magnetic force between the ring and the coil pushes the ring up. It falls back once clear of the coil. Blue streaks trace the induced current.",
-    "stages": ["Ring at rest", "Induction", "Ring jumps"],
+    "note": "Inductance delays the ring current relative to its driving emf. The radial field and ring current produce a net upward impulse. The launched ring coasts upward even after the drive stops.",
+    "stages": ["Before the pulse", "AC pulse", "Free flight"],
     "gesture": "Switch on the coil"
   },
   {
@@ -415,8 +415,8 @@
   {
     "title": "A magnet slows in a copper tube",
     "kind": "Electromagnetism",
-    "note": "Two neodymium–iron–boron magnets fall together at first. Eddy currents induced in the copper tube on the right oppose motion, slowing that magnet. The cutaway reveals the fall, with blue rings marking the currents.",
-    "stages": ["Both drop", "Eddy currents", "Split finish"],
+    "note": "The insulating tube on the left provides a free fall comparison. In the cutaway copper tube, circulating currents oppose motion and convert mechanical energy to heat.",
+    "stages": ["Both drop", "Eddy currents", "Landing"],
     "gesture": "Tap a magnet to release both"
   },
   {

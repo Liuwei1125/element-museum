@@ -242,7 +242,7 @@ try {
   // Re-enter with an independent URL so a previous source's zoom/phase cannot mask routing bugs.
   await page.goto(museumUrl('micro/reaction/2').href, { waitUntil: 'commit' })
   await at('[data-link-id="2"]').waitFor()
-  assert.equal(await at('[data-link-id]').count(), 34)
+  assert.equal(await at('[data-link-id]').count(), 36)
   assert.deepEqual(luminous, [2, 3, 5, 10, 11, 20, 29, 37, 55])
   for (const id of luminous) {
     await selectLab(id)

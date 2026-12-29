@@ -71,17 +71,19 @@ function home(ch) {
     `<a class="card ${l[1]}" href="${p + expLink(l, ch)}"><div class="crop"><img src="${p}media/${l[1]}.webp" width="1160" height="924" loading="lazy" alt=""><span class="index">${l[0].split('/')[0]}</span><span class="go">${arrow}</span></div><h3>${t(l[2], l[3])}</h3><p>${t(l[4], l[5])}</p></a>`
   const stop = ([route, symbol, name, label, question], spectral = false, crystal = false) => {
     const version =
-      crystal === 'thermal'
-        ? 'linked156'
-        : crystal === 'charge'
-          ? 'linked155'
-          : crystal === 'transport'
-            ? 'linked154'
-            : crystal
-              ? 'linked153'
-              : spectral
-                ? 'linked152'
-                : 'linked151'
+      crystal === 'induction'
+        ? 'linked157'
+        : crystal === 'thermal'
+          ? 'linked156'
+          : crystal === 'charge'
+            ? 'linked155'
+            : crystal === 'transport'
+              ? 'linked154'
+              : crystal
+                ? 'linked153'
+                : spectral
+                  ? 'linked152'
+                  : 'linked151'
     const source = `press/${version}/${lang}/${name}.jpg`
     const dest = `media/${version}-${lang}-${name}.jpg`
     const hasImage = existsSync(source)
@@ -107,6 +109,24 @@ function home(ch) {
     return `<a class="linked-stop" href="${entry}#micro/${spectral ? 'spectra' : 'reaction'}/${route}"><span class="linked-view" aria-hidden="true">${visual}${strip}</span>
 <span class="linked-title"><span>${symbol}</span><b>${label}</b>${arrow}</span><small>${question}</small></a>`
   }
+  const induction = [
+    [
+      60,
+      'Nd',
+      'brake',
+      t('The copper brake', '钕磁铁慢落铜管'),
+      t('Flip the poles. The current reverses. What about the force?', '翻转磁极，环流反向了。制动力呢？'),
+    ],
+    [
+      13,
+      'Al',
+      'jump',
+      t('The jumping ring', '汤姆孙跳环'),
+      t('Cut the ring. Can a changing flux still induce an emf?', '给铝环留一道缺口，还有感应电动势吗？'),
+    ],
+  ]
+    .map((row) => stop(row, false, 'induction'))
+    .join('')
   const thermal = [
     [
       52,
@@ -343,8 +363,13 @@ function home(ch) {
 <a class="orbital" href="${entry}#micro/cloud"><img src="${p}media/hydrogen-cloud.jpg" width="1407" height="1236" loading="lazy" alt="${t('Blue and amber lobes of the hydrogen 2p orbital', '氢原子 2p 轨道的两瓣电子云')}">
 <small>H　2p<sub>z</sub>　 /　${t('Color shows wavefunction sign', '颜色区分波函数正负')}</small></a>
 </div>
+<div class="wrap linked-lab" id="induction">
+<div class="tag">${t('36 linked experiments · Electromagnetic induction', '36 组宏微联动 · 电磁感应')}</div>
+<h3>${t('One magnet slows. One ring flies.', '一枚磁铁慢落，一只铝环跃起')}</h3>
+<p>${t('Stop at a single copper loop. Follow an electron as the magnet passes. Then slow down the first cycle of a jumping ring and catch the instant when force and motion point opposite ways.', '选定一圈铜管，跟着一颗电子看磁铁穿过。再慢放跳环的第一个周期，找出磁力朝下、铝环仍在上升的瞬间。')}</p>
+<div class="linked-primary">${induction}</div></div>
 <div class="wrap linked-lab" id="thermal">
-<div class="tag">${t('34 linked experiments · Thermoelectricity', '34 组宏微联动 · 热电效应')}</div>
+<div class="tag">${t('Thermoelectricity', '热电效应')}</div>
 <h3>${t('Can a temperature difference turn a wheel?', '一冷一热，风轮为什么会转？')}</h3>
 <p>${t('Follow an electron and a hole towards the cold side. Swap the plates and watch the current reverse. Then try measuring temperature with two alloy wires.', '沿着两条半导体腿，追踪电子与空穴。交换冷热端，看电流反向，再试试用两根合金丝读出温差。')}</p>
 <div class="linked-primary">${thermal}</div></div>

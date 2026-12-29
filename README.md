@@ -17,6 +17,20 @@
 
 **Light and sound** · The film and some demonstrations contain bright flashes. The film is silent and starts on request. The museum has sound controls. These are educational simulations for virtual observation only. Do not attempt the reactions.
 
+## 15.7 · The current reverses. Does the force?
+
+Open **Atomic world → Lab link → Nd**. Follow one slice of copper from 49% to 51.3% as a magnet falls through it. The current runs clockwise, stops, then runs counterclockwise. Watch the force arrow. Why does it keep pointing up? Try lifting the magnet back through the tube.
+
+| Nd · A magnet falls through copper | Al · Thomson’s jumping ring |
+| --- | --- |
+| [![A magnet in the tube beside a view of the induced currents](press/linked157/en/brake.jpg)](press/linked157/en/brake.jpg) | [![An aluminium ring above a coil beside the field and current view](press/linked157/en/jump.jpg)](press/linked157/en/jump.jpg) |
+
+In **Al**, rewind to **9 ms**. The ring is rising even as the magnetic force pulls it down. At 10 ms the coil current passes through zero while the ring still carries about +403 A. Then open a gap in the ring and replay the pulse.
+
+**36 linked exhibits** · [Induction gallery](https://liuwei1125.github.io/element-museum/?lang=en#induction) · [28 s silent tour](press/linked157/en/tour.mp4) · [Plates](press/linked157/README.md) · [Model](docs/atomic-world/linked157.md) · [Film frames](docs/atomic-world/evidence157.md)
+
+Run `npm run dev` on 15.7 to open the [falling magnet](http://127.0.0.1:5482/?lang=en#micro/reaction/60) or [jumping ring](http://127.0.0.1:5482/?lang=en#micro/reaction/13). The public site and downloads may still show earlier builds.
+
 ## 15.6 · Why does the rotor stop twice?
 
 Open **Atomic world → Lab link → Te**. Choose **Steady**, then switch between **Open** and **Short**. The rotor stops in both cases. One gives 5.08 V and the other carries 2.54 A. Watch the electrons and holes in **Balance** to see which is which. Choose **Match** and play past 70%. The rotor reverses. How much power reaches the load?
@@ -27,7 +41,7 @@ Open **Atomic world → Lab link → Te**. Choose **Steady**, then switch betwee
 
 In **Re**, choose **Read → Pin curve → Shift both**. The temperature difference stays at 1300 K. The reading falls from 23.704 to 23.520 mV. Drag the probe in **Profile** to explore how the voltage builds up along the wires.
 
-**34 linked exhibits** · [Thermoelectrics](https://liuwei1125.github.io/element-museum/?lang=en#thermal) · [Silent tour](press/linked156/en/tour.mp4) · [Plates](press/linked156/README.md) · [Equations and limits](docs/atomic-world/linked156.md)
+**34 linked exhibits in 15.6** · [Thermoelectrics](https://liuwei1125.github.io/element-museum/?lang=en#thermal) · [Silent tour](press/linked156/en/tour.mp4) · [Plates](press/linked156/README.md) · [Equations and limits](docs/atomic-world/linked156.md)
 
 Run `npm run dev` on 15.6 to open the [generator](http://127.0.0.1:5482/?lang=en#micro/reaction/52) or the [thermocouple](http://127.0.0.1:5482/?lang=en#micro/reaction/75). The public site and downloads may still show earlier builds.
 

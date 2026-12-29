@@ -25,7 +25,7 @@ assert len([p for p in press if p.parts[1] == 'atomic' and p.suffix == '.jpg']) 
 press += [Path('site/media/hydrogen-cloud.jpg')]
 press += [p for p in source if p.parts[:2] == ('docs', 'atomic-world')]
 assert len([p for p in press if p.suffix == '.mp4' and p.parts[1] == 'video']) == 4
-for version_id in ['linked151', 'linked152', 'linked153', 'linked154', 'linked155', 'linked156']:
+for version_id in ['linked151', 'linked152', 'linked153', 'linked154', 'linked155', 'linked156', 'linked157']:
     for lang in ['zh', 'en']:
         folder = Path('press', version_id, lang)
         assert folder / 'tour.mp4' in press

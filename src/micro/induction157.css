@@ -1,0 +1,226 @@
+.im-scope {
+  padding: 9px 12px;
+  border-radius: 11px;
+  border: 1px solid #324966;
+  background: linear-gradient(138deg, #18233b, #091729);
+  color: #c3d2ea;
+  font-size: 11px;
+}
+.im-scope b {
+  font: 500 clamp(12px, 1vw, 16px) var(--mono);
+  letter-spacing: -0.04em;
+  color: #cbb0ff;
+}
+.im-scope span + span b {
+  color: #87d9ff;
+}
+.im-wave {
+  position: relative;
+  background: repeating-linear-gradient(90deg, #749ac324 0 1px, transparent 1px 5%);
+  margin: 7px 0 4px;
+  height: clamp(39px, 5.8vh, 65px);
+}
+.im-wave div,
+.im-wave i,
+.im157 .mw-panel .im-wave input,
+.im157 .mw-panel .im-wave svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+.im-wave i {
+  width: 1px;
+  background: #f0feff;
+  box-shadow: 0 0 5px #93fcff;
+}
+.im-wave input {
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.im-wave:focus-within {
+  outline: 2px solid #9be7ff;
+}
+.im-area {
+  fill: #73ead921;
+}
+.im157 .mc-temp {
+  stroke: #ffc178;
+}
+.im157 .mc-solid {
+  stroke: #78ffe0;
+}
+.im157 .mc-readout strong {
+  line-height: 1.25;
+  color: #ffce8d;
+}
+.im157 .mc-readout span:before {
+  border-color: #ffc178;
+}
+.im157 .mc-readout span + span strong {
+  color: #91ffe6;
+}
+.im157 .mc-readout span + span:before {
+  border-color: #78ffe0;
+}
+.im157 .mc-timeline i b {
+  background: #ffba65;
+  box-shadow: 0 0 7px #ffbc7aaa;
+}
+.im157 .mc-timeline i b + b {
+  background: #2dc9ce;
+  box-shadow: 0 0 7px #6fffea98;
+}
+.im-extra {
+  font-size: 11px;
+  color: var(--mw-muted);
+  margin-top: 7px;
+  text-align: center;
+}
+.im157 .im-vectors button[data-em='slow'] {
+  font-size: 11px;
+  min-height: 25px;
+  color: #c0dcff;
+  background: #233555;
+  border: 1px solid #446180;
+  padding: 2px 6px;
+}
+.im157 .im-vectors button[data-em='slow'][aria-pressed='true'] {
+  color: #141a30;
+  background: #bfe0ff;
+}
+.im157 .im-scope .im-vectors {
+  justify-content: space-between;
+  align-items: center;
+}
+.im157 .im-vectors span {
+  gap: 4px;
+}
+.im-flux,
+.im-emf {
+  fill: none;
+  stroke: #cbb0ff;
+  stroke-width: 1.7;
+  vector-effect: non-scaling-stroke;
+}
+.im-emf {
+  stroke: #80daff;
+}
+.im-vectors {
+  display: flex;
+  justify-content: space-around;
+}
+.im-vectors span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.im-vectors span b {
+  font: 23px/1 system-ui;
+  color: #ffd08a;
+}
+.im-vectors span:last-child b {
+  color: #86ffe1;
+}
+.im-range {
+  display: flex;
+  gap: 15px;
+  margin: 12px 0 5px;
+  font-size: 12px;
+}
+.im-range label {
+  flex: 1;
+  min-width: 0;
+}
+.im-range span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.im-range output {
+  color: var(--mw-accent);
+  font: 13px var(--mono);
+}
+.im-range input {
+  margin-top: 5px;
+}
+.im157 .im-motion,
+.im157 .im-buttons,
+.im157 .im-pair {
+  margin: 7px 0;
+}
+.im157 .im-buttons button,
+.im157 .im-motion button,
+.im157 .im-pair button {
+  min-height: 30px;
+  padding: 4px 2px;
+}
+.im157 .im-buttons [data-em='go'],
+.im157 .mc-play [data-em='play'] {
+  color: #102d2d;
+  background: #8df0d7;
+  font-weight: 600;
+}
+.im157 .im-buttons [aria-pressed='true'] {
+  color: #ffc27a;
+  border-color: #ffac6e;
+}
+[data-theme='light'] .im157 .im-buttons [aria-pressed='true'] {
+  color: #933700;
+  border-color: #ad6421;
+}
+.im157 .mw-panel button:disabled,
+.im157 .mc-play button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+.im157 .mc-controls.mc-mode {
+  margin-top: 9px;
+}
+.im157 .mc-note p {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.im157 .mc-note {
+  margin-block: 9px;
+}
+.im157 .mc-read {
+  font-size: 12px;
+}
+.im-frames {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin: 7px 0;
+}
+.im157 .im-frames button {
+  font-size: 11px;
+  padding-inline: 1px;
+}
+@media (max-width: 540px) {
+  .im157 .mc-play .mc-chapters button {
+    min-width: 20px;
+    padding-inline: 1px;
+  }
+  .im157 .mc-play [data-em='rewind'] {
+    display: none;
+  }
+  .im157 .mw-lower .mc-readout strong {
+    font-size: 12px;
+  }
+  .im157 .mw-lower .mc-readout small {
+    font-size: 10px;
+  }
+  .im157 .im-range {
+    font-size: 11px;
+  }
+  .im157 .im-range output {
+    font-size: 11px;
+  }
+  .im-scope {
+    padding-inline: 8px;
+  }
+}

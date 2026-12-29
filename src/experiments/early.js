@@ -1,3 +1,4 @@
+import { jump157 } from './bench157.js'
 import { seleniumInstrument } from './selenium155.js'
 import { bromineCell } from './transport154.js'
 import { volume as plume } from './energy.js'
@@ -67,8 +68,8 @@ export const earlyData = {
     '汤姆孙跳环',
     '电磁',
     '#69daff',
-    '铝环静置/感应电流/铝环跃起',
-    '变化的磁场在闭合铝环内感应出电流。铝环与线圈之间的磁力将它向上推，离开线圈后又落下。蓝色流光标记感应电流。',
+    '接通前/交流脉冲/惯性与重力',
+    '线圈的交变磁通在闭合铝环中激起电流。环的自感使电流变化滞后，在径向磁场中产生平均向上的力。断电后，已起跳的环靠惯性继续上升，随后落下。',
   ),
   14: entry(
     '熔池中的单晶',
@@ -1553,60 +1554,6 @@ function crystals(k) {
   })
 }
 
-function jump(k) {
-  const { root: g, brass, dark, silver, glow, finish } = k
-  bench(k, -0.978, 0.562)
-  cyl(g, dark, 0.149, 1.691, 0, -0.206)
-  cyl(g, silver, 0.139, 0.035, 0, 0.647)
-  for (let i = 0; i < 28; i++) hoop(g, brass, 0.332, 0.0198, 0, -0.91 + 0.023 * i)
-  for (const y of [-0.937, -0.25]) cyl(g, dark, 0.402, 0.063, 0, y)
-  const ring = group(g)
-  lathe(ring, silver, [
-    [0.235, -0.081],
-    [0.324, -0.081],
-    [0.331, -0.064],
-    [0.331, 0.068],
-    [0.321, 0.081],
-    [0.232, 0.081],
-    [0.225, 0.064],
-    [0.225, -0.066],
-    [0.235, -0.081],
-  ])
-  const glow0 = glow(ring, 0x28cfff, 1.81, 0, 0.04, -0.034, 0.81)
-  const glow1 = glow(g, 0x3789ff, 1.57, 0, -0.534, 0.21, 0.51, 1.35)
-  const marks = gen(12, (v) => glow(ring, 0x64f4ff, 0.152, 0.34 * cos(v * tau), 0.083, 0.34 * sin(v * tau)))
-  const pulseRing = hoop(g, lamp(0x39acff), 0.335, 0.009, 0, -0.217)
-  const field = gen(15, (t, i) =>
-    curve(
-      g,
-      lamp(0x178bff, 0.226),
-      gen(24, (x) => [
-        (0.313 + 0.37 * sin(PI * x)) * cos(t * tau),
-        -0.906 + 1.41 * x,
-        (0.313 + 0.37 * sin(PI * x)) * sin(t * tau),
-      ]),
-      0.003,
-      32,
-    ),
-  )
-  g.rotation.set(0.258, -0.381, 0.087)
-  return finish((p) => {
-    const launch = s(p, 0.24, 0.881),
-      rise = 4 * launch * (1 - launch)
-    const f = pulse(p, 0.091, 0.26, 0.353, 0.636)
-    ring.position.y = -0.131 + 1.101 * rise
-    ring.position.y += 0.069 * Math.max(0, sin(75 * (p - 0.881))) * pulse(p, 0.878, 0.899, 0.907, 0.998)
-    ring.rotation.z = 0.081 * rise * sin(19 * p)
-    ring.rotation.y = 19 * p
-    glow0.material.opacity = f * 0.55
-    glow1.material.opacity = f * 0.47
-    marks.forEach((o, i) => (o.material.opacity = f * (0.65 + sin(i + 30 * p) * 0.51)))
-    pulseRing.scale.setScalar(1 + 1.524 * s(p, 0.253, 0.57))
-    pulseRing.material.opacity = f * 0.242
-    field.forEach((o, i) => (o.material.opacity = f * (0.083 + 0.068 * sin(p * 22 + i))))
-  })
-}
-
 function silicon(k) {
   const { root: g, glow, silver, dark, black, finish } = k
   // Cutaway of the puller without the outer furnace. The graphite support
@@ -2091,7 +2038,7 @@ const registry = {
   7: rose,
   9: crystals,
   10: plasma,
-  13: jump,
+  13: jump157,
   14: silicon,
   15: phosphorus,
   17: chlorine,
