@@ -1,5 +1,12 @@
 # Museum history · 版本记录
 
+## 15.5.0 · Charge transport and semiconductors / 电荷输运与半导体
+
+- Three more linked experiments bring the total to 32. In 透明电热膜、Se 光电导、Ta 钽电容共用可逆教学时钟。
+- Pin a current curve and change one setting. 反接电源、调光、切换负载电阻，读出同一时刻的电流差。
+- Follow a tracer, a vacancy or a field. 观察随机运动、群体漂移、光生电子与空穴、引线电流与介质位移电流。
+- [Methods and limits / 科学说明](docs/atomic-world/linked155.md) · [28 plates and two silent tours / 图版与导览](press/linked155/README.md)
+
 ## 15.4.0 · Diffusion and sorption / 扩散、吸附与物质输运
 
 - Link two new instruments, 29 in total. 溴蒸气与钯吸氢补齐物态、结晶、扩散与胶体组。

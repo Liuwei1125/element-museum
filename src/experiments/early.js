@@ -1,3 +1,4 @@
+import { seleniumInstrument } from './selenium155.js'
 import { bromineCell } from './transport154.js'
 import { volume as plume } from './energy.js'
 import * as T from 'three'
@@ -172,7 +173,7 @@ export const earlyData = {
     '光电',
     '#62f1db',
     '暗态读数/光斑扫过/电流回落',
-    '硒吸收光后可以产生更多可移动的载流子。外加电压保持不变时，照亮区域扩大，电流随之增强。表针只显示相对变化。',
+    '非晶硒吸光后产生可移动的电子和空穴。在固定偏压下，光越强，电流的绝对值越大。移开光源后，电流逐渐回到暗态。',
   ),
   35: entry(
     '溴蒸气的扩散',
@@ -2081,108 +2082,6 @@ function thermal(k) {
     lens.uniforms.p.value = p
   })
 }
-function selenium(k) {
-  const { root: g, gold, silver, dark, black, brass, ray, glow, finish } = k
-  const meter = group(g, 0.369, 0.118)
-  block(meter, dark, 1.704, 1.784, 0.394, 0, 0, -0.193, 0.139)
-  block(meter, brass, 1.573, 1.631, 0.075, 0, 0, 0.0, 0.074)
-  block(meter, black, 1.481, 1.526, 0.048, 0, 0.021, 0.042, 0.061)
-  const scale = group(meter, 0, -0.267, 0.092)
-  // A porcelain scale under the protective glass, with a cast needle shadow.
-  const porcelain = shader(
-    `vec4 paint(vec3 n,vec3 v,float rim){
-   float r=length(P.xy);
-   float shadow=.24*exp(-31.*abs(r-.974))+.172*exp(-17.*abs(P.x-.661));
-   float grain=.72+.096*noise(P*231.)+.081*fbm(P*26.)-shadow;
-   return vec4(vec3(.968,.862,.705)*grain,1.);
-  }`,
-    {},
-    false,
-    false,
-  )
-  const dial = mesh(scale, new T.RingGeometry(0.228, 0.97, 72, 1, 0.813, 1.516), porcelain, 0, 0, -0.01)
-  for (const sign of [-1, 1]) {
-    for (const dy of [-1, 1]) {
-      const screw = group(meter, 0.625 * sign, 0.658 * dy + 0.021, 0.087)
-      cyl(screw, brass, 0.038, 0.016).rotation.x = PI / 2
-      block(screw, black, 0.048, 0.009, 0.007, 0, 0, 0.009, 0.001).rotation.z = 0.56 * dy + sign * 0.57
-    }
-  }
-  for (let i = 0; i < 55; i++) {
-    const a = (i / 54) * 1.496 - 0.748
-    const o = block(
-      scale,
-      i > 44 ? solid(0x9e2c14) : solid(0x23190d),
-      i % 9 === 0 ? 0.019 : 0.008,
-      i % 9 === 0 ? 0.112 : 0.057,
-      0.009,
-      0.858 * sin(a),
-      0.858 * cos(a),
-      0.0,
-      0.002,
-    )
-    o.rotation.z = -a
-  }
-  const arc = mesh(scale, new T.TorusGeometry(0.946, 0.004, 6, 68, 1.496), gold)
-  arc.rotation.z = 0.819
-  const pivot = group(scale, 0, 0.0, 0.033)
-  line(pivot, solid(0x9e7057), [0.024, 0.225, -0.036], [0.027, 0.928, -0.036], 0.013)
-  line(pivot, solid(0xde301e), [0, -0.107, 0], [0, 0.936, 0], 0.011)
-  cyl(pivot, gold, 0.084, 0.062).rotation.x = PI / 2
-  block(meter, glass(0xa8ddff, 0.076), 1.49, 1.539, 0.05, 0, 0.014, 0.197, 0.045)
-  for (let i = 0; i < 2; i++) {
-    const x = i * 0.6 - 0.31
-    cyl(meter, i ? gold : silver, 0.076, 0.151, x, -0.569, 0.174).rotation.x = PI / 2
-    curve(
-      g,
-      metal(i ? 0x68332b : 0x334465, 0.54, 0.1),
-      [
-        [0.37 + x, -0.464, 0.216],
-        [0.37 + x, -0.913, 0.256],
-        [-0.107, -0.899 - i * 0.114, 0.192],
-        [-0.841, -0.695, 0.2],
-        [-0.955, -0.225, 0.141],
-      ],
-      0.023,
-    )
-  }
-  const sensor = group(g, -0.91, -0.21, 0.051)
-  cyl(sensor, silver, 0.321, 0.173)
-  cyl(sensor, metal(0x67636b, 0.44), 0.27, 0.043, 0, 0.11)
-  for (let i = -4; i <= 4; i++) line(sensor, gold, [i * 0.054, 0.135, -0.224], [i * 0.054, 0.135, 0.224], 0.005)
-  const lenses = glass(0xb9c7e0, 0.41)
-  const grain = new T.SphereGeometry(0.024, 12, 6)
-  for (let j = -5; j <= 5; j++)
-    for (let i = -5; i <= 5; i++) {
-      const x = 0.046 * (i + 0.5 * (j % 2)),
-        w = j * 0.04
-      if (x * x + w * w > 0.054) continue
-      mesh(sensor, grain, lenses, x, 0.143, w).scale.y = 0.46
-    }
-  stand(g, k, -0.9, 0.814, -0.43, -1.06)
-  cyl(g, dark, 0.185, 0.704, -0.91, -0.663, 0.051)
-  cyl(g, silver, 0.254, 0.058, -0.91, -1.018, 0.051)
-  block(meter, dark, 0.64, 0.32, 0.287, 0, -0.997, -0.193, 0.041)
-  block(meter, dark, 1.617, 0.087, 0.72, 0, -1.178, -0.193, 0.041)
-  const torch = group(g, -0.899, 0.814)
-  cyl(torch, dark, 0.234, 0.34)
-  hoop(torch, gold, 0.236, 0.024, 0, -0.127)
-  const light = lamp(0xffcb46)
-  cyl(torch, light, 0.169, 0.013, 0, -0.174)
-  const beam = cyl(g, lamp(0xffed92, 0.241), 0.268, 0.724, -0.909, 0.282, 0.017, 0.143)
-  const emission = glow(g, 0xffd063, 1.236, -0.909, 0.291, 0.048, 0.651)
-  const light0 = put(g, new T.PointLight(0xffed85, 0.52, 1.32), -0.91, 0.303, 0.046)
-  g.rotation.set(0.225, -0.187, 0.018)
-  return finish((p) => {
-    const f = pulse(p, 0.158, 0.42, 0.716, 0.934)
-    light.opacity = f
-    beam.material.opacity = f * 0.021
-    emission.material.opacity = f * 0.313
-    light0.intensity = f * 0.418
-    pivot.rotation.z =
-      0.718 - 1.301 * pulse(p, 0.183, 0.493, 0.756, 0.995) - 0.077 * f * sin(68 * p) * exp(-31 * abs(p - 0.469))
-  })
-}
 
 const registry = {
   2: spectrum,
@@ -2207,7 +2106,7 @@ const registry = {
   31: gallium,
   32: thermal,
   33: crystals,
-  34: selenium,
+  34: seleniumInstrument,
   36: interferometer,
 }
 export function early(z) {

@@ -1,3 +1,5 @@
+import { capacitorInstrument } from './capacitor155.js'
+import { conductionInstrument } from './conduction155.js'
 import { hydrogenSensor } from './transport154.js'
 import { wavePeriod, travel, origins, defaultOrigin, iodineState } from '../micro/plume151-model.js'
 import { antimony } from './macro-precipitate.js'
@@ -310,7 +312,7 @@ const recipes = `
 70|镱原子的冷光云|冷却|8bfcaa|光束交会|俘获聚拢|荧光云团|光学钟研究中，激光与磁场共同作用可俘获冷却的镱。聚集在中心的是一团受激发光的镱蒸气，云团尺度与亮度已放大。
 71|成对的闪烁信号|探测|86e0ff|晶环待机|两侧闪光|符合定位|PET 探测环中的含镥闪烁晶体把伽马光子转成可见闪光。近同时触发的晶体给出一条响应线。闪烁与信号被大幅放慢。
 72|铪电极等离子弧|放电|80dfff|弧柱靠近|金属熔开|切缝冷却|铪可作等离子切割电极的嵌芯。蓝白色弧柱使工件局部熔化，橙色飞溅是被吹离的工件金属，颜色不代表铪的焰色。
-73|钽电容的余光|储能|ffd57a|电容充电|切换回路|灯光渐暗|钽表面的薄氧化层可作为电容器的介质。切换后电容释放储存的能量，灯光由亮转暗。蓝色光带标记储能变化。
+73|钽电容的余光|储能|ffd57a|电容充电|断路储荷|放电余光|钽表面的薄氧化层可作为电容器的介质。断开电路时电荷保留。接通负载后，电流换向，灯丝亮起后逐渐变暗。
 75|热电偶的指针|测温|ffae5a|冷端平衡|接点升温|电压上升|不同组成的钨铼合金可配成高温热电偶。热端与参考端存在温差时产生热电势。指针只显示相对变化。
 76|锇晶面的闪光|反射|bad9ff|蓝灰晶面|窄光扫过|亮点迁移|结晶锇表面有许多朝向不同的小平面。改变照明方向，满足镜面反射条件的晶面先后亮起。星芒模拟镜头里的高光。
 77|铱配合物发光屏|电致发光|b2ff83|像素暗场|逐行点亮|彩色矩阵|参考一款实际的有机发光屏，红蓝子像素使用不同的铱配合物，绿光来自另一种有机发光材料。图案在驱动电路控制下切换，子像素尺寸已放大。
@@ -804,46 +806,6 @@ function xenon() {
       tiny[i * 2](f * 0.44, v(0, -0.17, 0), a)
       tiny[i * 2 + 1](f * 0.44, a, v(0, 0.17, 0))
     }
-  })
-}
-function heater() {
-  const { root, dark, brass, show } = lib(49)
-  const g = group(root)
-  const target = group(g, 0, 0, -0.59)
-  for (let i = 0; i < 7; i++) {
-    const m = surface(c(0xffffff).setHSL(i / 7, 0.9, 0.54), 0.51, 0.203)
-    tor(target, m, 0.137 + i * 0.114, 0.047)
-  }
-  box(g, glass(0xacdeff, 0.147), 2.17, 1.69, 0.065)
-  for (const d of [-1, 1]) {
-    box(g, dark, 2.37, 0.066, 0.162, 0, 0.868 * d)
-    box(g, brass, 0.092, 1.818, 0.183, d * 1.13, 0)
-  }
-  const film = basic(0x9bc6d7, 0.38)
-  box(g, film, 2.155, 1.664, 0.006, 0, 0, 0.042).renderOrder = 1
-  const r = seeded(49),
-    drops = seq(1760, () => [r(-1.04, 1.04), r(-0.816, 0.816), r(0.005, 0.034), r(0.015, 0.176)])
-  const beads = cloud(
-    g,
-    drops.length,
-    new T.SphereGeometry(1, 7, 5),
-    surface(0xe0ffff, 0.38, 0.065, { transparent: true, opacity: 0.61 }),
-    (i, o, p) => {
-      const [x, y, w, t] = drops[i]
-      const scale = w * (1 - s(p, t + abs(x) * 0.31, t + 0.47 + abs(x) * 0.33)) + 0.00005
-      o.position.set(x, y, 0.057)
-      o.scale.set(scale, scale, scale * 0.39)
-    },
-  )
-  const edge = halo(g, 0xff7a29, 1, 0, 0, 0.18)
-  edge.scale.set(0.48, 2.31, 1)
-  root.rotation.set(-0.16, 0.23, 0.05)
-  return show((p) => {
-    film.opacity = 0.56 * (1 - s(p, 0.09, 0.76))
-    beads(p)
-    edge.position.x = -1 + 2 * s(p, 0.15, 0.76)
-    edge.gain(0.58 * beat(p))
-    target.rotation.y = 0.16 * sin(3 * p)
   })
 }
 // Ballistic trails generated from launch time, velocity and gravity. The
@@ -1716,59 +1678,6 @@ function pet() {
     ring.rotation.z = -0.312 * p
   })
 }
-function capacitor() {
-  const { root, cu, chrome, dark, brass, show } = lib(73)
-  box(root, dark, 2.58, 0.156, 1, 0, -0.79, 0)
-  const amber = surface(0xfca52c, 0.24, 0.26)
-  box(root, amber, 0.934, 1.216, 0.668, -0.61, 0.074, 0)
-  box(root, dark, 0.93, 0.114, 0.677, -0.61, 0.47, 0)
-  for (const k of [-1, 1]) box(root, chrome, 0.217, 0.277, 0.395, -0.61 + k * 0.266, -0.607, 0)
-  const bars = seq(
-    10,
-    (f) => box(root, emiss(0x162b41, 0x218eff), 0.585, 0.043, 0.015, -0.61, -0.36 + f * 0.667, 0.339).material,
-  )
-  const bulb = group(root, 0.651, -0.035, 0)
-  cyl(bulb, chrome, 0.243, 0.478, 0, -0.463, 0)
-  for (let i = 0; i < 6; i++) rim(bulb, brass, 0.248, 0.029, 0, -0.582 + 0.051 * i, 0)
-  lathe(bulb, glass(0xffdabe), [
-    [0.24, -0.232],
-    [0.266, -0.123],
-    [0.34, 0.01],
-    [0.454, 0.182],
-    [0.485, 0.331],
-    [0.462, 0.491],
-    [0.41, 0.6],
-    [0.311, 0.695],
-    [0.157, 0.766],
-    [0.001, 0.79],
-  ])
-  for (let k of [-1, 1]) rod(bulb, cu, v(0.08 * k, -0.278, 0), v(0.245 * k, 0.35, 0), 0.018)
-  const fil = emiss(0x956643, 0xff8929)
-  tubing(
-    bulb,
-    fil,
-    seq(190, (f) =>
-      v((f - 0.5) * 0.49, 0.355 + 0.042 * sin(f * TAU * 12) - 0.076 * sin(f * PI), 0.038 * cos(f * TAU * 12)),
-    ),
-    0.011,
-  )
-  const glow = halo(bulb, 0xffae42, 2.631, 0, 0.266, 0.057, true)
-  const light = add(root, new T.PointLight(0xffae42, 0, 2), 0.6, 0.309, 0.029)
-  const lever = rod(root, cu, v(-0.28, -0.688, 0.357), v(0.529, -0.619, 0.357), 0.032)
-  root.rotation.set(0.155, -0.269, 0.013)
-  return show((p) => {
-    const f = s(p, 0.392, 0.44),
-      k = s(p, 0.025, 0.382) * (1 - f) + f * exp(-5 * max(0, p - 0.44))
-    lever.reach(v(-0.28, -0.688, 0.357), v(0.524, -0.374 - 0.314 * f, 0.357))
-    bars.forEach((m, i) => (m.emissiveIntensity = 0.012 + 3.3 * clamp(k * 10 - i)))
-    const brightness = pow(k, 1.68) * f
-    fil.emissive.setRGB(1, 0.045 + 0.48 * k * k, 0.004 + 0.19 * brightness)
-    fil.emissiveIntensity = 23 * brightness
-    glow.gain(1.76 * brightness)
-    light.color.copy(fil.emissive)
-    light.intensity = 1.28 * brightness
-  })
-}
 function thermocouple() {
   const { root, chrome, white, black, cu, dark, show } = lib(75)
   const dial = group(root, 0.53, 0.155, 0)
@@ -1866,7 +1775,7 @@ const builders = {
   46: hydrogenSensor,
   47: silverTree,
   48: dots,
-  49: heater,
+  49: conductionInstrument,
   50: tin,
   51: antimony,
   52: fan,
@@ -1888,7 +1797,7 @@ const builders = {
   70: trap,
   71: pet,
   72: sparks,
-  73: capacitor,
+  73: capacitorInstrument,
   75: thermocouple,
   76: osmium,
   77: pixelMatrix,

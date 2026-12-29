@@ -1,6 +1,6 @@
 {
   "name": "element-museum",
-  "version": "15.4.0",
+  "version": "15.5.0",
   "type": "module",
   "private": true,
   "scripts": {
@@ -12,7 +12,9 @@
     "preview": "node scripts/serve.mjs",
     "audit": "node scripts/audit-assets.mjs",
     "test": "npm run audit && node tests/verify.mjs && node scripts/audit-assets-dist.mjs && npm run test:micro",
-    "test:browser": "node tests/browser.mjs && node scripts/test-museum.mjs && node tests/atomic-browser.mjs && node tests/spectra-browser.mjs && node tests/atlas-browser.mjs && node tests/linked-browser.mjs && node tests/linked-gesture.mjs && node tests/extended-browser.mjs && node tests/probe-gesture.mjs && node tests/emission-browser.mjs && node tests/impact-browser.mjs && node tests/crystal-browser.mjs && node tests/transport-browser.mjs",
+    "test:browser": "node tests/browser.mjs && node scripts/test-museum.mjs && node tests/atomic-browser.mjs && node tests/spectra-browser.mjs && node tests/atlas-browser.mjs && node tests/linked-browser.mjs && node tests/linked-gesture.mjs && node tests/extended-browser.mjs && node tests/probe-gesture.mjs && node tests/emission-browser.mjs && node tests/impact-browser.mjs && node tests/crystal-browser.mjs && node tests/transport-browser.mjs && node tests/charge-browser.mjs",
+    "press:tour155": "node tools/film/linked155.mjs",
+    "press:linked155": "node tools/plates/linked155.mjs",
     "press:tour154": "node tools/film/linked154.mjs",
     "press:linked154": "node tools/plates/linked154.mjs",
     "press:tour153": "node tools/film/linked153.mjs",
@@ -28,7 +30,7 @@
     "postbundle": "python3 scripts/archive.py --postbundle",
     "archive": "python3 scripts/archive.py",
     "release:verify": "python3 scripts/archive.py --require-verified",
-    "test:micro": "node tests/dip.mjs && node tests/cloud.mjs && node tests/protons.mjs && node tests/atom.mjs && node tests/lines.mjs && node tests/linked.mjs && node tests/combustion151.mjs && node tests/pinning151.mjs && node tests/nanolight151.mjs && node tests/plume151.mjs && node tests/atlas152.mjs && node tests/bands152.mjs && node tests/radiance152.mjs && node tests/physics152.mjs && node tests/thermal153.mjs && node tests/silicon153.mjs && node tests/gallium153.mjs && node tests/ice153.mjs && node tests/bromine154.mjs && node tests/palladium154.mjs && node tests/macro154.mjs"
+    "test:micro": "node tests/dip.mjs && node tests/cloud.mjs && node tests/protons.mjs && node tests/atom.mjs && node tests/lines.mjs && node tests/linked.mjs && node tests/combustion151.mjs && node tests/pinning151.mjs && node tests/nanolight151.mjs && node tests/plume151.mjs && node tests/atlas152.mjs && node tests/bands152.mjs && node tests/radiance152.mjs && node tests/physics152.mjs && node tests/thermal153.mjs && node tests/silicon153.mjs && node tests/gallium153.mjs && node tests/ice153.mjs && node tests/bromine154.mjs && node tests/palladium154.mjs && node tests/macro154.mjs && node tests/conduction155.mjs && node tests/selenium155.mjs && node tests/capacitor155.mjs"
   },
   "dependencies": {
     "lucide": "0.562.0",

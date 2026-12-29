@@ -6,6 +6,12 @@
 
 The [MIT licence](../LICENSE) covers original project code. The media and data have separate terms. Find an asset by its source path in the manifest, then keep its author credit, source links, licence and description of edits with your copy. Adaptations of ShareAlike works retain the stated licence. A file tagged `Project material` is a museum render or a generated effect. This provenance tag does not grant additional reuse rights.
 
+## 15.5 电荷输运 / Charge transport
+
+透明导电膜、非晶硒光电导仪、钽电容回路、微观粒子、图版和短片均为项目生成内容。没有新增实拍、同期声或外部设备模型。[原始资料与局限](atomic-world/linked155.md) · [截图与短片](../press/linked155/README.md)。
+
+The instruments, carrier paths, plates and silent tours are original renders. The references support the physical mechanisms. Meter readings use teaching scales.
+
 ## 15.4 扩散与吸附 / Diffusion and sorption
 
 使用馆藏编号 35 的竖直双瓶实拍独立对照。片段经裁切和静音转码，保留原作者及 CC BY-SA 4.0 署名。钯传感器为放大示意。新增图版和无声影片均来自应用渲染，未录入第三方影像或新音频。[模型资料](atomic-world/linked154.md) · [图版与导览](../press/linked154/README.md)

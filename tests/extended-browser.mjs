@@ -252,7 +252,7 @@ try {
   await page.goto(url.href, { waitUntil: 'commit' })
   await at('.mx-gallery').waitFor()
   assert.deepEqual(extended, [1, 26, 39, 44, 48, 53, 79])
-  assert.equal(await at('[data-link-id]').count(), 29)
+  assert.equal(await at('[data-link-id]').count(), 32)
   for (const id of extended) await exercise(id)
 
   for (const [width, height, lang] of [

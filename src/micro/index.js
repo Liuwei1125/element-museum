@@ -5,7 +5,8 @@ import { spectra } from './spectra.js'
 import { protons } from './protons.js'
 import { cloud } from './cloud.js'
 import { atom } from './atom.js'
-import { choices, linked, extended, lightLabs, crystals, transport } from './moments.js'
+import { choices, linked, extended, lightLabs, crystals, transport, charge } from './moments.js'
+import { charge155 } from './charge155.js'
 import { transport154 } from './transport154.js'
 import { crystal153 } from './crystal153.js'
 import { linkedScene } from './linked.js'
@@ -79,7 +80,8 @@ export function openWorld({
         !extended.includes(demo) &&
         !lightLabs[demo] &&
         !crystals.includes(demo) &&
-        !transport.includes(demo)
+        !transport.includes(demo) &&
+        !charge.includes(demo)
           ? phase
           : undefined,
       pose:
@@ -88,7 +90,8 @@ export function openWorld({
         !extended.includes(demo) &&
         !lightLabs[demo] &&
         !crystals.includes(demo) &&
-        !transport.includes(demo)
+        !transport.includes(demo) &&
+        !charge.includes(demo)
           ? pose
           : undefined,
       depth,
@@ -235,11 +238,13 @@ export function openWorld({
     const phaseLab = key === 'reaction' && crystals.includes(memo.reaction.id)
     const flow = key === 'reaction' && transport.includes(memo.reaction.id)
     win.classList.toggle('mt154', flow)
-    win.classList.toggle('mc153', phaseLab || flow)
+    const electric = key === 'reaction' && charge.includes(memo.reaction.id)
+    win.classList.toggle('mc155', electric)
+    win.classList.toggle('mc153', phaseLab || flow || electric)
     const lightKey = key === 'reaction' ? lightLabs[memo.reaction.id] : null
     win.classList.toggle('ml152', !!lightKey || key === 'spectra')
     win.dataset.screen = key
-    win.classList.toggle('mx-linked', link || phaseLab || flow)
+    win.classList.toggle('mx-linked', link || phaseLab || flow || electric)
     win.classList.toggle('mx-lab', key === 'reaction')
     const split = key === 'reaction' || key === 'spectra'
     deck.hidden = lower.hidden = !split
@@ -259,15 +264,17 @@ export function openWorld({
     width = height = 0
     size()
     try {
-      const factory = flow
-        ? transport154
-        : phaseLab
-          ? crystal153
-          : lightKey
-            ? spectra
-            : link
-              ? linkedScene
-              : chapters[key][0]
+      const factory = electric
+        ? charge155
+        : flow
+          ? transport154
+          : phaseLab
+            ? crystal153
+            : lightKey
+              ? spectra
+              : link
+                ? linkedScene
+                : chapters[key][0]
       slot = factory({
         stage,
         panel,

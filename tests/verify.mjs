@@ -123,6 +123,32 @@ for (const locale of ['', 'zh/']) {
     }
   }
   check('press/linked154/' + lang + '/tour.mp4')
+  for (const id of [49, 34, 73]) assert(landing.includes('lang=' + lang + '#micro/reaction/' + id + '"'))
+  for (const name of [
+    'random',
+    'film',
+    'drift',
+    'scattering',
+    'reverse',
+    'selenium',
+    'hole',
+    'pair',
+    'unbiased',
+    'recombination',
+    'plates',
+    'hold',
+    'discharge',
+    'lead',
+  ]) {
+    const path = 'press/linked155/' + lang + '/' + name + '.jpg'
+    check(path)
+    if (['drift', 'selenium', 'discharge'].includes(name)) {
+      const rel = 'media/linked155-' + lang + '-' + name + '.jpg'
+      assert(landing.includes(rel))
+      assert(readFileSync(site + rel).equals(readFileSync(path)))
+    }
+  }
+  check('press/linked155/' + lang + '/tour.mp4')
   for (const z of [1, 26, 39, 44, 48, 53, 79])
     assert(landing.includes('lang=' + lang + '#micro/reaction/' + z + '"'))
   for (const name of [
@@ -199,6 +225,11 @@ for (const file of [
   'press/linked151/README.md',
   'press/linked152/README.md',
   'press/linked153/README.md',
+  'press/linked155/README.md',
+  'docs/atomic-world/linked155.md',
+  'docs/atomic-world/conduction155.md',
+  'docs/atomic-world/capacitor155.md',
+  'docs/atomic-world/selenium155.md',
   'press/linked154/README.md',
   'docs/atomic-world/linked154.md',
   ...readdirSync('docs/atomic-world')

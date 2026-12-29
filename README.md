@@ -17,6 +17,18 @@
 
 **Light and sound** · The film and some demonstrations contain bright flashes. The film is silent and starts on request. The museum has sound controls. These are educational simulations for virtual observation only. Do not attempt the reactions.
 
+## 15.5 · Which way does the current flow?
+
+Open **Atomic world → Lab link → Se**. Pulse the light at ¼ speed and switch to **Vacancy**. As one electron fills a vacancy to its left, the hole steps right. Pin the curve and set the bias to zero. Does light still create pairs?
+
+| Drift in a clear film | Photoconductivity | Discharge |
+| --- | --- | --- |
+| [![The distribution of electron displacements](press/linked155/en/drift.jpg)](press/linked155/en/drift.jpg) | [![Selenium and its two kinds of mobile charge](press/linked155/en/selenium.jpg)](press/linked155/en/selenium.jpg) | [![A lamp glows as current reverses](press/linked155/en/discharge.jpg)](press/linked155/en/discharge.jpg) |
+
+**32 linked exhibits** · [28 s tour](press/linked155/en/tour.mp4) · [Bilingual plates](press/linked155/README.md) · [Models and limits](docs/atomic-world/linked155.md)
+
+Run `npm run dev` on 15.5 to open [In](http://127.0.0.1:5482/?lang=en#micro/reaction/49), [Se](http://127.0.0.1:5482/?lang=en#micro/reaction/34) or [Ta](http://127.0.0.1:5482/?lang=en#micro/reaction/73). Public downloads and the live site may lag behind.
+
 ## 15.4 · One molecule turns back. Why is the other side darker?
 
 Choose **Lab link → Br₂ → Track**. Move to 20%, then to the end. Molecule 003 returns left while the right half gains 199 molecules. Try **Equal** to watch exchange continue at zero expected net flux. In **Pd**, follow a hydrogen atom into a metal and watch a reflected spot move.
@@ -25,7 +37,7 @@ Choose **Lab link → Br₂ → Track**. Move to 20%, then to the end. Molecule 
 | --- | --- |
 | [![One molecule and the whole cell](press/linked154/en/trace.jpg)](press/linked154/en/trace.jpg) | [![Hydrogen in an octahedral site](press/linked154/en/octahedron.jpg)](press/linked154/en/octahedron.jpg) |
 
-**29 linked exhibits** · [28 s tour](press/linked154/en/tour.mp4) · [Bilingual plates](press/linked154/README.md) · [Model and limits](docs/atomic-world/linked154.md)
+**29 linked exhibits in 15.4** · [28 s tour](press/linked154/en/tour.mp4) · [Bilingual plates](press/linked154/README.md) · [Model and limits](docs/atomic-world/linked154.md)
 
 Run `npm run dev` on this version to open [bromine](http://127.0.0.1:5482/?lang=en#micro/reaction/35) or [palladium](http://127.0.0.1:5482/?lang=en#micro/reaction/46). The public site and downloads may still show earlier builds.
 

@@ -61,7 +61,7 @@ try {
   await p.goto(url.href)
   await at('.mc-readout').waitFor()
   await wait()
-  assert.equal(await at('[data-link-id]').count(), 29)
+  assert.equal(await at('[data-link-id]').count(), 32)
   const amounts = async () => (await p.locator('.mt-strip b').allTextContents()).map(Number)
   for (const id of [35, 46]) {
     const br = id === 35

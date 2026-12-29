@@ -71,7 +71,15 @@ function home(ch) {
     `<a class="card ${l[1]}" href="${p + expLink(l, ch)}"><div class="crop"><img src="${p}media/${l[1]}.webp" width="1160" height="924" loading="lazy" alt=""><span class="index">${l[0].split('/')[0]}</span><span class="go">${arrow}</span></div><h3>${t(l[2], l[3])}</h3><p>${t(l[4], l[5])}</p></a>`
   const stop = ([route, symbol, name, label, question], spectral = false, crystal = false) => {
     const version =
-      crystal === 'transport' ? 'linked154' : crystal ? 'linked153' : spectral ? 'linked152' : 'linked151'
+      crystal === 'charge'
+        ? 'linked155'
+        : crystal === 'transport'
+          ? 'linked154'
+          : crystal
+            ? 'linked153'
+            : spectral
+              ? 'linked152'
+              : 'linked151'
     const source = `press/${version}/${lang}/${name}.jpg`
     const dest = `media/${version}-${lang}-${name}.jpg`
     const hasImage = existsSync(source)
@@ -97,6 +105,40 @@ function home(ch) {
     return `<a class="linked-stop" href="${entry}#micro/${spectral ? 'spectra' : 'reaction'}/${route}"><span class="linked-view" aria-hidden="true">${visual}${strip}</span>
 <span class="linked-title"><span>${symbol}</span><b>${label}</b>${arrow}</span><small>${question}</small></a>`
   }
+  const charge = [
+    [
+      49,
+      'In',
+      'drift',
+      t('Through the mist', '透明导电膜'),
+      t(
+        'Reverse the bias. The electron drift flips. Does the window clear?',
+        '对调电极，电子的漂移方向反转。雾气仍然会散去吗？',
+      ),
+    ],
+    [
+      34,
+      'Se',
+      'selenium',
+      t('A pulse of light', '硒的光电导'),
+      t(
+        'Follow an electron and a hole from one flash. Why do their currents add?',
+        '追踪同一次吸光产生的电子与空穴。为什么分开漂移却贡献同向电流？',
+      ),
+    ],
+    [
+      73,
+      'Ta',
+      'discharge',
+      t('A field in the dark', '钽电容的余光'),
+      t(
+        'Open the switch and find the stored energy. Watch which arrow flips as the lamp lights.',
+        '断开回路，找到能量储存的位置。灯泡亮起时，哪支箭头掉转了方向？',
+      ),
+    ],
+  ]
+    .map((row) => stop(row, false, 'charge'))
+    .join('')
   const transport = [
     [
       35,
@@ -275,8 +317,13 @@ function home(ch) {
 <a class="orbital" href="${entry}#micro/cloud"><img src="${p}media/hydrogen-cloud.jpg" width="1407" height="1236" loading="lazy" alt="${t('Blue and amber lobes of the hydrogen 2p orbital', '氢原子 2p 轨道的两瓣电子云')}">
 <small>H　2p<sub>z</sub>　 /　${t('Color shows wavefunction sign', '颜色区分波函数正负')}</small></a>
 </div>
+<div class="wrap linked-lab" id="charge">
+<div class="tag">${t('32 linked experiments · Charge transport', '32 组宏微联动 · 电荷输运')}</div>
+<h3>${t('Which way does a current flow?', '电子向左，电流向哪边？')}</h3>
+<p>${t('Pick a carrier. Pin its circuit’s current curve, then reverse the bias or change the light. Compare both runs at the same instant.', '选一颗载流子，锁定电流曲线。反接偏压或调暗光源，在同一时刻对照两次实验。')}</p>
+<div class="linked-primary">${charge}</div></div>
 <div class="wrap linked-lab" id="transport">
-<div class="tag">${t('29 linked experiments · Transport', '29 组宏微联动 · 扩散与吸附')}</div>
+<div class="tag">${t('Diffusion and sorption', '扩散与吸附')}</div>
 <h3>${t('How can random steps lead in one direction?', '分子随机走，为什么扩散有方向？')}</h3>
 <p>${t('Trace one of 400 molecules. Count crossings in both directions, then compare the difference with the prediction from Fick’s law.', '从 400 个分子里选一颗追踪。数一数穿过中面的分子，再把两个方向的差值与菲克模型的预期对照。')}</p>
 <div class="linked-primary">${transport}</div></div>

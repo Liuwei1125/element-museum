@@ -17,6 +17,18 @@
 
 **观看提示**　宣传片和部分演示含短暂强光。短片无声，手动播放。馆内音量可调。所有操作仅供虚拟观察，请勿在现实中尝试。
 
+## 15.5 · 电子向左，电流向哪边？
+
+在 **微观世界 → 实验联动 → Se** 中按「发射光脉冲」。用 ¼ 倍速看光斑扫过，再选「空穴接力」。邻近的价电子向左填补空位，空位却向右移动。锁定电流曲线，改成零偏压，同样的一束光还能产生电子和空穴吗？
+
+| 透明膜里的漂移 | 硒里的光生载流子 | 钽电容放电 |
+| --- | --- | --- |
+| [![群体位移分布](press/linked155/zh/drift.jpg)](press/linked155/zh/drift.jpg) | [![指针表和两类载流子](press/linked155/zh/selenium.jpg)](press/linked155/zh/selenium.jpg) | [![灯丝亮起，电流换向](press/linked155/zh/discharge.jpg)](press/linked155/zh/discharge.jpg) |
+
+共 **32 组宏微联动**。[28 秒导览](press/linked155/zh/tour.mp4) · [双语图版](press/linked155/README.md) · [模型与原理](docs/atomic-world/linked155.md)
+
+用 15.5 源码执行 `npm run dev`，可直达 [In](http://127.0.0.1:5482/?lang=zh#micro/reaction/49)、[Se](http://127.0.0.1:5482/?lang=zh#micro/reaction/34)、[Ta](http://127.0.0.1:5482/?lang=zh#micro/reaction/73)。公开站点和下载页可能仍是较早版本。
+
 ## 15.4 · 分子走回了左边，为什么右边还会变浓？
 
 进入 **微观世界 → 实验联动 → Br₂**。选择「追踪」，把时间拖到 20%，再拖到末尾。003 号分子从右侧折回了左侧，右半池却多出了 199 个分子。试试「等浓度」，观察两种颜色继续交换。再切到 Pd，追踪一个氢原子从表面进入金属，观察反射光斑移动。
@@ -25,7 +37,7 @@
 | --- | --- |
 | [![溴分子的折返与净扩散](press/linked154/zh/trace.jpg)](press/linked154/zh/trace.jpg) | [![晶格中的氢与激光光斑](press/linked154/zh/octahedron.jpg)](press/linked154/zh/octahedron.jpg) |
 
-本版共 **29 组宏微联动**。[28 秒导览](press/linked154/zh/tour.mp4) · [双语图版](press/linked154/README.md) · [原理与局限](docs/atomic-world/linked154.md) · [版本归档](docs/ARCHIVING.md)
+15.4 版共 **29 组宏微联动**。[28 秒导览](press/linked154/zh/tour.mp4) · [双语图版](press/linked154/README.md) · [原理与局限](docs/atomic-world/linked154.md) · [版本归档](docs/ARCHIVING.md)
 
 以 15.4 源码运行 `npm run dev` 后可直接打开[溴蒸气](http://127.0.0.1:5482/?lang=zh#micro/reaction/35)和[钯吸氢](http://127.0.0.1:5482/?lang=zh#micro/reaction/46)。公开站点和下载页可能仍为早期版本。
 

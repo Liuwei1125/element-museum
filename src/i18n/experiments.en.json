@@ -233,7 +233,7 @@
   {
     "title": "Selenium responds to light",
     "kind": "Photoconductivity",
-    "note": "Selenium absorbs light and gains mobile charge carriers. At a fixed voltage, current rises as the illuminated area grows. The needle shows relative changes only.",
+    "note": "Light creates mobile electrons and holes in amorphous selenium. Under fixed bias, more light increases current magnitude. After the pulse the current relaxes towards its dark value.",
     "stages": ["Dark reading", "Light sweeps", "Current falls"],
     "gesture": "Sweep light over the selenium"
   },
@@ -506,8 +506,8 @@
   {
     "title": "A tantalum capacitor’s fading glow",
     "kind": "Energy storage",
-    "note": "A thin oxide film on tantalum acts as a capacitor’s insulating layer. When the circuit switches, the capacitor releases stored energy and the lamp gradually dims. The blue band tracks the stored energy.",
-    "stages": ["Charging", "Switch flips", "Lamp dims"],
+    "note": "A tantalum oxide layer separates the charges. Opening the circuit stores charge. Connecting a load reverses the lead current and the filament glows, then fades.",
+    "stages": ["Charging", "Hold charge", "Discharge"],
     "gesture": "Close the charging switch"
   },
   {

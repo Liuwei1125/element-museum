@@ -1,3 +1,19 @@
+# 15.5.0 · 电荷输运与半导体 / Charge transport
+
+[模型与资料](atomic-world/linked155.md) · [图版与短片](../press/linked155/README.md) · [归档要求](ARCHIVING.md)
+
+运行 `npm run build`、`npm test`、`npm run test:browser` 和 `python3 tests/archive.py`。单项验收 `node tests/charge-browser.mjs` 支持通过 MW_URL 指定本地 Web 版或解压出的文件地址。
+
+| 范围 | 验收方法 |
+| --- | --- |
+| In | 252 个示踪电子，双向穿越、漂移反号、零偏压、热平衡和反接时光学状态不变。 |
+| Se | 脉冲响应与一阶动力学，电流相加、光斑、空位与邻近电子的位移、轨迹回放及指针。 |
+| Ta | 80,000 个电路采样和 34,560 个引线电子位置。核对开关前后储荷、场能、电流以及绝缘边界。 |
+| 共用交互 | 三组各三种视图，双画面倒拖复现，点选、恢复、锁定对照、语言与主题切换、回剧场再进入。320、390、812 像素 Chrome 视口。 |
+| 交付 | 中英文各 14 幅图版、各 28 秒无声导览。核对解压版与回下载件。回执单独存放。 |
+
+验收以桌面 Chromium 与模拟视口为限。真机、独立浏览器内核、器件绝对值标定和同装置实拍对照仍待验证。
+
 # 15.4.0 · 扩散与吸附 / Transport
 
 [模型与资料](atomic-world/linked154.md) · [图版与短片](../press/linked154/README.md) · [归档要求](ARCHIVING.md)
