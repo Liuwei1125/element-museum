@@ -208,3 +208,26 @@
     margin-bottom: 4px;
   }
 }
+.rx-test {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--mw-line);
+}
+.rx-test summary {
+  cursor: pointer;
+  font-weight: 550;
+  font-size: 14px;
+}
+.rx-test output {
+  display: block;
+  color: var(--mw-muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 6px;
+}
+.rx-test .balanced {
+  color: var(--mw-accent);
+}
+.rx-test .mw-row button {
+  padding-inline: 4px;
+  white-space: nowrap;
+}

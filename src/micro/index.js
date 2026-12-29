@@ -50,8 +50,9 @@ export function openWorld({
   body.append(display, panel)
   win.append(head, body)
   document.body.append(win)
+  const relevantLab = [119, 47, 50].includes(demo)
   const memo = {
-    reaction: { id: [119, 47, 50].includes(demo) ? demo : 119, track, phase, pose, depth },
+    reaction: { id: relevantLab ? demo : 119, track, phase: relevantLab ? phase : undefined, pose: relevantLab ? pose : undefined, depth },
     atom: { z: demo === 119 ? 29 : z, ...(demo === 98 ? { mass: 252 } : {}) },
     spectra: {
       gas: ['mix', 'ne', 'h'].includes(gas) ? gas : demo === 10 ? 'mix' : z === 10 ? 'ne' : 'h',
@@ -248,5 +249,6 @@ export function openWorld({
   win.addEventListener('change', updateHash)
   win.showModal()
   show(tab)
+  tools.querySelector('.mw-close').focus({ preventScroll: true })
   frame = requestAnimationFrame(animate)
 }

@@ -6,7 +6,6 @@ import './reaction.css'
 const hz = 30,
   cap = hz * 90
 const clamp = T.MathUtils.clamp
-const mix = (a, b, f) => a + (b - a) * f
 function preset() {
   return Array.from({ length: 435 }, (_, k) =>
     Math.round(500 * s(k, 1, 34) - 500 * s(k, 147, 173) + 1000 * s(k, 195, 225) - 1000 * s(k, 391, 428)),
@@ -21,7 +20,7 @@ export function reaction(env) {
     47: t('生长的银树', 'Silver tree'),
     50: t('金属锡刺猬', 'Tin crystals'),
   }
-  const { donor, acceptor, n, z, coat } = metals[id]
+  const { donor, acceptor, n, z } = metals[id]
   const acceptIon = acceptor + (n === 2 ? '⁺' : '²⁺')
   const { v, c, model, draw } = bench.load(id)
   const picture = interfaceScene(env, id)
@@ -53,7 +52,6 @@ export function reaction(env) {
   const $ = (q) => panel.querySelector(q)
   const footprint = (i) => String.fromCharCode(65 + i)
   const spec = () => (n === 2 ? '2Ag⁺' : ' ' + acceptIon)
-  const str = (a, b) => t(a, b)
   const status = t('电子收支示意', 'Net electron balance')
   const btn = (name, label) => '<button data-rx="' + name + '">' + label + '</button>'
   const formula = donor + ' + ' + spec() + ' → ' + donor + '²⁺ + ' + (n === 2 ? '2' : '') + acceptor
@@ -97,6 +95,12 @@ export function reaction(env) {
       ${btn('step', t('慢看一次电子转移', 'Inspect one exchange'))}
       <div class="mw-row rx-filters">${btn('water', t('水分子', 'Water'))}${btn('atom', t('查看', 'Inspect') + ' ' + acceptIon + ' ↗')}</div>
       </div>
+      <details class="rx-test" ${copper ? '' : 'open'}>
+        <summary>${t('挑战 · 配平这一幕', 'Balance this reaction')}</summary>
+        <p>${t('每溶出一个 ' + donor + '²⁺，需要几个 ' + acceptIon + ' 接受电子？', 'How many ' + acceptIon + ' ions balance one ' + donor + '²⁺ released?')}</p>
+        <div class="mw-row">${[1, 2, 3].map((i) => btn('guess' + i, i + ' × ' + acceptIon)).join('')}</div>
+        <output aria-live="polite"></output>
+      </details>
       <details class="rx-more"><summary>${t('模型与依据', 'About the model')}</summary>
       <p>${t('界面展示一个配平单元。亮带只表示金属内的净电子传递方向。省略旁观离子与大部分溶剂。色彩、间距和节奏为示意，局部进度不代表膜厚或粒子数。', 'One balanced unit. Light indicates net electron transport inside the conductor. Spectator ions and most water are omitted. Colors, spacing and timing are schematic. Progress is neither thickness nor a particle count.')}</p>
       <a target="_blank" rel="noopener" href="${id === 119 ? 'https://www.sciencedirect.com/science/article/abs/pii/S0304386X04001835' : id === 47 ? 'https://chem.washington.edu/lecture-demos/replacement-reaction-silver-copper' : 'https://github.com/Liuwei1125/element-museum/blob/v13.3.5/docs/study-refs.json'}">${t('查阅来源', 'Reference')} ↗</a></details>`
@@ -161,7 +165,10 @@ export function reaction(env) {
     get('play').setAttribute('aria-pressed', playing)
     get('speed').textContent = r.rate + '×'
     get('water').setAttribute('aria-pressed', r.water)
-    if (manual) get('load').disabled = !d.saved
+    if (manual) {
+      get('load').disabled = !d.saved
+      get('save').disabled = !d.samples.length
+    }
     dirty = true
   }
   function pause() {
@@ -207,6 +214,21 @@ export function reaction(env) {
     transport()
   }
   clock.oninput = () => seek(+clock.value)
+  for (const i of [1, 2, 3])
+    get('guess' + i).onclick = () => {
+      const need = (i * 2) / n
+      const right = need === 2
+      const out = $('.rx-test output')
+      for (const j of [1, 2, 3]) get('guess' + j).setAttribute('aria-pressed', i === j)
+      out.classList.toggle('balanced', right)
+      out.textContent =
+        t('给出 2e⁻，需要 ' + need + 'e⁻。', '2e⁻ supplied, ' + need + 'e⁻ required. ') +
+        (right
+          ? t('收支平衡。', 'Balanced.')
+          : need < 2
+            ? t('还多出 1 个电子。', 'One electron left.')
+            : t('还缺 ' + (need - 2) + ' 个电子。', 'Short by ' + (need - 2) + ' electron(s).'))
+    }
   get('water').onclick = () => {
     r.water = !r.water
     transport()
@@ -312,9 +334,9 @@ export function reaction(env) {
         },
         true,
       )
-      el.onlostpointercapture = () => {
+      el.addEventListener('lostpointercapture', () => {
         drag = null
-      }
+      })
       el.addEventListener(
         'pointerup',
         () => {
@@ -354,6 +376,7 @@ export function reaction(env) {
     } else model.seek(at / 300)
     frame = at
     saveIndex()
+    if (manual) get('save').disabled = !d.samples.length
     if (copper) {
       const probes = r.sites.map((h) => model.probe(h))
       for (const [i, p] of probes.entries()) {

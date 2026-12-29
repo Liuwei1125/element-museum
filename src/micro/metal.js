@@ -132,7 +132,7 @@ export function interfaceScene({ stage, renderer, canvas, tr }, id) {
   const jitter = new T.Object3D()
   const water = new T.InstancedMesh(
     new T.SphereGeometry(1, 12, 8),
-    new T.MeshPhongMaterial({ transparent: true, opacity: 0.53, depthWrite: false, specular: 0x82bdff }),
+    new T.MeshPhongMaterial({ transparent: true, opacity: 0.39, depthWrite: false, specular: 0x82bdff }),
     135,
   )
   const sites = []
@@ -198,11 +198,14 @@ export function interfaceScene({ stage, renderer, canvas, tr }, id) {
     get = Array.from({ length: n }, () => actor(ion))
   const chargeTag = tag()
   chargeTag.classList.add('rx-charge')
+  // One charge-density cue inside the solid, no particles with orbit trails.
+  const front = new T.PointLight(0x59ebff, 0, 1.9, 1.75)
+  world.add(front)
   const current = new T.Group()
   world.add(current)
   for (let i = 0; i < 14; i++) {
-    const a = halo(current, 0x66ffff, 0.38, 0.49)
-    a.position.set(-0.88 + i * 0.127, -0.59 - 0.1 * Math.sin((i * Math.PI) / 13), 0.566)
+    const a = halo(current, 0x66ffff, 0.32, 0.58)
+    a.position.set(-0.88 + i * 0.127, -0.59 - 0.1 * Math.sin((i * Math.PI) / 13), 0.63)
   }
   const burst = halo(world, 0xc5fcff, 0.68, 1)
   function tint(a, from, to, factor, charged) {
@@ -217,7 +220,7 @@ export function interfaceScene({ stage, renderer, canvas, tr }, id) {
     cam.updateProjectionMatrix()
     controls.update()
     cam.updateMatrixWorld()
-    const f = s(progress, 0.18, 0.72),
+    const f = s(progress, 0.04, 0.45),
       changed = progress >= 0.46,
       leave = s(progress, 0.46, 0.94)
     const gain = changed ? 1 : 0
@@ -225,8 +228,8 @@ export function interfaceScene({ stage, renderer, canvas, tr }, id) {
     tint(give, base, out, gain, gain)
     label(give.label, give.g, donor + (changed ? '²⁺' : ''))
     for (const [i, a] of get.entries()) {
-      const x = n === 2 ? 0.43 + i * 0.48 : 0.78
-      a.g.position.set(x + (1 - f) * (0.14 + i * 0.18), 1.23 + 0.18 * i - (1.388 + 0.18 * i) * f, 0.08)
+      const x = n === 2 ? 0.56 + i * 0.48 : 0.77
+      a.g.position.set(x + (1 - f) * (0.14 + i * 0.18), 1.23 + 0.18 * i - (1.34 + 0.18 * i) * f, 0.08)
       tint(a, ion, coat, gain, 1 - gain)
       // Ions belong to the liquid. A deposit stays when the strip is lifted.
       a.g.visible = immersed || changed
@@ -238,6 +241,10 @@ export function interfaceScene({ stage, renderer, canvas, tr }, id) {
     const flow = s(progress, 0.29, 0.58)
     current.visible = burst.visible = immersed && progress > 0.29 && progress < 0.58
     burst.position.set(-0.88 + 1.65 * flow, -0.59 - 0.1 * Math.sin(flow * Math.PI), 0.57)
+    front.intensity = current.visible ? 0.95 * Math.sin(flow * Math.PI) : 0
+    front.position.copy(burst.position)
+    front.position.z += 0.25
+    give.body.material.emissiveIntensity = changed ? 1 : 3
     chargeTag.hidden = !current.visible
     label(chargeTag, current, '2 e⁻   →', -1.04)
     water.visible = immersed && waterVisible
