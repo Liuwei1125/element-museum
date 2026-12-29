@@ -1,0 +1,251 @@
+.hc {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+.hc section {
+  border-top: 1px solid var(--mw-line);
+  padding-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+.hc .hc-group {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.hc .hc-group button {
+  min-width: 0;
+  flex: 1;
+  padding: 8px 4px;
+  gap: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.hc .hc-group button sub {
+  transform: translateY(3px);
+}
+.hc .hc-orbitals button {
+  font-family: var(--mono);
+  font-size: 15px;
+}
+.hc .hc-orbitals button:last-child {
+  font-family: inherit;
+  font-size: 13px;
+  flex: 1.8;
+}
+.hc .hc-group output {
+  flex: 1.6;
+  text-align: right;
+}
+.hc .hc-row {
+  color: var(--mw-ink);
+  font-size: 13px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 5px;
+}
+.hc output {
+  font: 12px var(--mono);
+  color: var(--mw-accent);
+  text-align: right;
+}
+.hc .hc-row input {
+  grid-column: 1/-1;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+.hc .hc-chart {
+  width: 100%;
+  color: var(--mw-accent);
+}
+.hc .hc-chart svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+.hc .hc-chart text {
+  font: 10px var(--mono);
+  fill: var(--mw-muted);
+}
+.hc .hc-key span::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #62e7ff;
+  margin-right: 3px;
+}
+.hc .hc-key span + span::before {
+  background: #ffab60;
+}
+.hc-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #b7c9da;
+  font: 12px var(--mono);
+  z-index: 2;
+  text-shadow: 0 1px 3px #020918;
+}
+.hc-hud .hc-label {
+  position: absolute;
+  left: 18px;
+  top: 16px;
+  display: grid;
+  gap: 6px;
+}
+.hc-hud .hc-label b {
+  color: #f4f8ff;
+  font: 17px var(--mono);
+  letter-spacing: 0.3px;
+}
+.hc-hud .hc-label sub {
+  font-size: 0.72em;
+}
+.hc-hud .hc-label span {
+  color: #a4b9ca;
+  font-size: 11.5px;
+}
+.hc-hud .hc-reset {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  border: 1px solid #ffffff28;
+  background: #101b2b8c;
+  border-radius: 16px;
+  min-width: 0;
+  padding: 6px 13px;
+  pointer-events: auto;
+  color: #ddefff;
+  font: 12px/16px var(--mono);
+}
+.hc-hud .hc-reset:hover {
+  background: #263a4d;
+}
+.hc-hud .hc-axes {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+}
+.hc-hud .hc-axes svg {
+  width: 66px;
+  height: 66px;
+  display: block;
+}
+.hc-hud .hc-axes text {
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font: 13px var(--mono);
+  fill: currentColor;
+}
+.hc-hud .hc-axes line {
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+.hc-hud .hc-axes g:last-child {
+  color: #86e9e0;
+}
+.hc-hud .hc-scale {
+  position: absolute;
+  bottom: 21px;
+  right: 20px;
+  text-align: center;
+  font-size: 11.5px;
+}
+.hc-hud .hc-scale i {
+  display: block;
+  margin: 6px auto 0;
+  height: 6px;
+  border: 1px solid;
+  border-top: none;
+}
+.hc-hud .hc-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  min-width: 200px;
+  color: #86e9e0;
+}
+.hc-hud .hc-probe {
+  position: absolute;
+}
+.hc-hud .hc-probe i {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid white;
+  box-shadow: 0 0 2px black;
+}
+.hc-hud .hc-probe output {
+  white-space: pre;
+  line-height: 1.6;
+  position: absolute;
+  transform: translate(var(--probe-x), var(--probe-y));
+  background: #020918d8;
+  border: 1px solid #ffffff33;
+  border-radius: 6px;
+  padding: 6px 9px;
+  color: #fff;
+}
+@media (max-width: 520px) {
+  .hc-hud .hc-axes svg {
+    width: 51px;
+    height: 51px;
+  }
+  .hc-hud .hc-label {
+    left: 12px;
+    top: 10px;
+  }
+  .hc-hud .hc-reset {
+    top: 10px;
+    right: 12px;
+  }
+  .hc-hud .hc-scale {
+    bottom: 12px;
+    right: 14px;
+  }
+  .hc .hc-group button {
+    min-height: 37px;
+  }
+}
+.hc .hc-chart {
+  position: relative;
+}
+.hc .hc-chart input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.001;
+}
+.hc .hc-chart:focus-within {
+  outline: 1px solid var(--mw-accent);
+  outline-offset: 3px;
+}
+.hc .hc-curve {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--mw-muted);
+}
+.hc p {
+  margin: 0;
+}
+.hc section h3 {
+  font-size: 16.5px;
+}
