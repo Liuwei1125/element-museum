@@ -1,0 +1,51 @@
+.at-wheel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 65px 10px 48px;
+  background: radial-gradient(ellipse at 50% 43%, #163044, #091222 57%, #050912);
+  overflow: hidden;
+  cursor: default;
+  pointer-events: auto;
+}
+.at-wheel svg {
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  font-family: var(--mono);
+}
+.at-wheel-key {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font: 15px var(--mono);
+  min-height: 38px;
+}
+.at-wheel-key i {
+  font-style: normal;
+}
+.at-wheel-key b {
+  font-weight: 450;
+  margin-left: 14px;
+}
+.at-wheel g[data-shell] {
+  cursor: pointer;
+}
+.at-wheel g[data-shell]:hover > circle:first-child {
+  stroke: #83e8de;
+}
+@media (max-width: 880px), (max-height: 560px) {
+  .at-wheel {
+    padding: 39px 2px 29px;
+  }
+  .at-wheel-key {
+    font-size: 12px;
+    gap: 8px;
+    min-height: 21px;
+  }
+  .at-wheel-key b {
+    margin-left: 0;
+  }
+}

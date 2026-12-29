@@ -37,19 +37,26 @@ function pack(n) {
 function contacts(particles, bound) {
   const data = new Float32Array(particles.length * 24 * 4)
   for (const [i, a] of particles.entries()) {
-    let p = 0, q = 0
+    let p = 0,
+      q = 0
     for (const b of particles) {
       if (a === b) continue
-      if (p < 12 && a.p.distanceToSquared(b.p)*bound.radius**2 < 1.32) {
-        new T.Vector3().subVectors(b.p,a.p).normalize().toArray(data,(i*24+p++)*4)
+      if (p < 12 && a.p.distanceToSquared(b.p) * bound.radius ** 2 < 1.32) {
+        new T.Vector3()
+          .subVectors(b.p, a.p)
+          .normalize()
+          .toArray(data, (i * 24 + p++) * 4)
       }
-      if (q < 12 && a.type===b.type && a.q.distanceToSquared(b.q)<1.32) {
-        new T.Vector3().subVectors(b.q,a.q).normalize().toArray(data,(i*24+12+q++)*4)
+      if (q < 12 && a.type === b.type && a.q.distanceToSquared(b.q) < 1.32) {
+        new T.Vector3()
+          .subVectors(b.q, a.q)
+          .normalize()
+          .toArray(data, (i * 24 + 12 + q++) * 4)
       }
     }
   }
-  const lut = new T.DataTexture(data,24,particles.length,T.RGBAFormat,T.FloatType)
-  lut.needsUpdate=true
+  const lut = new T.DataTexture(data, 24, particles.length, T.RGBAFormat, T.FloatType)
+  lut.needsUpdate = true
   return lut
 }
 
@@ -155,11 +162,11 @@ function core(model) {
     return { type, p: p.clone().divideScalar(bound.radius), q }
   })
   material.uniforms.neighbours = { value: contacts(particles, bound) }
-  material.uniforms.split = {value:0}
+  material.uniforms.split = { value: 0 }
   const temp = new T.Vector3(),
     matrix = new T.Matrix4()
   function move(split, camera, vertical, extent) {
-    material.uniforms.split.value=split
+    material.uniforms.split.value = split
     const spread = (Math.max(...groups.map((g) => g.radius)) * 2) / bound.radius + 0.1
     const r = Math.min(1, extent / spread)
     const gap = (Math.max(...groups.map((g) => g.radius)) / bound.radius + 0.15) * r

@@ -1,3 +1,4 @@
+import { occupancy } from './occupancy.js'
 import { elements } from '../data/elements-records.ts'
 import { atomScene } from './atom-scene.js'
 import { charges, composition, superscript } from './atom-model.js'
@@ -47,17 +48,41 @@ export function atom({ stage, panel, tr, renderer, canvas, state, z, updateHash 
   }
   function renderOverlay() {
     const { profile, mass, z, q, element, neutrons } = model
+    if (!model.electrons || state.density) state.wheel = false
+    canvas.hidden = !!state.wheel
+    if (state.wheel) {
+      surface.innerHTML =
+        occupancy(model, state, tr) +
+        '<div class="mw-legend">' +
+        tr('电子分层 · 计数图', 'Shell counts') +
+        (model.predicted ? tr(' · 预测', ' · Predicted') : '') +
+        isotopeMarkup() +
+        '</div>' +
+        '<div class="atom-controls">' +
+        button('wheel', tr('返回原子核', 'Nucleus')) +
+        '</div>' +
+        '<div class="mw-hint">' +
+        tr(
+          '点按分层 · 每点代表一个电子占据，不表示轨迹或距离',
+          'Pick a shell · Dots count electrons, radii show shell order',
+        ) +
+        '</div>'
+      return
+    }
     const short = state.density
       ? tr('核子分布 · 计算', 'Nucleon density · Model')
       : tr('原子核 · 计数示意', 'Nucleus · Count model')
-    const isotope = `<div class="atom-symbol"><span><b>${mass}</b><b>${z}</b></span>${element.symbol}<sup>${ion(q)}</sup></div>`
+    function isotopeMarkup() {
+      return `<div class="atom-symbol"><span><b>${mass}</b><b>${z}</b></span>${element.symbol}<sup>${ion(q)}</sup></div>`
+    }
+    const isotope = isotopeMarkup()
     const legend = (k, n) => button('type' + k, `<i></i>${labels[k]} <b>${n}</b>`, state.highlight === k, !n)
     const control = state.density
       ? button('density', tr('计数示意', 'Count view'))
       : button('split', state.split ? tr('合拢', 'Combine') : tr('分组', 'Separate'), state.split, !neutrons)
     const controls = `<div class="atom-controls">${control}${button('turn', state.turn ? glyph('M9 5v14 M15 5v14') : glyph('M7 4l12 8-12 8Z'), state.turn, false, state.turn ? tr('暂停转动', 'Pause rotation') : tr('自动转动', 'Auto rotate'))}${button('reset', glyph('M4 11a8 8 0 1 1 2 7 M4 4v7h7'), undefined, false, tr('重置视角', 'Reset camera'))}</div>`
     surface.innerHTML = `<div class="mw-legend">${short}${isotope}</div>${controls}
-      <div class="atom-key">${legend(1, z)}${legend(0, neutrons)}</div>
+      <div class="atom-key">${legend(1, z)}${legend(0, neutrons)}${!state.density && model.electrons ? button('wheel', tr('电子图', 'Shells')) : ''}</div>
       <div class="mw-hint">${state.density ? tr('球平均径向采样 · 点数与核子数无关', 'Spherical radial sampling · Dots are independent samples') : tr('点选核子 · 拖动旋转 · 缩放观察 · 非真实比例', 'Pick a nucleon · Drag to rotate · Zoom · Not to scale')}</div>`
     canvas.setAttribute(
       'aria-label',
@@ -240,12 +265,19 @@ export function atom({ stage, panel, tr, renderer, canvas, state, z, updateHash 
     if (e.target.tagName === 'SELECT') choose(+e.target.value)
   }
   function onClick(e) {
+    const ring = e.target.closest('[data-shell]')
+    if (ring) {
+      state.shell = +ring.dataset.shell
+      draw()
+      return
+    }
     const key = e.target.closest('button[data-at]')?.dataset.at
     if (!key) return
     if (key === 'prev' || key === 'next') return choose(state.z + (key === 'prev' ? -1 : 1))
     if (key === 'reset') return scene.reset()
     if (key === 'return') return choose(...state.beforeDensity)
-    if (key === 'density') state.density = !state.density
+    if (key === 'wheel') state.wheel = !state.wheel
+    else if (key === 'density') state.density = !state.density
     else if (key === 'turn') state.turn = !state.turn
     else if (key === 'split') state.split = !state.split
     else if (key.startsWith('type')) return focusKind(+key.slice(4))
@@ -273,7 +305,9 @@ export function atom({ stage, panel, tr, renderer, canvas, state, z, updateHash 
   surface.onclick = aside.onclick = onClick
   draw()
   return {
-    frame: scene.frame,
+    frame(...args) {
+      if (!state.wheel) scene.frame(...args)
+    },
     dispose() {
       scene.dispose()
       surface.remove()
