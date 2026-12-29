@@ -1,6 +1,6 @@
 {
   "name": "element-museum",
-  "version": "15.1.0",
+  "version": "15.2.0",
   "type": "module",
   "private": true,
   "scripts": {
@@ -12,14 +12,16 @@
     "preview": "node scripts/serve.mjs",
     "audit": "node scripts/audit-assets.mjs",
     "test": "npm run audit && node tests/verify.mjs && node scripts/audit-assets-dist.mjs && npm run test:micro",
-    "test:browser": "node tests/browser.mjs && node scripts/test-museum.mjs && node tests/atomic-browser.mjs && node tests/spectra-browser.mjs && node tests/atlas-browser.mjs && node tests/linked-browser.mjs && node tests/linked-gesture.mjs && node tests/extended-browser.mjs && node tests/probe-gesture.mjs",
+    "test:browser": "node tests/browser.mjs && node scripts/test-museum.mjs && node tests/atomic-browser.mjs && node tests/spectra-browser.mjs && node tests/atlas-browser.mjs && node tests/linked-browser.mjs && node tests/linked-gesture.mjs && node tests/extended-browser.mjs && node tests/probe-gesture.mjs && node tests/emission-browser.mjs && node tests/impact-browser.mjs",
+    "press:tour152": "node tools/film/linked152.mjs",
+    "press:linked152": "node tools/plates/linked152.mjs",
     "press:tour151": "node tools/film/linked151.mjs",
     "press:linked151": "node tools/plates/linked151.mjs",
     "press:linked": "node tools/plates/linked.mjs",
     "press:images": "node tools/plates/press.mjs",
     "press:render": "node tools/plates/export.mjs",
     "bundle": "npm test && python3 scripts/release.py",
-    "test:micro": "node tests/dip.mjs && node tests/cloud.mjs && node tests/protons.mjs && node tests/atom.mjs && node tests/lines.mjs && node tests/linked.mjs && node tests/combustion151.mjs && node tests/pinning151.mjs && node tests/nanolight151.mjs && node tests/plume151.mjs"
+    "test:micro": "node tests/dip.mjs && node tests/cloud.mjs && node tests/protons.mjs && node tests/atom.mjs && node tests/lines.mjs && node tests/linked.mjs && node tests/combustion151.mjs && node tests/pinning151.mjs && node tests/nanolight151.mjs && node tests/plume151.mjs && node tests/atlas152.mjs && node tests/bands152.mjs && node tests/radiance152.mjs && node tests/physics152.mjs"
   },
   "dependencies": {
     "lucide": "0.562.0",

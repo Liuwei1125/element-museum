@@ -1,5 +1,13 @@
 # Museum history · 版本记录
 
+## 15.2.0 · Emission spectroscopy / 从一次碰撞到元素的光
+
+- Compare 12 sources and follow nine new theatre links. 24 组实验可在宏观与微观之间往返。放电球支持拖动，氦、铷、铯可直接点选仪器谱线。
+- Select a transition and test its excitation threshold. 用同一碰撞能量试验氢的红线与蓝绿线，比较跟拍、两态和粒子群三个视角。
+- Resolve doublets, compare three Ca branches and blend two lines by radiant power. 新增光谱尺、带宽调节和双色光对照，收录 62 条中性原子线和 8 个分子带参考位置。
+- Reworked lithium, boron, calcium and copper flame plumes. 重绘四组体积焰、载样工具和反光。中英首页、28 张图版和两部无声短片随本版提供。
+- [Evidence and model limits / 资料与模型边界](docs/atomic-world/linked152.md) · [Screens and films / 图版和短片](press/linked152/README.md)
+
 ## 15.1.0 · Seven more linked experiments / 双屏联动扩到十五组
 
 - Drag the suspended magnet, release it and inspect a fixed pinning site. Launch a chemical wave from a point on the dish. 直接横拖磁体看回位，在培养皿里另选波源，再到同一位置观察催化剂变化。

@@ -15,6 +15,7 @@ import { outfit } from './instruments.js'
 const special = {
   1: hydrogen,
   3: salts,
+  5: salts,
   8: flame,
   11: water,
   12: magnesium,
@@ -101,6 +102,17 @@ export function experiment(z) {
     }
     object.resetLab = () => {
       delete data.probe
+    }
+  }
+  if ([2, 3, 5, 10, 11, 19, 20, 29, 37, 55].includes(z)) {
+    let light
+    object.labOptions = () => ({ light })
+    object.configureLab = (options) => {
+      light = options.light
+      if (z === 10 && light?.aim) object.root.children[0].userData.touchTarget.fromArray(light.aim)
+    }
+    object.resetLab = () => {
+      light = undefined
     }
   }
   return outfit(object, z, experiments[z].color)

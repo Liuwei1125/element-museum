@@ -196,6 +196,7 @@ export function linkedScene(env) {
     gallery(id, tr) +
     `
  <div class="mx-header"><div><div class="mw-kicker">${titleShort} / ${id}</div><h3>${title}</h3></div>${!config || config.film ? btn('real', refButton) : ''}</div>
+ ${id === 19 ? btn('lightK', tr('观察钾焰谱线 ↗', 'Inspect potassium lines ↗')) : ''}
  <div class="mx-source" hidden></div>
  <div class="mx-story"><div class="mw-split"><b></b><output></output></div><p></p></div>
  <div class="mx-focus">${names.map((v, i) => btn(modes[i], v)).join('')}</div>
@@ -225,6 +226,7 @@ export function linkedScene(env) {
  ${btn('speed', state.rate + '×', tr('切换倍速', 'Playback rate'))}${btn('slow', tr(...(config?.slow ?? slowNames[id])))}</div>
  <div class="mx-info"><small>${signal} · ${tr('模拟曲线', 'Model curve')}</small><span></span><output></output></div>`
   bindGallery(panel, id, show)
+  if (id === 19) get('lightK').onclick = () => show('spectra', { gas: 'k' })
   const progress = select('.mx-trace i'),
     clock = get('time'),
     story = select('.mx-story')

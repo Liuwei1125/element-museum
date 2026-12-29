@@ -58,6 +58,7 @@ import {
   Factory,
   Move3d,
   ExternalLink,
+  Power,
   Sun,
   Moon,
   Languages,
@@ -82,7 +83,7 @@ import {
 } from 'lucide'
 
 import './appearance.css'
-import { choices as linkedLabs } from './micro/moments.js'
+import { choices as linkedLabs, lightLabs } from './micro/moments.js'
 import { openWorld } from './micro/index.js'
 import { exploration } from './trail/index.js'
 import { bindDeposits } from './trail/pick.js'
@@ -118,6 +119,7 @@ const glyphs = {
   Factory,
   Move3d,
   ExternalLink,
+  Power,
   Sun,
   Moon,
   Languages,
@@ -1035,9 +1037,12 @@ function route() {
       select(z, true, true, id === 119)
       micro(tab, '#lab/' + el(z).symbol + (id === 119 ? '/CuSO4' : ''))
     } else {
-      const mix = tab === 'spectra' && value === 'mix'
+      const lampId =
+        tab === 'spectra' &&
+        (value === 'k' ? 19 : Number(Object.keys(lightLabs).find((k) => lightLabs[k] === value)))
+      const mix = !!lampId
       if (tab === 'cloud' || tab === 'protons') z = 1
-      if (tab === 'spectra') z = value === 'ne' || mix ? 10 : 1
+      if (tab === 'spectra') z = lampId || (value === 'ne' ? 10 : 1)
       select(z, true, mix)
       micro(tab, (mix ? '#lab/' : '#') + el(z).symbol, value)
     }

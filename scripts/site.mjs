@@ -10,6 +10,7 @@ import {
 } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { elements } from '../src/data/elements-records.ts'
+import { catalog, tint } from '../src/micro/emission152.js'
 import { labs, specimens } from '../site/catalog.mjs'
 const github = 'https://github.com/Liuwei1125/element-museum'
 const origin = (process.env.SITE_URL || 'https://liuwei1125.github.io/element-museum/').replace(/\/?$/, '/')
@@ -68,6 +69,73 @@ function home(ch) {
   const first = pictures[0]
   const card = (l, i) =>
     `<a class="card ${l[1]}" href="${p + expLink(l, ch)}"><div class="crop"><img src="${p}media/${l[1]}.webp" width="1160" height="924" loading="lazy" alt=""><span class="index">${l[0].split('/')[0]}</span><span class="go">${arrow}</span></div><h3>${t(l[2], l[3])}</h3><p>${t(l[4], l[5])}</p></a>`
+  const stop = ([route, symbol, name, label, question], spectral = false) => {
+    const version = spectral ? 'linked152' : 'linked151'
+    const source = `press/${version}/${lang}/${name}.jpg`
+    const dest = `media/${version}-${lang}-${name}.jpg`
+    const hasImage = existsSync(source)
+    if (hasImage) copy(source, join(out, dest), constants.COPYFILE_FICLONE)
+    const cfg = spectral && catalog[route]
+    const visual = hasImage
+      ? `<img src="${p + dest}" width="1920" height="1128" loading="lazy" decoding="async" fetchpriority="low" alt="">`
+      : `<span class="tile"><small>${cfg ? cfg.z : route}</small><strong>${symbol}</strong></span>`
+    // Each strip uses the same 380–740 nm interval. Bands use a diffuse marker.
+    let strip = ''
+    if (cfg) {
+      const line = cfg.data[cfg.main]
+      const marks = cfg.data
+        .filter((l) => l.nm >= 380 && l.nm <= 740)
+        .map(
+          (l) =>
+            `<i class="${l.band ? 'band' : 'line'}" style="left:${((l.nm - 380) / 3.6).toFixed(3)}%;color:${tint(l.nm)}"></i>`,
+        )
+        .join('')
+      strip = `<span class="emission-strip" aria-hidden="true">${marks}</span>`
+      label += `<em>≈ ${line.nm.toFixed(1)} nm</em>`
+    }
+    return `<a class="linked-stop" href="${entry}#micro/${spectral ? 'spectra' : 'reaction'}/${route}"><span class="linked-view" aria-hidden="true">${visual}${strip}</span>
+<span class="linked-title"><span>${symbol}</span><b>${label}</b>${arrow}</span><small>${question}</small></a>`
+  }
+  const lightCards = [
+    [
+      'he',
+      'He',
+      'helium',
+      t('Helium', '氦放电'),
+      t(
+        'Start on yellow, then pick blue. Which photon carries more energy?',
+        '从氦的黄线切到蓝线。哪一种光子的能量更高？',
+      ),
+    ],
+    [
+      'li',
+      'Li',
+      'lithium',
+      t('Lithium', '锂焰'),
+      t(
+        'Narrow the instrument bandwidth until the red line splits in two.',
+        '逐渐调小仪器带宽。红焰里那条细线，何时分成了两条？',
+      ),
+    ],
+    [
+      'b',
+      'B',
+      'boron',
+      t('Boron', '硼焰'),
+      t(
+        'Compare a green BO₂ band with a sharp atomic line. What fills the band?',
+        '把 BO₂ 的绿色分子带和原子线并排看。光带里藏着什么？',
+      ),
+    ],
+  ]
+    .map((row) => stop(row, true))
+    .join('')
+  const otherSources = ['mix', 'h', 'ne', 'na', 'k', 'rb', 'cs', 'ca', 'cu']
+    .map((key) => {
+      const { title, symbol } = catalog[key]
+      return `<a href="${entry}#micro/spectra/${key}"><span>${key === 'mix' ? t('Mix', '混合') : symbol}</span>${t(title[1], title[0])}</a>`
+    })
+    .join('')
   const linked = [
     [
       1,
@@ -100,17 +168,7 @@ function home(ch) {
       ),
     ],
   ]
-    .map(([z, symbol, name, label, question]) => {
-      const source = `press/linked151/${lang}/${name}.jpg`
-      const dest = `media/linked151-${lang}-${name}.jpg`
-      const hasImage = existsSync(source)
-      if (hasImage) copy(source, join(out, dest), constants.COPYFILE_FICLONE)
-      const visual = hasImage
-        ? `<img src="${p + dest}" width="1920" height="1128" loading="lazy" decoding="async" alt="">`
-        : `<span class="tile"><small>${z}</small><strong>${symbol}</strong></span>`
-      return `<a class="linked-stop" href="${entry}#micro/reaction/${z}"><span class="linked-view" aria-hidden="true">${visual}</span>
-<span class="linked-title"><span>${symbol}</span><b>${label}</b>${arrow}</span><small>${question}</small></a>`
-    })
+    .map((row) => stop(row))
     .join('')
   const moreLinked = [
     [26, 'Fe', t('Burning steel wool', '铁丝绒的星火')],
@@ -158,8 +216,15 @@ function home(ch) {
 <a class="orbital" href="${entry}#micro/cloud"><img src="${p}media/hydrogen-cloud.jpg" width="1407" height="1236" loading="lazy" alt="${t('Blue and amber lobes of the hydrogen 2p orbital', '氢原子 2p 轨道的两瓣电子云')}">
 <small>H　2p<sub>z</sub>　 /　${t('Color shows wavefunction sign', '颜色区分波函数正负')}</small></a>
 </div>
+<div class="wrap linked-lab" id="emission">
+<div class="tag">${t('24 linked experiments · 12 light sources', '24 组宏微联动 · 12 种光源')}</div>
+<h3>${t('Why do elements glow in different colours?', '不同元素为什么发出不同颜色的光？')}</h3>
+<p>${t('Follow a photon back to the transition that produced it. Compare 62 lines from 10 neutral atomic species and 8 molecular band reference positions.', '选中一条谱线，回看发出光子时的能级变化。对照 10 种中性原子的 62 条谱线和 8 个分子带参考位置。')}</p>
+<div class="linked-primary">${lightCards}</div>
+<div class="linked-more">${otherSources}</div>
+</div>
 <div class="wrap linked-lab" id="linked">
-<h3 class="tag">${t('15 experiments · Two scales', '15 组实验 · 宏微联动')}</h3>
+<h3 class="tag">${t('More experiments · Two scales', '更多实验 · 两种尺度')}</h3>
 <p>${t('Drag one timeline to watch the experiment and its microscopic model side by side.', '拖动同一条时间轴，并排看实验现象和对应的微观模型。')}</p>
 <div class="linked-primary">${linked}</div>
 <div class="linked-more">${moreLinked}</div>

@@ -15,7 +15,7 @@ import {
   iodineState,
 } from '../src/micro/plume151-model.js'
 
-assert.equal(new Set(choices).size, 15)
+assert.equal(new Set(choices).size, 24)
 assert.deepEqual(Object.keys(exhibits).map(Number), extended)
 const inRange = (x) => assert.ok(x >= 0 && x <= 1, x + ' outside unit interval')
 for (const [key, c] of Object.entries(exhibits)) {
@@ -111,5 +111,5 @@ for (const origin of [
 const pulses = Array.from({ length: 1001 }, (_, i) => waveAt(i / 1000, 0).crest > 0.5)
 assert.ok(pulses.filter((v, i) => v && !pulses[i - 1]).length >= 5)
 console.log(
-  '15 linked exhibits · 35 bookmarks, 288 persistent iodine pairs, 5,005 inventories, Ru dish origins and repeated wave fronts passed',
+  '15.1 exhibits · 35 bookmarks, 288 persistent iodine pairs, 5,005 inventories, Ru dish origins and repeated wave fronts passed',
 )

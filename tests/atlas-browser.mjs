@@ -53,7 +53,11 @@ try {
   assert.ok(+frame > 94)
   await tab('spectra')
   await at('[data-sp=time]').waitFor()
+  // 15.2 opens on the emission instant so the visitor can inspect it before playback.
+  assert.equal(await at('[data-sp=loop]').getAttribute('aria-pressed'), 'false')
   const pos = await at('[data-sp=time]').inputValue()
+  await click('[data-sp=loop]')
+  assert.equal(await at('[data-sp=loop]').getAttribute('aria-pressed'), 'true')
   await page.waitForFunction((v) => document.querySelector('[data-sp=time]').value !== v, pos)
   await tab('reaction')
   assert.equal(await at('.mw-panel').getAttribute('data-frame'), frame)

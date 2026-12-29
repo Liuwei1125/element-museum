@@ -5,7 +5,7 @@ import { spectra } from './spectra.js'
 import { protons } from './protons.js'
 import { cloud } from './cloud.js'
 import { atom } from './atom.js'
-import { choices, linked, extended } from './moments.js'
+import { choices, linked, extended, lightLabs } from './moments.js'
 import { linkedScene } from './linked.js'
 import { reaction } from './reaction.js'
 import { makeBench } from './bench.js'
@@ -71,13 +71,19 @@ export function openWorld({
       sourcePhase: phase,
       sourcePose: pose,
       labOptions,
-      phase: relevantLab && !linked.includes(demo) && !extended.includes(demo) ? phase : undefined,
-      pose: relevantLab && !linked.includes(demo) && !extended.includes(demo) ? pose : undefined,
+      phase:
+        relevantLab && !linked.includes(demo) && !extended.includes(demo) && !lightLabs[demo]
+          ? phase
+          : undefined,
+      pose:
+        relevantLab && !linked.includes(demo) && !extended.includes(demo) && !lightLabs[demo]
+          ? pose
+          : undefined,
       depth,
     },
     atom: { z: demo === 119 ? 29 : z, ...(demo === 98 ? { mass: 252 } : {}) },
     spectra: {
-      gas: ['mix', 'ne', 'h'].includes(gas) ? gas : demo === 10 ? 'mix' : z === 10 ? 'ne' : 'h',
+      gas: gas || lightLabs[demo] || (z === 10 ? 'ne' : 'h'),
       off: !demo && [1, 10].includes(z) && !!viewer.target,
     },
   }
@@ -214,6 +220,8 @@ export function openWorld({
     Object.assign((memo[key] ??= {}), patch)
     const link =
       key === 'reaction' && (linked.includes(memo.reaction.id) || extended.includes(memo.reaction.id))
+    const lightKey = key === 'reaction' ? lightLabs[memo.reaction.id] : null
+    win.classList.toggle('ml152', !!lightKey || key === 'spectra')
     win.dataset.screen = key
     win.classList.toggle('mx-linked', link)
     win.classList.toggle('mx-lab', key === 'reaction')
@@ -235,7 +243,7 @@ export function openWorld({
     width = height = 0
     size()
     try {
-      const factory = link ? linkedScene : chapters[key][0]
+      const factory = lightKey ? spectra : link ? linkedScene : chapters[key][0]
       slot = factory({
         stage,
         panel,
@@ -243,6 +251,9 @@ export function openWorld({
         renderer,
         canvas,
         state: memo[key],
+        spectral: memo.spectra,
+        labState: memo.reaction,
+        lightKey,
         z,
         deck,
         lower,

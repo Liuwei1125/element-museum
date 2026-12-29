@@ -23,11 +23,12 @@ press = [p for p in source if p.parts[0] == 'press']
 assert len([p for p in press if p.parts[1] == 'atomic' and p.suffix == '.jpg']) == 16
 press += [Path('site/media/hydrogen-cloud.jpg')]
 press += [p for p in source if p.parts[:2] == ('docs', 'atomic-world')]
-assert len([p for p in press if p.suffix == '.mp4' and 'linked151' not in p.parts]) == 4
-for lang in ['zh', 'en']:
-    folder = Path('press/linked151', lang)
-    assert folder / 'tour.mp4' in press
-    assert len([p for p in press if p.parent == folder and p.suffix == '.jpg']) == 14
+assert len([p for p in press if p.suffix == '.mp4' and p.parts[1] == 'video']) == 4
+for version_id in ['linked151', 'linked152']:
+    for lang in ['zh', 'en']:
+        folder = Path('press', version_id, lang)
+        assert folder / 'tour.mp4' in press
+        assert len([p for p in press if p.parent == folder and p.suffix == '.jpg']) == 14
 assert offline.is_file() and Path('publish/index.html') in web
 hashes = []
 def identity(files):

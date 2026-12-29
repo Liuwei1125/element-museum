@@ -2,8 +2,29 @@
 // bookmark lands at 'at' inside that interval. No physical reaction clock.
 export const linked = [12, 19, 82, 51, 83]
 export const extended = [1, 26, 39, 44, 48, 53, 79]
-export const choices = [...linked, 119, 47, 50, ...extended]
+export const lightLabs = {
+  2: 'he',
+  3: 'li',
+  5: 'b',
+  10: 'mix',
+  11: 'na',
+  20: 'ca',
+  29: 'cu',
+  37: 'rb',
+  55: 'cs',
+}
+export const luminous = Object.keys(lightLabs).map(Number)
+export const choices = [...linked, 119, 47, 50, ...extended, ...luminous]
 export const symbols = {
+  2: 'He',
+  3: 'Li',
+  5: 'B',
+  10: 'Ne',
+  11: 'Na',
+  20: 'Ca',
+  29: 'Cu',
+  37: 'Rb',
+  55: 'Cs',
   12: 'Mg',
   19: 'K',
   82: 'Pb',
@@ -21,6 +42,15 @@ export const symbols = {
   50: 'Sn',
 }
 export const titles = {
+  2: ['氦的光谱指纹', 'Helium discharge'],
+  3: ['锂盐的绯红焰', 'Lithium flame'],
+  5: ['硼的翠绿焰光', 'Boron flame'],
+  10: ['霓虹等离子球', 'Mixed-gas globe'],
+  11: ['水面上的金焰', 'Sodium flare'],
+  20: ['钙盐的砖红焰', 'Calcium flame'],
+  29: ['铜的蓝绿火焰', 'Copper flame'],
+  37: ['铷的紫端双线', 'Rubidium pair'],
+  55: ['铯的天蓝双线', 'Caesium pair'],
   1: ['氢气球爆燃', 'Hydrogen balloon'],
   26: ['铁丝绒的星火', 'Burning steel wool'],
   39: ['超导磁悬浮', 'Flux pinning'],
@@ -40,7 +70,7 @@ export const titles = {
 export function gallery(id, tr) {
   return (
     '<div class="mx-gallery" role="group" aria-label="' +
-    tr('十五组宏微联动实验', 'Fifteen linked experiments') +
+    tr('二十四组宏微联动实验', 'Twenty-four linked experiments') +
     '">' +
     choices
       .map(
@@ -58,7 +88,7 @@ export function gallery(id, tr) {
           '</button>',
       )
       .join('') +
-    '<span class="mx-count">15</span></div>'
+    '</div>'
   )
 }
 export function bindGallery(panel, id, show) {

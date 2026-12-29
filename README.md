@@ -17,6 +17,21 @@
 
 **Light and sound** · The film and some demonstrations contain bright flashes. The film is silent and starts on request. The museum has sound controls. These are educational simulations for virtual observation only. Do not attempt the reactions.
 
+## 15.2 · Why do elements glow in different colours?
+
+[Watch the 28-second silent tour](press/linked152/en/tour.mp4) · [Read the data sources and model notes](docs/atomic-world/linked152.md)
+
+Open **Atomic world → Spectra**. Pick a yellow helium line, then a blue one. When an atom drops from a higher energy state to a lower one, it can emit a photon. A larger energy gap gives the photon a higher frequency and a shorter wavelength. Each element has a characteristic pattern of energy levels and allowed transitions, so its lines can help identify it.
+
+| Helium discharge · near 587.6 nm | Lithium flame · near 670.8 nm | Boron flame · near 546.5 nm |
+|:---|:---|:---|
+| [![Helium light dispersed beside a model of photon emission](press/linked152/en/helium.jpg)](press/linked152/en/helium.jpg) | [![A crimson flame beside a wave packet for a lithium emission line](press/linked152/en/lithium.jpg)](press/linked152/en/lithium.jpg) | [![A green flame beside a model of a BO₂ emission band](press/linked152/en/boron.jpg)](press/linked152/en/boron.jpg) |
+| Choose **States**, then **One emission**. Which state lights up first after the collision? | Select **Resolve pair**. Narrow the instrument bandwidth until you can see two red lines. | Pin an atomic spectrum and compare it with a green BO₂ band. Many closely spaced transitions contribute to the band. |
+
+The museum now links **24 experiments** to microscopic views. Compare **12 light sources** using 62 lines from 10 neutral atomic species and 8 reference positions for molecular bands. A single line can differ in colour from the glow of the whole source. Pin one line, select another and adjust the power ratio to see what their combined light looks like.
+
+The public site and latest download may show an earlier release. Run `npm run dev` with the 15.2 source to open [helium](http://127.0.0.1:5482/?lang=en#micro/spectra/he), [lithium](http://127.0.0.1:5482/?lang=en#micro/spectra/li), [boron](http://127.0.0.1:5482/?lang=en#micro/spectra/b) or the [mixed-gas globe](http://127.0.0.1:5482/?lang=en#micro/spectra/mix) locally.
+
 ## 15.1 · One timeline, two scales, 15 experiments
 
 [Watch the 28-second tour](press/linked151/en/tour.mp4) · [Browse the gallery](press/linked151/README.md) · Silent, with a bright flash during combustion.
@@ -30,7 +45,7 @@ Open **Atomic world → Lab link**. Pause a burst of light, rewind the experimen
 
 The other four additions let you inspect the oxide layer on **steel wool**, follow a **chemical wave** past a probe, track **iodine** from vapour to crystal and change the spacing of **gold nanoparticles**. The two views share key events. The models illustrate mechanisms and conservation laws at different scales. [Scientific sources and model limits](docs/atomic-world/linked151.md)
 
-The public site and latest download may show an earlier release. Run `npm run dev` with the 15.1 source to try [hydrogen](http://127.0.0.1:5482/?lang=en#micro/reaction/1), [flux pinning](http://127.0.0.1:5482/?lang=en#micro/reaction/39), [quantum dots](http://127.0.0.1:5482/?lang=en#micro/reaction/48) or [chemical waves](http://127.0.0.1:5482/?lang=en#micro/reaction/44) locally.
+You can also try [hydrogen](http://127.0.0.1:5482/?lang=en#micro/reaction/1), [flux pinning](http://127.0.0.1:5482/?lang=en#micro/reaction/39), [quantum dots](http://127.0.0.1:5482/?lang=en#micro/reaction/48) or [chemical waves](http://127.0.0.1:5482/?lang=en#micro/reaction/44) locally.
 
 ## 15.0 · The first eight linked experiments
 

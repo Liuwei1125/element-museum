@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { finishMachine } from './instrument-finish.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { attach, mesh, v, metal, tube, lathe, hoop, glare, s, pulse, seed, tau } from './energy.js'
 
@@ -96,6 +97,31 @@ function burner(root) {
   for (let i = 0; i < 3; i++) hoop(shell, black, 0.166, 0.0046, -0.462 + 0.012 * i)
   mesh(shell, new T.CylinderGeometry(0.161, 0.161, 0.043, 32), nickel, 0, -0.237)
   mesh(shell, new T.CylinderGeometry(0.162, 0.162, 0.023, 32), patina, 0, -0.242)
+  // The point lights already supply direct PBR lighting. Broaden just the
+  // reflected sources to approximate the finite solid angle of each plume.
+  finishMachine(shell, 5)
+  for (const m of [patina, nickel, cobalt, iron]) {
+    m.onBeforeCompile = (sh) => {
+      sh.fragmentShader = sh.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        `
+        #if NUM_POINT_LIGHTS > 0
+          vec3 viewRay=normalize(vViewPosition);
+          vec3 reflected=reflect(-viewRay,normal);
+          for(int i=0;i<NUM_POINT_LIGHTS;i++){
+            vec3 d=pointLights[i].position+vViewPosition;
+            vec3 L=normalize(d);
+            float facing=smoothstep(-.39,.76,dot(L,normal));
+            float a=max(0.,dot(L,reflected));
+            float halo=.18+.82*pow(a,3.)+1.89*pow(a,14.);
+            vec3 polish=mix(vec3(1.),diffuseColor.rgb,.42);
+            outgoingLight+=pointLights[i].color*polish*facing*halo/(.21+2.4*dot(d,d));
+          }
+        #endif
+        #include <opaque_fragment>`,
+      )
+    }
+  }
   return shell
 }
 
@@ -250,7 +276,7 @@ function sample(z, root) {
   // The wire is partly in front of the flame. The back-emitting fraction
   // is masked by its surface while the hot end picks up a local red glow.
   wire.transparent = pellet.transparent = true
-  wire.opacity = 0.866
+  wire.opacity = copper ? 0.936 : 0.885
   pellet.opacity = 0.818
   const localHeat = { value: 0 }
   wire.onBeforeCompile = (shader) => {
@@ -264,7 +290,7 @@ function sample(z, root) {
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
        float newHeat=localHeat*(1.-smoothstep(.115,.336,outerWire));
-       totalEmissiveRadiance+=vec3(.614,.092,.015)*newHeat;
+       totalEmissiveRadiance+=vec3(.292,.034,.007)*newHeat;
        diffuseColor.rgb*=1.-.53*newHeat;
        roughnessFactor+=newHeat*.17;`,
       )
@@ -276,9 +302,9 @@ function sample(z, root) {
   shell.rotation.z = 0.253
   return {
     part,
-    heat(p, i) {
+    heat(p, i, gain) {
       const u = s(p, 0.134, 0.811)
-      localHeat.value = pulse(p, 0.12, 0.34, 0.835, 0.983)
+      localHeat.value = gain * pulse(p, 0.12, 0.34, 0.835, 0.983)
       pellet.emissive.set(lithium ? 0xff576b : calcium ? 0xff9130 : 0x32fed8).multiplyScalar(0.328 * i)
       pellet.color
         .set(copper ? 0x41a186 : 0xdcdce2)
@@ -302,8 +328,30 @@ function flame(root, z, blue) {
   texture.wrapR = texture.wrapS = texture.wrapT = T.RepeatWrapping
   texture.needsUpdate = true
   const extent = blue ? v(0.352, 0.507, 0.352) : v(0.703, 0.751, 0.703)
-  const tint = z === 3 ? [1, 0.046, 0.203] : z === 20 ? [1, 0.16, 0.032] : [0.0, 0.815, 0.391]
-  const core = z === 3 ? [1, 0.357, 0.398] : z === 20 ? [1, 0.626, 0.276] : [0.421, 1, 0.612]
+  // Plume colours are illustrative camera colours of a field of emitters.
+  // Selecting a reference wavelength does not recolour the entire flame.
+  const [tint, core, profile] = {
+    3: [
+      [1, 0.037, 0.132],
+      [1, 0.325, 0.273],
+      [0.161, 0.071, 0.948],
+    ],
+    5: [
+      [0.182, 0.922, 0.064],
+      [0.681, 1, 0.258],
+      [0.156, 0.105, 1.123],
+    ],
+    20: [
+      [1, 0.174, 0.029],
+      [1, 0.613, 0.218],
+      [0.177, 0.087, 0.827],
+    ],
+    29: [
+      [0.007, 0.798, 0.51],
+      [0.443, 1, 0.695],
+      [0.145, 0.075, 0.892],
+    ],
+  }[z]
   const uniforms = {
     noise3d: { value: texture },
     clock: { value: 0 },
@@ -313,6 +361,7 @@ function flame(root, z, blue) {
     tint: { value: v(...tint) },
     hot: { value: v(...core) },
     bias: { value: 0 },
+    profile: { value: v(...profile) },
   }
   const mat = new T.ShaderMaterial({
     transparent: true,
@@ -329,7 +378,7 @@ function flame(root, z, blue) {
       }`,
     fragmentShader: `
       uniform highp sampler3D noise3d;
-      uniform vec3 tint,hot,bound;
+      uniform vec3 tint,hot,bound,profile;
       uniform float clock,power,height,bias;
       varying vec3 eye,ray;
       vec3 noiseAt(vec3 p){return texture(noise3d,p*.03125).xyz-.5;}
@@ -340,12 +389,15 @@ function flame(root, z, blue) {
         vec3 a=(-bound-eye)*inv,b=(bound-eye)*inv;
         vec3 u=min(a,b),v=max(a,b);
         float start=max(0.,max(max(u.x,u.y),u.z)),end=min(min(v.x,v.y),v.z);
-        float stepSize=(end-start)/52.;
-        float jitter=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00583))));
+        float stepSize=(end-start)/61.;
+        // Decorrelate adjacent rays without the old diagonal interference pattern.
+        vec3 hash=fract(vec3(gl_FragCoord.xyx)*vec3(.1031,.1030,.0973));
+        hash+=dot(hash,hash.yzx+33.33);
+        float jitter=.17+.66*fract((hash.x+hash.y)*hash.z);
         vec3 p=eye+dir*(start+stepSize*jitter);
         vec3 col=vec3(0.);
         float light=0.,sheath=0.,filament=0.;
-        for(int i=0;i<52;i++){
+        for(int i=0;i<61;i++){
           vec3 q=p;
           p+=dir*stepSize;
           float y=q.y+bound.y;
@@ -357,20 +409,20 @@ function flame(root, z, blue) {
             vec2 r=q.xz-.012*n.xy*(.1+2.4*h);
             r-=h*h*vec2(.023*sin(clock*4.+h*4.),.031*cos(clock*3.+h*5.));
             float dist=length(r);
-            float broad=.126*(1.-h*h*.76)+.003*n.z;
-            float fine=.116*(1.-h*2.54)+.008*n.x;
+            float broad=.126*(1.-h*h*.79)+.004*n.z+.009*h*sin(21.*h-clock*8.);
+            float fine=.116*(1.-h*2.54)+.012*n.x;
             float tip=(1.-smoothstep(.31,.411,h));
-            float reach=(1.-smoothstep(.38,.934,h));
+            float reach=(1.-smoothstep(.25,.748,h));
             float base=smoothstep(.006,.037,h);
             float front=exp(-abs(dist-broad)*87.);
-            float line=exp(-abs(dist-fine)*209.)*tip;
-            light+=stepSize*base*(line*19.1+tip*.31*(1.-smoothstep(0.,.097,dist)));
+            float line=exp(-abs(dist-fine)*167.)*tip;
+            light+=stepSize*base*(line*20.6+tip*.083*(1.-smoothstep(.04,.117,dist)));
             sheath+=stepSize*base*reach*(front*3.46+.59*(1.-smoothstep(.077,.178,dist)));
           `
               : `
             if(h>height)continue;
             float f=h/height;
-            vec3 coords=vec3(q.x*5.26-q.y*.59,q.y*2.4-clock*4.37,q.z*5.26+.13*clock);
+            vec3 coords=vec3(q.x*5.26-q.y*.59,q.y*2.9-clock*4.37,q.z*5.26+.13*clock);
             vec3 A=noiseAt(coords);
             vec3 B=noiseAt(coords*2.18+A*1.49);
             vec3 C=noiseAt(coords*4.62+B*1.17+A*1.42);
@@ -379,8 +431,19 @@ function flame(root, z, blue) {
             vec2 r=q.xz;
             r-=f*f*vec2(.129*sin(clock*3.8+f*5.61)+bias,.083*cos(clock*2.94-f*4.53));
             r-=(A.yz+.573*B.xz+.209*C.xy)*(.037+.212*f);
-            float foot=smoothstep(.018,.115,f);
-            float width=(.164+.089*sin(3.14159265*min(1.,1.68*f))-.121*f)*(.86+.163*foot);
+            float foot=smoothstep(.018,.122,f);
+            float width=(profile.x+profile.y*sin(3.14159265*min(1.,1.59*f))-.116*f)*(.45+.565*foot)*(.62+.38*smoothstep(.013,.23,f));
+            // Lithium rises off a loop, calcium off a spoon, copper off a small spiral.
+            // The foot of the green boron plume wraps around the burner.
+            ${
+              z === 3
+                ? 'r.x+=.051*(1.-smoothstep(.09,.42,f));'
+                : z === 29
+                  ? 'r-=vec2(cos(29.*f),sin(29.*f))*.037*(1.-smoothstep(.05,.41,f));'
+                  : z === 5
+                    ? 'r.x-=.037*f*sin(clock*7.0-f*10.3);'
+                    : 'r.x*=.88+.12*smoothstep(.07,.23,f);'
+            }
             float angle=1.61*A.x+.81*B.y+1.73*f+.49*sin(4.1*clock-f*6.39);
             r=mat2(cos(angle),sin(angle),-sin(angle),cos(angle))*r;
             r.x-=.076*f*sin(clock*6.3-f*7.6);
@@ -389,30 +452,36 @@ function flame(root, z, blue) {
             float d=length(r*vec2(.814,1.301))-width+curl*(.193+.361*f)+.022*D.z;
             float split=length((r-vec2(-.115,.012))*vec2(.947,1.524))-width*.843-.077*A.y+.061*B.y;
             d=mix(d,min(d,split),smoothstep(.285,.77,f));
-            float veil=(1.-smoothstep(.44,1.,f))*foot;
-            float skin=exp(-abs(d)*89.);
+            float veil=(1.-smoothstep(.45,.996,f))*foot;
+            float seam=abs(d+.014+.012*C.x);
+            float tide=.78+.24*sin(9.83*clock-24.23*f+3.2*A.x+1.69*C.y);
+            float jet=exp(-36.*seam)*(.82-B.z)*tide;
+            // Pale, highly curved hot folds inside an optically thin veil.
+            float wick=exp(-abs(length(r)-.081-.02*A.y)*42.)*(1.-smoothstep(.06,.48,f));
+            float skin=exp(-abs(d)*78.);
             float inner=smoothstep(.0,.182,-d);
             float ribbon=exp(-abs(d+.062)*115.);
             float l=stepSize*veil;
-            light+=l*inner*(1.-f)*4.37;
-            sheath+=l*(skin*11.84+.44*inner);
-            filament+=l*ribbon*(6.54+3.87*B.y);
+            light+=l*(inner*(1.-f)*3.88+wick*1.9);
+            sheath+=l*(skin*8.6+.42*inner+jet*2.37);
+            filament+=l*(ribbon*(6.54+4.82*B.y)+jet*1.59);
           `
           }
         }
         ${
           blue
             ? `
-          vec3 inner=vec3(.052,.63,1.12)*(1.-exp(-light*1.58));
-          vec3 outer=vec3(.038,.149,.874)*(1.-exp(-sheath*1.27));
+          vec3 inner=vec3(.067,.76,1.29)*(1.-exp(-light*1.63));
+          vec3 outer=vec3(.057,.149,.874)*(1.-exp(-sheath*1.27));
           col=power*(inner+outer);
         `
             : `
-          float brightness=power*(sheath+.67*light+.42*filament);
+          float brightness=power*(sheath+.65*light+.41*filament);
           float t=1.-exp(-brightness*1.47);
-          col=mix(tint,hot,smoothstep(.32,1.59,(light+.229*filament)*power))*t;
-          col+=hot*pow(max(0.,brightness-.894),1.12)*.338;
-          col+=vec3(1.,.95,.83)*max(0.,brightness-1.49)*.157;
+          col=mix(tint,hot,smoothstep(.46,1.54,(light+.25*filament)*power))*t;
+          col+=hot*pow(max(0.,brightness-.791),1.12)*.363;
+          col+=vec3(1.,.95,.83)*max(0.,brightness-1.49)*.173;
+          col+=hot*pow(filament*power,1.78)*.144;
         `
         }
         gl_FragColor=vec4(col,1.);
@@ -424,7 +493,7 @@ function flame(root, z, blue) {
     new T.BoxGeometry(...extent.clone().multiplyScalar(2)),
     mat,
     burnerX,
-    extent.y + (blue ? rimY - 0.01 : -0.239),
+    extent.y + (blue ? rimY - 0.01 : z === 5 ? -0.354 : z === 20 ? -0.191 : -0.229),
     0,
   )
   plane.renderOrder = blue ? 10 : 14
@@ -432,19 +501,26 @@ function flame(root, z, blue) {
     plane.visible = intensity > 0.001
     uniforms.clock.value = clock
     uniforms.power.value = intensity
-    uniforms.height.value = 0.141 + 0.859 * rise
+    uniforms.height.value = Math.min(0.997, 0.141 + 0.859 * rise * profile[2])
     uniforms.bias.value = z === 3 ? 0.07 : z === 20 ? -0.058 : 0.014
   }
 }
 
 export function salts(z) {
   const root = new T.Group()
-  burner(root)
-  const demo = sample(z, root),
-    object = demo.part
+  const boron = z === 5
+  const housing = burner(root)
+  if (boron) {
+    // The ignition wand meets the near edge of the lip at (0, -.62, .037).
+    // Use a shorter housing to keep the foot on the same work surface.
+    root.position.set(-burnerX, -0.149, -0.135)
+    housing.scale.y = 0.788
+  }
+  const demo = boron ? null : sample(z, root),
+    object = demo?.part
   const cone = flame(root, z, true),
     plume = flame(root, z, false)
-  const shade = z === 3 ? '#ff0c39' : z === 20 ? '#ff4a11' : '#10fecb'
+  const shade = z === 3 ? '#ff0c39' : z === 20 ? '#ff5f19' : boron ? '#80ff28' : '#10fecb'
   const lens = glare(root, shade, 2.31, 0.025, burnerX, 0.112, 0.021)
   const blue = glare(root, '#275aff', 1.28, 0.068, burnerX, -0.357, 0.021)
   const point = attach(root, new T.PointLight(shade, 0, 2.41, 1.84), burnerX, -0.031, 0.156)
@@ -452,24 +528,43 @@ export function salts(z) {
   const target = v(burnerX, -0.109, 0),
     rest = v(0.515, 0.108, 0.097)
   const from = rest.clone()
+  let gain = 1,
+    lastPhase = 0
+  function setEmission(value) {
+    const next = T.MathUtils.clamp(value, 0, 1)
+    if (next === gain) return
+    gain = next
+    light(lastPhase)
+  }
   let moving = false,
     released = false,
     idle = 0
   function light(p) {
-    const clock = idle + 8.91 * p
-    const h = pulse(p, 0.071, 0.187, 0.755, 0.861)
+    lastPhase = p
+    const clock = idle + (boron ? 7.2 : 8.91) * p
+    const main = boron ? pulse(p, 0.06, 0.215, 0.78, 0.98) : pulse(p, 0.071, 0.187, 0.755, 0.861)
+    const g = boron ? gain * s(p, 0.041, 0.063) : gain
+    const h = g * main
     const f =
       0.964 + 0.093 * sin(clock * 9.3 + z) + 0.067 * cos(clock * 16.7) + 0.048 * sin(clock * 29.11 + z * 12)
-    const rise = pulse(p, 0.07, 0.246, 0.792, 0.933)
-    cone(clock, (0.941 - 0.188 * h) * (0.96 + 0.047 * sin(clock * 16.42)))
+    const rise = boron ? pulse(p, 0.06, 0.252, 0.797, 0.979) : pulse(p, 0.07, 0.246, 0.792, 0.933)
+    cone(clock, g * (0.941 - 0.188 * h) * (0.96 + 0.047 * sin(clock * 16.42)))
     plume(clock, h * f * (z === 20 ? 1.13 : z === 3 ? 1.06 : 1.02), rise * (0.966 + 0.032 * cos(10 * clock)))
-    point.intensity = 0.034 * h * f
-    pilot.intensity = 0.029 + 0.002 * cos(clock * 21)
-    lens(0.164 * h * f)
-    blue(0.18 - 0.074 * h)
-    demo.heat(p, h)
+    point.position.set(
+      burnerX + 0.052 * sin(clock * 5.89),
+      0.047 + 0.042 * cos(clock * 6.423),
+      0.099 + 0.062 * cos(clock * 4.54),
+    )
+    lens.obj.position.x = point.position.x
+    lens.obj.position.y = point.position.y + 0.089 * rise
+    point.intensity = 0.257 * h * f
+    pilot.intensity = g * (0.051 + 0.005 * cos(clock * 21))
+    lens(0.051 * h * f)
+    blue(g * (0.115 - 0.045 * main))
+    demo?.heat(p, h, gain)
   }
   function seek(p) {
+    if (boron) return light(p)
     if (moving && p === 0) return
     const contact = s(p, 0, 0.068),
       withdraw = s(p, 0.759, 0.888)
@@ -485,6 +580,9 @@ export function salts(z) {
     seek(0)
   }
   reset()
+  // The boron burner retains the theatre's independent ignition hand.
+  // The remaining exhibits own a loop, scoop or coil that can be dragged.
+  if (boron) return { root, seek, setEmission }
   const handle = {
     object,
     target,
@@ -509,5 +607,5 @@ export function salts(z) {
       }
     },
   }
-  return { root, seek, handle }
+  return { root, seek, handle, setEmission }
 }

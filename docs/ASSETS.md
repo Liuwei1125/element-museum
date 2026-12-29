@@ -6,6 +6,14 @@
 
 The [MIT licence](../LICENSE) covers original project code. The media and data have separate terms. Find an asset by its source path in the manifest, then keep its author credit, source links, licence and description of edits with your copy. Adaptations of ShareAlike works retain the stated licence. A file tagged `Project material` is a museum render or a generated effect. This provenance tag does not grant additional reuse rights.
 
+## 15.2 光谱与屏幕颜色 / Emission and colour
+
+[原子线来源](atomic-world/atlas152.md) · [分子带归属](atomic-world/bands152.md) · [光谱实验](atomic-world/linked152.md)
+
+[色匹配函数的 JSON 版本](../src/micro/observer152.json)保留所有波长的原始采样，按原许可相同方式共享。屏幕色样和动态粒子均为本馆计算或绘制。新增图版和短片只记录模拟界面。
+
+CIE 2019, Colour-matching functions of CIE 1931 standard colorimetric observer, International Commission on Illumination (CIE), Vienna, AT. [DOI 10.25039/CIE.DS.xvudnb9b](https://doi.org/10.25039/CIE.DS.xvudnb9b) · [原始表 / CIE data](https://www.cie.co.at/datatable/cie-1931-colour-matching-functions-2-degree-observer). The CSV was converted to JSON, preserving all 471 XYZ samples in wavelength order from 360 to 830 nm at 1 nm steps. The adapted table retains [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## 15.0 实验联动 / Lab link
 
 本版双屏对照复用清单中已有的 3 段视频及 4 张照片。镁带与钾遇水的逐帧对照还展示了两条由馆内片段提取的曲线。[测量方法](atomic-world/linked.md)与原始片段的署名一并保留。图表仅列出帧级统计量。新增宣传图为模拟画面，不包含原视频帧。
