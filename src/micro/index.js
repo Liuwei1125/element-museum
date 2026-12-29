@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { tr, english } from '../i18n/index.js'
 import { elements } from '../data/elements.ts'
+import { protons } from './protons.js'
 import { cloud } from './cloud.js'
 import { atom } from './atom.js'
 import { reaction } from './reaction.js'
@@ -10,6 +11,7 @@ import './world.css'
 const chapters = {
   atom: [atom, 'Fingerprint', '原子结构', 'Atom'],
   cloud: [cloud, 'Scan', '电子云', 'Cloud'],
+  protons: [protons, 'Waypoints', '质子接力', 'Protons'],
   reaction: [reaction, 'FlaskConical', '界面反应', 'Redox'],
 }
 
