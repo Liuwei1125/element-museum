@@ -17,6 +17,18 @@
 
 **Light and sound** · The film and some demonstrations contain bright flashes. The film is silent and starts on request. The museum has sound controls. These are educational simulations for virtual observation only. Do not attempt the reactions.
 
+## 15.4 · One molecule turns back. Why is the other side darker?
+
+Choose **Lab link → Br₂ → Track**. Move to 20%, then to the end. Molecule 003 returns left while the right half gains 199 molecules. Try **Equal** to watch exchange continue at zero expected net flux. In **Pd**, follow a hydrogen atom into a metal and watch a reflected spot move.
+
+| Tracing bromine | Six neighbours in palladium |
+| --- | --- |
+| [![One molecule and the whole cell](press/linked154/en/trace.jpg)](press/linked154/en/trace.jpg) | [![Hydrogen in an octahedral site](press/linked154/en/octahedron.jpg)](press/linked154/en/octahedron.jpg) |
+
+**29 linked exhibits** · [28 s tour](press/linked154/en/tour.mp4) · [Bilingual plates](press/linked154/README.md) · [Model and limits](docs/atomic-world/linked154.md)
+
+Run `npm run dev` on this version to open [bromine](http://127.0.0.1:5482/?lang=en#micro/reaction/35) or [palladium](http://127.0.0.1:5482/?lang=en#micro/reaction/46). The public site and downloads may still show earlier builds.
+
 ## 15.3 · Why does water warm as it starts to freeze?
 
 Open **Atomic world → Lab link → N → Pure water**. Choose **No seed**, then tap the supercooled water. Watch the two curves as ice branches grow from your fingertip. Latent heat raises the temperature briefly. As freezing continues, the temperature levels off while the solid fraction rises.
@@ -25,7 +37,7 @@ Open **Atomic world → Lab link → N → Pure water**. Choose **No seed**, the
 |:---|:---|:---|
 | [![Ice growing in supercooled water](press/linked153/en/ice.jpg)](press/linked153/en/ice.jpg) | [![Four neighbours in silicon](press/linked153/en/tetrahedron.jpg)](press/linked153/en/tetrahedron.jpg) | [![The melting gallium spoon](press/linked153/en/gallium.jpg)](press/linked153/en/gallium.jpg) |
 
-There are now **27 linked exhibits**. Set the bath temperature, select a silicon or gallium atom and choose **Hold and track** to inspect motion at a fixed thermal state. The rose footage is independent of the pure-water model.
+Version 15.3 included **27 linked exhibits**. Set the bath temperature, select a silicon or gallium atom and choose **Hold and track** to inspect motion at a fixed thermal state. The rose footage is independent of the pure-water model.
 
 [Watch the silent 28-second tour](press/linked153/en/tour.mp4) · [Plates](press/linked153/README.md) · [Evidence and model limits](docs/atomic-world/linked153.md)
 

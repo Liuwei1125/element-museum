@@ -45,6 +45,8 @@ To update artwork, start `npm run dev` in another terminal and run `npm run pres
 
 ## Maintainer release
 
+From 15.4.0 the maintainer must complete [enterprise archival and download verification](docs/ARCHIVING.md) for every version. Keep local artifacts and all earlier versions. Public CI builds do not have drive access. See [AGENTS.md](AGENTS.md).
+
 - Update the version in the npm manifest and lockfile, release notes, changelog and evidence. Run `npm run build` and both test commands from a clean checkout. `npm run bundle` needs Git and Python 3.10+. It reads tracked files plus the generated website and single file, rejects dirty tracked or untracked inputs, verifies each ZIP entry, and writes four archives and SHA-256 sums to `release/`. Preserve prior files before rebuilding a version.
 - The [Museum workflow](.github/workflows/museum.yml) verifies pushes and pull requests. Under **Actions → Museum → Run workflow** on main, select site deployment, draft preparation or both. Set Pages to **GitHub Actions** for deployment. Publication of a draft is a separate maintainer action. Check the target revision and the four digests before publishing. Redeploy a reviewed revert to roll back. Never replace an existing release archive silently.
 - 维护者须先核对版本、授权和实测记录。手动运行工作流时可分别选择网站部署和生成草稿。发布前核对提交、四份校验值以及断网播放。修正已发布版本请另发补丁版，保留原包。

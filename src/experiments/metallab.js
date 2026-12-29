@@ -1,3 +1,4 @@
+import { hydrogenSensor } from './transport154.js'
 import { wavePeriod, travel, origins, defaultOrigin, iodineState } from '../micro/plume151-model.js'
 import { antimony } from './macro-precipitate.js'
 import { silverTree, tin, rain } from './macro-crystals.js'
@@ -284,7 +285,7 @@ const recipes = `
 43|显影的蝴蝶|示踪|52ffd3|探头对焦|记录光子|轮廓显现|锝-99m 示踪剂在甲状腺的分布可由伽马相机重建。光点代表探测事件，蝴蝶状轮廓为人工构造的示意图。
 44|钌催化的化学波|振荡|ff9853|溶液均匀|波前扩展|相遇消失|在光敏 BZ 振荡反应中，钌配合物的氧化还原状态周期变化。反应与扩散耦合形成传播的波，屏幕增强了颜色对比。
 45|铑的镜面镀层|电镀|e1edff|暖色底材|银白镀层|镜面扫光|首饰表面镀上薄铑层后，暖色基底被明亮的银白色覆盖。这里将镀层前沿放大，方便比较两种金属的光泽。
-46|吸氢弯曲的钯梁|传感|f692c6|光杠杆归零|薄膜膨胀|光斑偏移|钯吸收氢后会膨胀。薄膜与衬底的应变不同，使悬臂梁弯曲。反射光斑显示这种微小的变化，图中夸大了弯曲量。
+46|吸氢弯曲的钯梁|传感|f692c6|氢气解离|吸氢膨胀|放氢回弹|氢分子在钯表面解离，氢原子进入薄膜使其膨胀。衬底与薄膜应变不同，悬臂梁弯曲。氢离开后梁恢复，反射光斑回移。弯曲与光路变化经放大。
 47|生长的银树|置换|b8e4ff|铜丝浸没|银枝伸展|溶液泛蓝|铜交出电子，银离子在铜丝上还原成金属银。银沿尖端长成细密枝晶，进入水中的二价铜离子使溶液呈蓝色。演示压缩了生长时间。
 48|量子点的彩虹|荧光|b8f870|暗场样瓶|激发荧光|五色并现|不同尺寸的硒化镉纳米晶在同一光源下发出不同颜色的光。颗粒越大，发光通常越偏红。展品显示整瓶样品的颜色。
 49|透明电极除雾|电热|73e3fe|雾滴满窗|透明膜发热|视野恢复|氧化铟锡薄膜透光又导电。通电产生的热让水滴蒸发，透过玻璃可以重新看清后方的彩纹。水滴尺寸经过放大。
@@ -748,46 +749,6 @@ function optics(z) {
     source.gain(a)
     path(a)
     rays.forEach((o) => o(s(p, 0.24, 0.55)))
-  })
-}
-function cantilever() {
-  const { root, chrome, brass, black, show } = lib(46)
-  const g = group(root)
-  box(g, black, 0.38, 1.11, 0.69, -1.19, -0.18)
-  box(g, brass, 0.43, 0.07, 0.72, -1.16, -0.17)
-  const geo = new T.BoxGeometry(1.9, 0.058, 0.42, 56, 1, 2),
-    orig = geo.attributes.position.array.slice()
-  const beam = mesh(g, geo, chrome, -0.054, -0.181)
-  const src = v(-0.28, 0.96, 0.024),
-    probe = group(g, ...src.toArray())
-  cyl(probe, black, 0.133, 0.44).rotation.z = PI * 0.235
-  const angle = v(0.84, -0.14, 0),
-    line = ray(g, 0xff355e, src, angle, 0.01)
-  const line2 = ray(g, 0xff355e, angle, v(1.324, 0.7, 0.04), 0.01)
-  const glow = halo(g, 0xff3853, 0.57, 0, 0, 0.12, true),
-    spot = halo(g, 0xff3552, 0.65, 1.277, 0.69, 0.11, true)
-  box(g, black, 0.067, 2.13, 0.69, 1.32, 0, 0)
-  for (let i = 0; i < 20; i++)
-    box(g, chrome, 0.065, 0.011, i % 4 === 0 ? 0.244 : 0.119, 1.286, -0.94 + i * 0.096, 0.231)
-  g.rotation.set(0.22, -0.22, 0)
-  return show((p) => {
-    const f = beat(p, 0.11, 0.56, 0.68, 0.999),
-      h = f * 0.56
-    const pos = geo.attributes.position
-    for (let i = 0; i < pos.count; i++) {
-      const t = orig[3 * i] / 1.9 + 0.5
-      pos.setXYZ(i, orig[3 * i] - 0.113 * f * t * t * t, orig[3 * i + 1] - h * t * t, orig[3 * i + 2])
-    }
-    pos.needsUpdate = true
-    geo.computeVertexNormals()
-    angle.set(0.83 - 0.101 * f, -0.149 - 0.51 * f, 0.051)
-    glow.position.copy(angle)
-    glow.position.y += 0.06
-    spot.position.y = 0.571 - 1.291 * f
-    glow.gain(0.895)
-    spot.gain(1.39)
-    line(1, src, angle)
-    line2(1, angle, spot.position)
   })
 }
 function xenon() {
@@ -1902,7 +1863,7 @@ const builders = {
   43: pixelMatrix,
   44: waves,
   45: plateJewel,
-  46: cantilever,
+  46: hydrogenSensor,
   47: silverTree,
   48: dots,
   49: heater,

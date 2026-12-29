@@ -1,5 +1,12 @@
 # Museum history · 版本记录
 
+## 15.4.0 · Diffusion and sorption / 扩散、吸附与物质输运
+
+- Link two new instruments, 29 in total. 溴蒸气与钯吸氢补齐物态、结晶、扩散与胶体组。
+- Reverse the initial gradient or hold it flat. 对照单分子轨迹、双向计数和菲克模型的预期。
+- Follow surface dissociation, interstitial hopping and recombination. 以吸氢带来的薄膜形变联动反射光斑。
+- [28 plates and two silent tours](press/linked154/README.md) · [Model notes](docs/atomic-world/linked154.md) · [每版云端归档与回下载要求](docs/ARCHIVING.md)
+
 ## 15.3.0 · Crystal growth and phase change / 一颗晶种带来的变化
 
 - Three new lab links bring the collection to 27. 新增直拉硅、镓匙和液氮玫瑰。独立纯水对照演示过冷、成核与回温。

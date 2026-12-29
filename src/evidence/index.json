@@ -270,7 +270,7 @@
     ],
     "artist": "Ingrid Reisewitz-Swertz, Dr. Nico Meuter, Prof. Dr. C. Bohrmann-Linde · Bergische Universität Wuppertal (2022)",
     "audio": "silent",
-    "change": "裁切去掉边注，静音转码。扩散层按有限柱扩散展开，保留底层色差，取消液体旋涡和焦散。",
+    "change": "实拍为竖直双瓶，裁切后静音转码。模拟改用水平密闭池，排除整体气流，比较边界变宽和颜色趋匀。两者时间和几何不同。",
     "embedded": true,
     "finding": "原片 50–76 秒出现隔板撤离、下瓶琥珀色气体跨界扩散、上瓶变淡黄、下瓶减淡。原片后半段加速，所选段 AAC 解码为全零。",
     "lic": "by-sa/4.0",
