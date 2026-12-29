@@ -1,9 +1,33 @@
 // One phase t=0..1 for the model. The caption changes at 'start'. The
 // bookmark lands at 'at' inside that interval. No physical reaction clock.
 export const linked = [12, 19, 82, 51, 83]
-export const choices = [...linked, 119, 47, 50]
-export const symbols = { 12: 'Mg', 19: 'K', 82: 'Pb', 51: 'Sb', 83: 'Bi', 119: 'Fe', 47: 'Ag', 50: 'Sn' }
+export const extended = [1, 26, 39, 44, 48, 53, 79]
+export const choices = [...linked, 119, 47, 50, ...extended]
+export const symbols = {
+  12: 'Mg',
+  19: 'K',
+  82: 'Pb',
+  51: 'Sb',
+  83: 'Bi',
+  119: 'Fe/Cu',
+  1: 'H',
+  26: 'Fe',
+  39: 'Y',
+  44: 'Ru',
+  48: 'Cd',
+  53: 'I',
+  79: 'Au',
+  47: 'Ag',
+  50: 'Sn',
+}
 export const titles = {
+  1: ['氢气球爆燃', 'Hydrogen balloon'],
+  26: ['铁丝绒的星火', 'Burning steel wool'],
+  39: ['超导磁悬浮', 'Flux pinning'],
+  44: ['钌催化化学波', 'Chemical waves'],
+  48: ['量子点彩虹', 'Quantum dots'],
+  53: ['碘的紫色旅程', 'Iodine vapour'],
+  79: ['金溶胶变色', 'Colloidal gold'],
   12: ['镁带燃烧', 'Burning magnesium'],
   19: ['钾遇水', 'Potassium on water'],
   82: ['黄金雨', 'Golden rain'],
@@ -16,7 +40,7 @@ export const titles = {
 export function gallery(id, tr) {
   return (
     '<div class="mx-gallery" role="group" aria-label="' +
-    tr('八个微距实验', 'Eight close-ups') +
+    tr('十五组宏微联动实验', 'Fifteen linked experiments') +
     '">' +
     choices
       .map(
@@ -34,7 +58,7 @@ export function gallery(id, tr) {
           '</button>',
       )
       .join('') +
-    '</div>'
+    '<span class="mx-count">15</span></div>'
   )
 }
 export function bindGallery(panel, id, show) {

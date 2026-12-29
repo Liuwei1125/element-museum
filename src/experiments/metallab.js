@@ -1,3 +1,4 @@
+import { wavePeriod, travel, origins, defaultOrigin, iodineState } from '../micro/plume151-model.js'
 import { antimony } from './macro-precipitate.js'
 import { silverTree, tin, rain } from './macro-crystals.js'
 import { diamond } from '../models/diamond.js'
@@ -434,7 +435,7 @@ function chemical(z) {
 function waves() {
   const { root, show } = lib(44)
   const dish = group(root)
-  root.userData.origin = new T.Vector2(-0.39, -0.15)
+  root.userData.origin = new T.Vector2(...defaultOrigin)
   const m = new T.ShaderMaterial({
     uniforms: { p: { value: 0 }, center: { value: root.userData.origin } },
     side: T.DoubleSide,
@@ -442,32 +443,33 @@ function waves() {
     fragmentShader: `varying vec2 UV;uniform float p;uniform vec2 center;
    void main(){
     vec2 q=UV+.004*sin(UV.yx*vec2(16.,25.)+p*2.)+.03*sin(UV.yx*vec2(4.,7.)+p*3.);
-    float a=length(q-center);
-    float b=length(q-vec2(.42,.34))+.18;
-    float d=length(q-vec2(.65,-.67))+.35;
-    float f=min(a,min(b,d));
-    f=min(f,length(q-vec2(-.58,-.68))+.141);
-    f=min(f,length(q-vec2(.74,.042))+.259);
-    f=min(f,length(q-vec2(-.18,.787))+.19);
-    f=min(f,length(q-vec2(.15,-.47))+.317);
+    float f=length(q-center);
+    ${origins.map(([a, b, k]) => 'f=min(f,length(q-vec2(' + a + ',' + b + '))+' + k + ');').join('\n')}
     // Ru-BZ fronts bleach quickly and regain their amber colour slowly.
     // The minimum travel time lets two excitation fronts annihilate.
     float arrival=.034+f*(1.+.1*sin(2.6*q.y+q.x));
-    float age=p-.139*arrival;
-    float cycle=fract(age/.389);
+    float age=p-${travel}*arrival;
+    float cycle=fract(age/${wavePeriod});
     float gate=smoothstep(0.,.014,age);
-    float crest=smoothstep(.0,.056,cycle)*(1.-smoothstep(.069,.286,cycle));
+    float crest=smoothstep(.0,.045,cycle)*(1.-smoothstep(.058,.225,cycle));
     float tail=smoothstep(.0,.091,cycle)*(1.-smoothstep(.091,.57,cycle));
     float speck=fract(sin(dot(floor(UV*263.),vec2(57.73,13.23)))*991.2);
     float rim=smoothstep(.95,1.1,length(UV));
     vec3 ochre=vec3(.606,.367,.047);
     vec3 liq=mix(ochre,vec3(.625,.478,.138),tail*gate);
-    liq=mix(liq,vec3(.692,.603,.272),gate*crest);
+    liq=mix(liq,vec3(.769,.717,.491),gate*crest);
     liq*=.965+.088*cos(q.x*4.22-q.y)+.078*UV.x+.037*(speck-.5)-.271*rim;
+    // Reflection from the inside meniscus and a grazing edge of the dish.
+    float bend=1.-smoothstep(.0,.061,abs(length(UV)-1.07));
+    float key=.5+.5*cos(atan(UV.y,UV.x)*3.+.64);
+    float edge=1.-smoothstep(.0,.017,abs(length(UV)-1.079));
+    liq+=vec3(.91,.95,1.)*(.093*bend*key+.33*edge*pow(key,5.));
+    liq+=vec3(.047,.051,.067)*smoothstep(.69,.96,dot(UV,vec2(-.36,.86)));
     gl_FragColor=vec4(liq,1.);
    }`,
   })
-  mesh(dish, new T.CircleGeometry(1.112, 128), m)
+  const face = mesh(dish, new T.CircleGeometry(1.112, 128), m)
+  face.name = 'reaction-surface'
   tor(dish, glass(0x99c2df, 0.66), 1.142, 0.025, 0, 0, 0.102)
   tor(dish, glass(0x99c2df, 0.56), 1.123, 0.022)
   cyl(dish, glass(0xa4bddd, 0.195), 1.123, 0.147, 0, 0, 0.025).rotation.x = PI / 2
@@ -512,6 +514,7 @@ function dots() {
   const m = [0x2bcaff, 0x45ff79, 0xedff39, 0xff8522, 0xff2d3c]
   const row = m.map((col, i) => {
     const g = group(root, (i - 2) * 0.531, 0.05)
+    g.name = 'vial-' + i
     const h = i * 0.061 + 1.33
     const vial = vessel(g, 0.221, h, h * 0.5 - 0.87, true)
     cyl(vial, dark, 0.24, 0.14, 0, h / 2 + 0.086)
@@ -526,9 +529,10 @@ function dots() {
   root.rotation.set(0.13, -0.23, -0.035)
   return show((p) => {
     row.forEach(([h, m], i) => {
+      const gain = root.userData.probe == null ? 1 : Math.round(root.userData.probe * 4) === i ? 1.12 : 0.41
       const e = s(p, 0.04 + i * 0.084, 0.18 + i * 0.084) * (1 - s(p, 0.85, 1) * 0.35)
-      h.gain(e * 0.371)
-      m.emissiveIntensity = 0.015 + e * 1.36
+      h.gain(e * 0.371 * gain)
+      m.emissiveIntensity = 0.015 + e * 1.36 * gain
     })
   })
 }
@@ -548,6 +552,7 @@ function iodine() {
     r(0.32, 0.78),
     r(),
   ])
+  let deposits = iodineState(0)
   const needles = cloud(
     root,
     bits.length,
@@ -555,7 +560,10 @@ function iodine() {
     surface(0x453450, 0.81, 0.208, { flatShading: true }),
     (i, o, p) => {
       const [old, a, d, w, k, dt, H] = bits[i]
-      const f = (old ? 1 - 0.78 * s(p, 0.12, 0.89) : s(p, dt, dt + 0.24)) + 0.0001
+      const f =
+        (old
+          ? (deposits.bottom / 288) ** 0.46
+          : s(deposits.top / 244, (dt - 0.32) * 1.76, (dt - 0.32) * 1.76 + 0.19)) + 0.0001
       o.position.set(d * cos(a), old ? -0.87 + H * 0.08 : 0.943 - H * 0.12 * f, d * sin(a))
       o.rotation.set(k, a, H)
       o.scale.set(w * f, 0.081 * f, w * 1.54 * f)
@@ -565,6 +573,7 @@ function iodine() {
   rim(root, heat, 0.721, 0.028, 0, -0.97)
   root.rotation.set(0.17, -0.1, 0)
   return show((p) => {
+    deposits = iodineState(p, root.userData.probe ?? 0.85)
     needles(p)
     heat.emissiveIntensity = beat(p) * 3
     for (const [q, u, a, d, sp] of fog) {

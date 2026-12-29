@@ -1,5 +1,14 @@
 # Museum history · 版本记录
 
+## 15.1.0 · Seven more linked experiments / 双屏联动扩到十五组
+
+- Drag the suspended magnet, release it and inspect a fixed pinning site. Launch a chemical wave from a point on the dish. 直接横拖磁体看回位，在培养皿里另选波源，再到同一位置观察催化剂变化。
+- Follow hydrogen nuclei through a flame, inspect an iron oxide shell and keep an inventory of I₂ across two phases. 追踪氢核、观察氧化层、核对底部与气相及冷盖的分子总数。
+- Select one of five CdSe samples or vary the relative separation of gold particles. 对比量子限域和金纳米粒子集体光学响应。
+- Review five silent archive clips. Two support approximate event alignment and three run independently. 新增双语首页入口、28 张界面截图和两部 28 秒无声应用短片。
+
+[Guide / 联动说明](docs/atomic-world/linked151.md) · [Tour and stills / 预览](press/linked151/README.md)
+
 ## 15.0.0 · Eight linked exhibits / 八件微距实验
 
 - Follow the oxygen in a magnesium flame and trace the hydrogen released by potassium in water. 镁带和钾遇水分别追踪电子收支、晶格和界面产物。触水相位跟随投掷。

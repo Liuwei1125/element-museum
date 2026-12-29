@@ -18,6 +18,9 @@ import {
 import { evidence } from './reference.js'
 import { s } from '../experiments/energy.js'
 import { elements } from '../data/elements-records.ts'
+import { exhibits, stepsOf } from './exhibits151.js'
+import { probePanel, macroProbe } from './probe151.js'
+import { defaultOrigin } from './plume151-model.js'
 import './linked.css'
 
 const scenes = { 12: magnesium, 19: potassium, 82: precipitate, 51: precipitate, 83: bismuthScene }
@@ -57,17 +60,19 @@ const references = {
     'The crystal has already formed in the melt. Optical path difference is 2nd cos θₜ with illustrative n = 2.1. Absorption, dispersion and reflection phases are omitted. The A7 lattice is a separate low-temperature example.',
   ],
 }
-function plot(id, hit) {
-  const signal = (t) =>
-    id === 12
-      ? mgEvents(t).light
-      : id === 19
-        ? potassiumPhase(t, hit).flash
-        : id === 82
-          ? s(t, 0.115, 0.313)
-          : id === 51
-            ? s(t, 0.061, 0.36)
-            : s(t, 0.352, 0.964)
+function plot(id, hit, config, state) {
+  const signal = config
+    ? (t) => config.line(t, state.value, state.origin)
+    : (t) =>
+        id === 12
+          ? mgEvents(t).light
+          : id === 19
+            ? potassiumPhase(t, hit).flash
+            : id === 82
+              ? s(t, 0.115, 0.313)
+              : id === 51
+                ? s(t, 0.061, 0.36)
+                : s(t, 0.352, 0.964)
   const path = Array.from({ length: 501 }, (_, i) => i + ' ' + (22 - signal(i / 500) * 17).toFixed(2)).join(
     ' L',
   )
@@ -84,21 +89,29 @@ export function linkedScene(env) {
   const id = r.id,
     fire = id === 12 || id === 19,
     bi = id === 83
+  const config = exhibits[id],
+    dim = fire || config?.dim
   const title = tr(...titles[id]),
-    [half, formula, amount, atoms] = balance[id]
+    [half, formula, amount, atoms] = config
+      ? [[], config.formula, 0, config.atom.map((z) => [z, 0])]
+      : balance[id]
   const { v, c, model, draw } = bench.load(id)
   const initial = r.sourceId === id
   if (initial && id === 19 && r.throwPose) model.handle.drop(r.throwPose.point, r.throwPose.velocity)
   const hit = id === 19 ? model.handle.hitTime : 0
-  const rows = moments(id, hit)
-  const [a, b, rate] = windows[id]
+  const rows = config ? stepsOf(config) : moments(id, hit)
+  const [a, b, rate] = config?.window ?? windows[id]
   // Separate the selected stoichiometric unit from the much wider light pulse.
   const start = id === 12 ? 0.365 : hit,
     end = id === 12 ? 0.507 : 0.3
-  const replayRange = id === 12 ? [0.307, 0.592] : [0.74 * hit, 0.512]
+  const replayRange = config ? config.cue.slice(1) : id === 12 ? [0.307, 0.592] : [0.74 * hit, 0.512]
   const states = (r.linkStates ??= {})
   const state = (states[id] ??= {
-    t: initial ? (r.sourcePhase ?? entry[id]) : entry[id],
+    t: (initial ? r.sourcePhase : null) ?? config?.start ?? entry[id],
+    value:
+      (initial ? r.labOptions?.value : null) ??
+      (initial && id === 39 && r.sourcePhase != null ? 0.5 : config?.value),
+    origin: (initial ? r.labOptions?.origin : null) ?? defaultOrigin,
     focus: 'all',
     angle: 36,
     film: null,
@@ -107,7 +120,7 @@ export function linkedScene(env) {
   r.low ??= true
   if (state.pose || (initial && r.sourcePhase != null && r.sourcePose))
     v.restorePose(state.pose || r.sourcePose)
-  else v.zoom = v.targetZoom = { 12: 1.44, 19: 1.11, 51: 1.41, 82: 1.16, 83: 1.14 }[id]
+  else v.zoom = v.targetZoom = config?.zoom ?? { 12: 1.44, 19: 1.11, 51: 1.41, 82: 1.16, 83: 1.14 }[id]
   const add = (into, cls, text = '') => {
     const e = document.createElement('div')
     e.className = cls
@@ -118,14 +131,15 @@ export function linkedScene(env) {
   const tag = (cls) => add(stage, 'mx-tag ' + (cls || ''))
   const modes = id === 19 ? [...standardModes, 'bubbles'] : standardModes
   const mount = (f) =>
-    (f === 'bubbles' ? bubbles : scenes[id])({
+    (f === 'bubbles' ? bubbles : (config?.view ?? scenes[id]))({
       ...env,
       id,
       state,
       tag,
       onPick: (f) => {
         pause()
-        focus(f)
+        if (config) changeProbe(f)
+        else focus(f)
       },
     })
   let api = mount(state.focus)
@@ -160,26 +174,28 @@ export function linkedScene(env) {
   near.setAttribute('aria-label', near.title)
   near.onclick = zoom
   bar.append(near)
-  const refInfo = references[id]
+  const refInfo = config?.ref ?? references[id]
   const titleShort = tr('实验联动', 'LINKED EXHIBIT')
   const refButton = id === 51 || bi ? tr('实物对照', 'View photo') : tr('实拍对照', 'View film')
-  const names = focusNames[id].map((x) => tr(...x))
+  const names = (config?.modes ?? focusNames[id]).map((x) => tr(...x))
   if (id === 19) names.push(tr('气泡水冠', 'Bubbles'))
-  const signal = fire
-    ? id === 12
-      ? tr('白热', 'Glare')
-      : tr('闪光', 'Flash')
-    : bi
-      ? tr('露出', 'Exposure')
-      : id === 82
-        ? tr('生长', 'Growth')
-        : tr('聚集', 'Clustering')
+  const signal = config
+    ? tr(...config.signal)
+    : fire
+      ? id === 12
+        ? tr('白热', 'Glare')
+        : tr('闪光', 'Flash')
+      : bi
+        ? tr('露出', 'Exposure')
+        : id === 82
+          ? tr('生长', 'Growth')
+          : tr('聚集', 'Clustering')
   const body = tr('模型相位', 'Model phase')
   const explain = tr('机制与来源', 'Model and sources')
   panel.innerHTML =
     gallery(id, tr) +
     `
- <div class="mx-header"><div><div class="mw-kicker">${titleShort} / ${id}</div><h3>${title}</h3></div>${btn('real', refButton)}</div>
+ <div class="mx-header"><div><div class="mw-kicker">${titleShort} / ${id}</div><h3>${title}</h3></div>${!config || config.film ? btn('real', refButton) : ''}</div>
  <div class="mx-source" hidden></div>
  <div class="mx-story"><div class="mw-split"><b></b><output></output></div><p></p></div>
  <div class="mx-focus">${names.map((v, i) => btn(modes[i], v)).join('')}</div>
@@ -191,21 +207,22 @@ export function linkedScene(env) {
  <div class="mw-split">${btn('natural', tr('跟随出液', 'Follow lift'))}<output></output></div></div>`
      : ''
  }
+ ${config ? probePanel(id, config, state, tr) : ''}
  <div class="mx-ledger">
- <div class="mw-split"><b>${fire ? tr('净电子收支', 'Net electron balance') : id === 82 ? tr('净离子式', 'Net ionic equation') : tr('材料', 'Material')}</b><small>${fire ? tr('每组', 'Per unit') + ' · ' + amount + ' e⁻' : id === 82 ? '1 ∶ 2' : bi ? 'Bi · A7' : '2 ∶ 3'}</small></div>
+ <div class="mw-split" ${config ? 'hidden' : ''}><b>${fire ? tr('净电子收支', 'Net electron balance') : id === 82 ? tr('净离子式', 'Net ionic equation') : tr('材料', 'Material')}</b><small>${fire ? tr('每组', 'Per unit') + ' · ' + amount + ' e⁻' : id === 82 ? '1 ∶ 2' : bi ? 'Bi · A7' : '2 ∶ 3'}</small></div>
  ${half.map((line, i) => '<div class="mx-half"><small>' + (i ? tr('还原', 'Reduction') : tr('氧化', 'Oxidation')) + '</small><span>' + line.replace(/(\de⁻)/, '<em>$1</em>') + '</span></div>').join('')}
  <strong>${formula}</strong>
  <p class="mx-note"></p>
  ${fire ? `<div class="mx-led"><i></i><span></span></div><div class="mx-replay">${btn('transfer', icon('Play') + tr('慢看电子转移', 'Replay charge transfer'), tr('慢看电子转移', 'Replay charge transfer'))}</div>` : ''}
  </div>
- <div class="mx-actions">${fire ? btn('low', icon('Sun') + tr('减光', 'Dim'), tr('减光', 'Dim')) : ''}${btn('wide', tr('放大微观', 'Expand model'))}</div>
+ <div class="mx-actions">${dim ? btn('low', icon('Sun') + tr('减光', 'Dim'), tr('减光', 'Dim')) : ''}${btn('wide', tr('放大微观', 'Expand model'))}</div>
  ${returnToLab ? '<div class="mx-back">' + btn('apply', tr('回实验剧场看这一刻', 'Take this moment to the lab') + ' ↗') + '</div>' : ''}
  <details class="mx-extra"><summary>${explain}</summary><p>${tr(refInfo[2], refInfo[3])}</p><a target="_blank" rel="noopener" href="${refInfo[0]}">${refInfo[1]} ↗</a></details>
  <div class="mx-atoms">${atoms.map(([z, q]) => btn('atom' + z, elements[z - 1].symbol + { '-1': '⁻', 0: '', 1: '⁺', 2: '²⁺' }[q] + ' ↗')).join('')}<span>${tr('孤立物种', 'Isolated species')}</span></div>`
   lower.innerHTML = `<div class="mx-chapters">${rows.map((row, i) => btn('m' + i, '<small>0' + (i + 1) + '</small>' + tr(...row.title), tr(...row.title))).join('')}</div>
  <div class="mx-player">${btn('play', icon('Play'), tr('播放', 'Play'))}${btn('rewind', icon('RotateCcw'), tr('回到开头', 'Rewind'))}
- <div class="mx-trace">${plot(id, hit)}<i></i><input type="range" min="0" max="10000" step="1" data-mx="time" aria-label="${body}"></div>
- ${btn('speed', state.rate + '×', tr('切换倍速', 'Playback rate'))}${btn('slow', tr(...slowNames[id]))}</div>
+ <div class="mx-trace">${plot(id, hit, config, state)}<i></i><input type="range" min="0" max="10000" step="1" data-mx="time" aria-label="${body}"></div>
+ ${btn('speed', state.rate + '×', tr('切换倍速', 'Playback rate'))}${btn('slow', tr(...(config?.slow ?? slowNames[id])))}</div>
  <div class="mx-info"><small>${signal} · ${tr('模拟曲线', 'Model curve')}</small><span></span><output></output></div>`
   bindGallery(panel, id, show)
   const progress = select('.mx-trace i'),
@@ -215,7 +232,7 @@ export function linkedScene(env) {
     get('apply').onclick = () => {
       const pose = v.capturePose()
       close()
-      returnToLab(id, state.t, pose)
+      returnToLab(id, state.t, pose, config ? { value: state.value, origin: state.origin } : undefined)
     }
   const read = select('.mx-info output'),
     notice = select('.mx-info span'),
@@ -227,6 +244,10 @@ export function linkedScene(env) {
     get('play').setAttribute('aria-label', p)
     label('play', playing)
     label('slow', slow)
+    if (config) {
+      label('guide', replay)
+      get('guide').textContent = replay ? tr('暂停回放', 'Pause replay') : tr(...config.action)
+    }
     if (fire) {
       label('transfer', replay)
       const labelText = replay ? tr('暂停回放', 'Pause replay') : tr('慢看电子转移', 'Replay charge transfer')
@@ -235,11 +256,15 @@ export function linkedScene(env) {
     }
     get('speed').textContent = replay ? '½×' : slow ? '1/' + Math.round(1 / rate) + '×' : state.rate + '×'
     notice.textContent = replay
-      ? tr('电子收支', 'Charge')
+      ? config
+        ? tr('导览', 'Replay')
+        : tr('电子收支', 'Charge')
       : slow
         ? tr('局部慢放', 'Slow detail')
         : ref?.playing
-          ? tr('跟随实拍', 'Film clock')
+          ? ref.independent
+            ? tr('独立实拍', 'Separate film')
+            : tr('跟随实拍', 'Film clock')
           : tr('教学时间', 'Model time')
   }
   function pause() {
@@ -281,6 +306,13 @@ export function linkedScene(env) {
         : tr('拖动旋转 · 缩放观察', 'Drag to orbit · Zoom')
     state.focus = f
     for (const mode of modes) label(mode, mode === f)
+    if (config) {
+      note.textContent = tr(...config.notes[modes.indexOf(f)])
+      if ([1, 26, 39, 48, 79].includes(id))
+        hint.textContent = tr('轻点探索 · 拖动旋转', 'Tap to explore · Drag to orbit')
+      dirty = true
+      return
+    }
     note.textContent = tr(
       ...{
         12: {
@@ -355,6 +387,47 @@ export function linkedScene(env) {
       focus(mode)
     }
   focus(state.focus)
+  const probe = config
+    ? macroProbe({
+        c,
+        deck,
+        v,
+        model,
+        id,
+        state,
+        changeProbe,
+        tr,
+        release() {
+          pause()
+          seek(0.62)
+          playing = replay = true
+          status()
+        },
+      })
+    : null
+  function changeProbe(value, origin) {
+    pause()
+    state.value = clamp(id === 48 ? Math.round(value * 4) / 4 : value, 0, 1)
+    if (origin) {
+      state.origin = origin
+      seek(0.07)
+    }
+    if (id === 39) seek(0.575)
+    select('.mx-trace svg').outerHTML = plot(id, hit, config, state)
+    dirty = true
+  }
+  if (config) {
+    get('probe').oninput = (e) => changeProbe(+e.target.value / 1000)
+    for (const b of panel.querySelectorAll('[data-dot]')) b.onclick = () => changeProbe(+b.dataset.dot / 4)
+    get('guide').onclick = () => {
+      if (replay) return pause()
+      pause()
+      seek(replayRange[0])
+      focus(config.cue[0])
+      playing = replay = true
+      status()
+    }
+  }
   for (const [z, q] of atoms) get('atom' + z).onclick = () => show('atom', { z, q })
   for (const [i, row] of rows.entries())
     get('m' + i).onclick = () => {
@@ -399,13 +472,13 @@ export function linkedScene(env) {
     seek(+clock.value / 10000)
   }
   const setLow = () => {
-    if (!fire) return
+    if (!dim) return
     label('low', r.low)
     deck.classList.toggle('mx-dim', r.low)
     if (id === 12) model.setND(r.low ? 0.245 : 0)
     dirty = true
   }
-  if (fire)
+  if (dim)
     get('low').onclick = () => {
       r.low = !r.low
       setLow()
@@ -427,8 +500,11 @@ export function linkedScene(env) {
       dirty = true
     }
   }
-  ref = evidence({ id, tr, deck, panel, icon, hit, pause, follow: seek })
-  get('real').addEventListener('click', () => {
+  ref =
+    config && !config.film
+      ? { manual() {}, stop() {}, dispose() {}, frame() {} }
+      : evidence({ id, tr, deck, panel, icon, hit, pause, follow: seek })
+  get('real')?.addEventListener('click', () => {
     if (deck.classList.contains('mx-collapsed')) get('wide').click()
   })
   let filmOn = false
@@ -473,6 +549,16 @@ export function linkedScene(env) {
       label('natural', state.film == null && state.angle === 36)
       model.setFilmProbe(state.film !== null || state.angle !== 36 ? delay : -1)
     }
+    if (config) {
+      model.configureLab(state)
+      panel.dataset.value = state.value
+      get('probe').value = Math.round(state.value * 1000)
+      get('setting').textContent = config.unit(state.value)
+      get('probe').setAttribute('aria-valuetext', get('setting').textContent)
+      get('metric').textContent = config.read(t, state.value, state.origin)
+      for (const b of panel.querySelectorAll('[data-dot]'))
+        b.setAttribute('aria-pressed', String(+b.dataset.dot === Math.round(4 * state.value)))
+    }
     ref.manual(t)
   }
   return {
@@ -493,12 +579,22 @@ export function linkedScene(env) {
         previous = state.t
       }
       draw(dirty)
-      api.draw(state.t, w, h, { dt, low: r.low, focus: state.focus, hit })
+      probe?.draw()
+      api.draw(state.t, w, h, {
+        dt,
+        low: r.low,
+        focus: state.focus,
+        hit,
+        value: state.value,
+        origin: state.origin,
+      })
       dirty = false
     },
     dispose() {
       document.removeEventListener('visibilitychange', onHidden)
       state.pose = v.capturePose()
+      probe?.dispose()
+      delete panel.dataset.value
       ref.dispose()
       deck.classList.remove('mx-dim', 'mx-collapsed')
       delete panel.dataset.phase

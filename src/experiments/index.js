@@ -92,5 +92,16 @@ export function experiment(z) {
     }[z] ?? 0.96
   const scale = { 23: 0.946, 24: 0.946, 25: 0.946, 31: 0.93, 50: 0.9, 83: 0.92 }[z]
   if (scale) object.root.scale.multiplyScalar(scale)
+  if ([1, 26, 39, 44, 48, 53, 79].includes(z)) {
+    const data = object.root.userData
+    object.labOptions = () => ({ value: data.probe, origin: data.origin?.toArray() })
+    object.configureLab = ({ value, origin }) => {
+      if (value != null) data.probe = Math.max(0, Math.min(1, value))
+      if (origin && data.origin) data.origin.fromArray(origin)
+    }
+    object.resetLab = () => {
+      delete data.probe
+    }
+  }
   return outfit(object, z, experiments[z].color)
 }

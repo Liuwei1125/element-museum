@@ -43,6 +43,33 @@ for (const locale of ['', 'zh/']) {
   for (const path of ['cloud', 'protons', 'reaction/119', 'reaction/12', 'reaction/19', 'spectra/ne'])
     assert(landing.includes('lang=' + lang + '#micro/' + path + '"'))
   check(site + 'media/hydrogen-cloud.jpg')
+  for (const z of [1, 26, 39, 44, 48, 53, 79])
+    assert(landing.includes('lang=' + lang + '#micro/reaction/' + z + '"'))
+  for (const name of [
+    'hydrogen',
+    'water',
+    'steel',
+    'iron-surface',
+    'pinning',
+    'vortices',
+    'waves',
+    'ruthenium',
+    'dots',
+    'spectra',
+    'iodine',
+    'pair',
+    'gold',
+    'dipoles',
+  ]) {
+    const p = 'press/linked151/' + lang + '/' + name + '.jpg'
+    check(p)
+    if (['hydrogen', 'pinning', 'dots'].includes(name)) {
+      const rel = 'media/linked151-' + lang + '-' + name + '.jpg'
+      assert(landing.includes(rel))
+      assert(readFileSync(p).equals(readFileSync(site + rel)))
+    }
+  }
+  check('press/linked151/' + lang + '/tour.mp4')
   const plates = readdirSync('press/atomic/' + lang).filter((x) => x.endsWith('.jpg'))
   assert.equal(plates.length, 8)
   for (const subject of [
@@ -89,6 +116,7 @@ for (const file of [
   'OPEN_SOURCE.md',
   'press/atomic/README.md',
   'press/linked/README.md',
+  'press/linked151/README.md',
   ...readdirSync('docs/atomic-world')
     .filter((x) => x.endsWith('.md'))
     .map((x) => 'docs/atomic-world/' + x),

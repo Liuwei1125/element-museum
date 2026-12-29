@@ -938,7 +938,7 @@ export function colloid() {
   return {
     root,
     seek(p) {
-      sets.forEach((f) => f(p))
+      sets.forEach((f, i) => f(i ? p * (root.userData.probe ?? 1) : p))
       root.rotation.y = 0.153 * sin(5 * p)
     },
   }

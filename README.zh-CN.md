@@ -17,7 +17,22 @@
 
 **观看提示**　宣传片和部分演示含短暂强光。短片无声，手动播放。馆内音量可调。所有操作仅供虚拟观察，请勿在现实中尝试。
 
-## 15.0 · 八组实验，宏微联动
+## 15.1 · 一条时间轴，两种尺度，15 组实验
+
+[观看 28 秒联动短片](press/linked151/zh/tour.mp4) · [七组展项图集](press/linked151/README.md) · 短片无声，含燃烧亮光。
+
+打开 **微观世界 → 实验联动**。定格一道闪光，再往回拖动时间轴，看旁边的微观模型如何随之变化。这次新增七组，从火焰前沿的扩展，一直看到纳米晶发出的光。
+
+| [H · 氢气球爆燃](docs/atomic-world/combustion151.md) | [Y · 超导磁悬浮](docs/atomic-world/pinning151.md) | [Cd · 量子点彩虹](docs/atomic-world/nanolight151.md) |
+|:---|:---|:---|
+| [![氢气球破裂与氢氧反应的微观模型](press/linked151/zh/hydrogen.jpg)](press/linked151/zh/hydrogen.jpg) | [![悬浮的磁体与超导陶瓷内部的剖面](press/linked151/zh/pinning.jpg)](press/linked151/zh/pinning.jpg) | [![五瓶硒化镉量子点和对应的发光模型](press/linked151/zh/dots.jpg)](press/linked151/zh/dots.jpg) |
+| 选择 **追踪氢到水**。闪光前数出四个氢核，闪光后在两个水分子里找到它们。 | 按住左图的磁体横拖，松手让它回位。磁体摆回来的时候，找找陶瓷里钉住磁通涡旋的缺陷。 | 选择 **比较五种尺寸**。哪瓶发出的光最红？从小到大依次点选样品，看看光子能量怎么变。 |
+
+另外四组可以剖开 **铁丝绒** 表面的氧化层，观察 **钌催化化学波** 扫过探针，追踪 **碘** 从蒸气凝华为晶体，再改变 **金溶胶** 中纳米颗粒的间距。两侧按关键事件同步，微观模型用来解释机制和核对守恒关系。[查看七组模型的科学依据与边界](docs/atomic-world/linked151.md)
+
+官网与最新下载页可能仍是较早版本。使用 15.1 源码运行 `npm run dev` 后，可直接在本机进入[氢气球爆燃](http://127.0.0.1:5482/?lang=zh#micro/reaction/1)、[超导磁悬浮](http://127.0.0.1:5482/?lang=zh#micro/reaction/39)、[量子点彩虹](http://127.0.0.1:5482/?lang=zh#micro/reaction/48)或[钌催化化学波](http://127.0.0.1:5482/?lang=zh#micro/reaction/44)。
+
+## 15.0 · 首批八组宏微联动实验
 
 白光褪去后，氧留在了哪里？打开 **微观世界 → 实验联动 → Mg**，拖动时间轴，从燃烧的镁带看到白色残灰。切换到 **氧的去向**，找出两个氧原子在氧化镁晶格中对应的位置。
 
@@ -28,7 +43,7 @@
 
 另外六组是 **铁片析铜、银树、锡晶、黄金雨、硫化锑和铋晶出液**。两侧画面按关键事件同步，粒子运动、相对尺寸和时间均为教学示意，电子收支表示净反应。[查看八组模型的依据与边界](docs/atomic-world/linked.md)
 
-这些功能随 15.0 源码和对应的离线构建提供。官网与最新下载页可能仍是较早版本。运行 `npm run dev` 后，可直接在本机进入[镁带燃烧](http://127.0.0.1:5482/?lang=zh#micro/reaction/12)或[钾遇水](http://127.0.0.1:5482/?lang=zh#micro/reaction/19)。
+运行 `npm run dev` 后，可直接在本机进入[镁带燃烧](http://127.0.0.1:5482/?lang=zh#micro/reaction/12)或[钾遇水](http://127.0.0.1:5482/?lang=zh#micro/reaction/19)。
 
 ## 14.5 · 走进微观世界
 
@@ -84,7 +99,7 @@ npm run preview
 
 打开[本地官网](http://127.0.0.1:5398/)。静态网站在 `publish/`，独立单文件在 `offline/`。详见[构建、测试与发布](CONTRIBUTING.md)。
 
-运行 `npm run test:micro` 可检查数值模型、原子与电荷守恒。构建后运行 `node tests/linked-browser.mjs`，使用 Playwright 打开离线版，检查两侧实际渲染的画面和时间轴操作。
+运行 `npm run test:micro` 可检查数值模型、原子与电荷守恒。构建后运行 `node tests/linked-browser.mjs`，使用 Playwright 打开离线版，检查两侧实际渲染的画面和时间轴操作。运行 `npm run test:browser` 可执行包含官网在内的全套浏览器测试。
 
 ## 一起完善馆藏
 

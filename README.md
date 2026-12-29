@@ -17,7 +17,22 @@
 
 **Light and sound** · The film and some demonstrations contain bright flashes. The film is silent and starts on request. The museum has sound controls. These are educational simulations for virtual observation only. Do not attempt the reactions.
 
-## 15.0 · Eight experiments at two scales
+## 15.1 · One timeline, two scales, 15 experiments
+
+[Watch the 28-second tour](press/linked151/en/tour.mp4) · [Browse the gallery](press/linked151/README.md) · Silent, with a bright flash during combustion.
+
+Open **Atomic world → Lab link**. Pause a burst of light, rewind the experiment and watch the microscopic model change alongside it. Seven new views take you from the expanding front of a flame to the glow of a nanocrystal.
+
+| [H · Hydrogen balloon](docs/atomic-world/combustion151.md) | [Y · Flux pinning](docs/atomic-world/pinning151.md) | [Cd · Quantum dots](docs/atomic-world/nanolight151.md) |
+|:---|:---|:---|
+| [![A balloon bursting beside a model of hydrogen combining with oxygen](press/linked151/en/hydrogen.jpg)](press/linked151/en/hydrogen.jpg) | [![A levitating magnet and a cutaway of the superconducting ceramic](press/linked151/en/pinning.jpg)](press/linked151/en/pinning.jpg) | [![Five vials of cadmium selenide quantum dots and a model of light emission](press/linked151/en/dots.jpg)](press/linked151/en/dots.jpg) |
+| Select **Follow H into water**. Count four hydrogen nuclei before the flash and find them in two water molecules afterwards. | Adjust **Side push**, then select **Release magnet**. As the magnet swings back, look for the defects that pin the vortices. | Select **Compare sizes**. Which vial gives off the reddest light? Check the photon energy as you move from smaller dots to larger ones. |
+
+The other four additions let you inspect the oxide layer on **steel wool**, follow a **chemical wave** past a probe, track **iodine** from vapour to crystal and change the spacing of **gold nanoparticles**. The two views share key events. The models illustrate mechanisms and conservation laws at different scales. [Scientific sources and model limits](docs/atomic-world/linked151.md)
+
+The public site and latest download may show an earlier release. Run `npm run dev` with the 15.1 source to try [hydrogen](http://127.0.0.1:5482/?lang=en#micro/reaction/1), [flux pinning](http://127.0.0.1:5482/?lang=en#micro/reaction/39), [quantum dots](http://127.0.0.1:5482/?lang=en#micro/reaction/48) or [chemical waves](http://127.0.0.1:5482/?lang=en#micro/reaction/44) locally.
+
+## 15.0 · The first eight linked experiments
 
 When the glare fades, where has the oxygen gone? Open **Atomic world → Lab link → Mg**. Drag the timeline from the burning ribbon to the white residue. Switch to **Oxygen** and follow two oxygen atoms into the magnesium oxide lattice.
 
@@ -28,7 +43,7 @@ When the glare fades, where has the oxygen gone? Open **Atomic world → Lab lin
 
 The other six linked views cover **copper on iron, the silver tree, tin crystals, golden rain, antimony sulfide and bismuth terraces**. The views share events on the timeline. Particle motion, relative scale and timing are illustrative. The electron counts describe the net reaction. [Read the model notes](docs/atomic-world/linked.md)
 
-These views are in the 15.0 source and its offline build. The public site and latest download may show an earlier release. After `npm run dev`, open [magnesium](http://127.0.0.1:5482/?lang=en#micro/reaction/12) or [potassium](http://127.0.0.1:5482/?lang=en#micro/reaction/19) locally.
+After `npm run dev`, open [magnesium](http://127.0.0.1:5482/?lang=en#micro/reaction/12) or [potassium](http://127.0.0.1:5482/?lang=en#micro/reaction/19) locally.
 
 ## 14.5 · Atomic world
 
@@ -84,7 +99,7 @@ npm run preview
 
 Visit [the local homepage](http://127.0.0.1:5398/). Serve `publish/` as a static site. The self-contained file lands in `offline/`. [Build, test and release guide](CONTRIBUTING.md)
 
-Run `npm run test:micro` for the numerical checks, including atom and charge balance. After building, `node tests/linked-browser.mjs` checks the paired views in the offline file with Playwright. It inspects both rendered canvases and exercises the timeline.
+Run `npm run test:micro` for the numerical checks, including atom and charge balance. After building, `node tests/linked-browser.mjs` checks the paired views in the offline file with Playwright. It inspects both rendered canvases and exercises the timeline. Use `npm run test:browser` for the full browser suite, including the homepage.
 
 ## Help curate the next exhibit
 

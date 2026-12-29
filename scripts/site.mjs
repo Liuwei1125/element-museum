@@ -68,6 +68,60 @@ function home(ch) {
   const first = pictures[0]
   const card = (l, i) =>
     `<a class="card ${l[1]}" href="${p + expLink(l, ch)}"><div class="crop"><img src="${p}media/${l[1]}.webp" width="1160" height="924" loading="lazy" alt=""><span class="index">${l[0].split('/')[0]}</span><span class="go">${arrow}</span></div><h3>${t(l[2], l[3])}</h3><p>${t(l[4], l[5])}</p></a>`
+  const linked = [
+    [
+      1,
+      'H',
+      'hydrogen',
+      t('Hydrogen balloon', '氢气球爆燃'),
+      t(
+        'Rewind the flash. Where do the four marked hydrogen nuclei end up?',
+        '倒回闪光前，追踪四个标记的氢核。它们最后去了哪里？',
+      ),
+    ],
+    [
+      39,
+      'Y',
+      'pinning',
+      t('Flux pinning', '超导磁悬浮'),
+      t(
+        'Nudge the magnet. What holds the vortices in place inside the ceramic?',
+        '轻推磁体。陶瓷内部，是什么限制了磁通涡旋的移动？',
+      ),
+    ],
+    [
+      48,
+      'Cd',
+      'dots',
+      t('Quantum dots', '量子点彩虹'),
+      t(
+        'Five vials, one material. Which dot size gives the reddest glow?',
+        '五瓶样品，同一种材料。哪种尺寸的量子点发出的光最红？',
+      ),
+    ],
+  ]
+    .map(([z, symbol, name, label, question]) => {
+      const source = `press/linked151/${lang}/${name}.jpg`
+      const dest = `media/linked151-${lang}-${name}.jpg`
+      const hasImage = existsSync(source)
+      if (hasImage) copy(source, join(out, dest), constants.COPYFILE_FICLONE)
+      const visual = hasImage
+        ? `<img src="${p + dest}" width="1920" height="1128" loading="lazy" decoding="async" alt="">`
+        : `<span class="tile"><small>${z}</small><strong>${symbol}</strong></span>`
+      return `<a class="linked-stop" href="${entry}#micro/reaction/${z}"><span class="linked-view" aria-hidden="true">${visual}</span>
+<span class="linked-title"><span>${symbol}</span><b>${label}</b>${arrow}</span><small>${question}</small></a>`
+    })
+    .join('')
+  const moreLinked = [
+    [26, 'Fe', t('Burning steel wool', '铁丝绒的星火')],
+    [44, 'Ru', t('Chemical waves', '钌催化化学波')],
+    [53, 'I', t('Iodine vapour', '碘的紫色旅程')],
+    [79, 'Au', t('Colloidal gold', '金溶胶变色')],
+    [12, 'Mg', t('Burning magnesium', '镁带燃烧')],
+    [19, 'K', t('Potassium on water', '钾遇水')],
+  ]
+    .map(([z, symbol, label]) => `<a href="${entry}#micro/reaction/${z}"><span>${symbol}</span>${label}</a>`)
+    .join('')
   const web = `${meta(title, desc, here, 'social' + (ch ? '-zh' : '') + '.jpg', ch)}
 <link rel="icon" href="${p}mark.svg"><link rel="stylesheet" href="${p}style.css">
 <link rel="preload" href="${p + cover}" as="image" fetchpriority="high">
@@ -105,12 +159,10 @@ function home(ch) {
 <small>H　2p<sub>z</sub>　 /　${t('Color shows wavefunction sign', '颜色区分波函数正负')}</small></a>
 </div>
 <div class="wrap linked-lab" id="linked">
-<div><h3 class="tag">${t('8 experiments · Two scales', '八组实验 · 宏微联动')}</h3>
-<p>${t('Drag the timeline to compare a reaction with its particle model.', '拖动时间轴，对照实验现象与微观模型。')}</p></div>
-<a href="${entry}#micro/reaction/12"><span class="tile" aria-hidden="true"><small>12</small><strong>Mg</strong></span>
-<span><b>${t('Burning magnesium', '镁带燃烧')}</b><small>${t('Follow oxygen into the white ash.', '白光褪去，氧留在了哪里？')}</small></span>${arrow}</a>
-<a href="${entry}#micro/reaction/19"><span class="tile" aria-hidden="true"><small>19</small><strong>K</strong></span>
-<span><b>${t('Potassium on water', '钾遇水')}</b><small>${t('Trace the hydrogen back to water.', '从氢气分子追溯到水中的氢。')}</small></span>${arrow}</a>
+<h3 class="tag">${t('15 experiments · Two scales', '15 组实验 · 宏微联动')}</h3>
+<p>${t('Drag one timeline to watch the experiment and its microscopic model side by side.', '拖动同一条时间轴，并排看实验现象和对应的微观模型。')}</p>
+<div class="linked-primary">${linked}</div>
+<div class="linked-more">${moreLinked}</div>
 </div></section>
 <section class="feature" id="visit"><div class="wrap feature-inner"><div class="photo"><img src="${p}media/c.webp" alt="${t('Rendered brilliant-cut diamond', '三维渲染的明亮式切割钻石')}" width="1512" height="1280" loading="lazy"></div><div>
 <div class="tag">${t('The photography studio', '科学摄影室')}</div>

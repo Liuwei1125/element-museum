@@ -866,8 +866,10 @@ function micro(tab, previous, gas) {
     gas,
     phase: previous || !lab ? undefined : phase,
     pose: viewer.capturePose(),
-    returnToLab(id, time, pose) {
+    labOptions: lab ? viewer.model.labOptions?.() : undefined,
+    returnToLab(id, time, pose, options) {
       if (!lab || activeDemo !== id) select(id, false, true)
+      if (options) viewer.model.configureLab?.(options)
       player.seekPhase(time)
       if (pose) viewer.restorePose({ ...pose, nd: viewer.model.nd ?? 0 })
     },

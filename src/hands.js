@@ -122,6 +122,7 @@ export function hands(v, fx, icon, commit, preview) {
     marker.className = 'hotspots ' + method
     marker.style.setProperty('--turn', '0deg')
     m.reset?.()
+    v.model.resetLab?.()
     if (hand.space.userData.aim) hand.space.userData.aim.set(0, 0, 0)
     if (z === 10) hand.space.userData.touched = false
     if (z === 44) hand.space.userData.origin.set(-0.39, -0.15)

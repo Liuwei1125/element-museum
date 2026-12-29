@@ -1,6 +1,8 @@
 // Condensed water falls down the outside of a cold vessel. Iodine, on the
 // other hand, colours transmitted light throughout the inside of its cell.
 import * as T from 'three'
+import { iodineState } from '../micro/plume151-model.js'
+import { pinningState } from '../micro/pinning151-model.js'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { volume, mesh, attach, v, metal, lathe, tube, seed, s, pulse, tau } from './energy.js'
 
@@ -112,7 +114,7 @@ function cloud(root, mode) {
     return (p) =>
       draft(
         p * 4.41,
-        pulse(p, 0.025, 0.454, 0.648, 0.997) * 2.13 + 0.013,
+        iodineState(p, root.userData.probe ?? 0.85).gas * 0.013 + 0.013,
         0,
         -0.004,
         0,
@@ -189,6 +191,7 @@ function magnet(root) {
    `,
       )
   }
+  mag.name = 'levitated-magnet'
   mag.scale.y = 0.741
   const shadow = new T.ShaderMaterial({
     uniforms: { height: { value: 0 } },
@@ -214,11 +217,12 @@ function magnet(root) {
   base.position.y = -0.303
 
   return (p) => {
-    const h = s(p, 0.143, 0.48)
-    const age = max(0, p - 0.287)
-    mag.position.y = 0.219 + 0.377 * h + 0.063 * sin(42 * age) * exp(-6.451 * age)
-    mag.rotation.z = 0.178 * sin(31 * age) * exp(-5.2 * age)
-    mag.rotation.x = 0.072 * h + 0.093 * sin(22 * age) * exp(-6.31 * age)
+    const { rise: h, x, y, tilt, pitch } = pinningState(p, root.userData.probe ?? 0.5)
+    mag.position.x = x
+    shade.position.x = x * 0.8
+    mag.position.y = y
+    mag.rotation.z = tilt
+    mag.rotation.x = pitch
     shadow.uniforms.height.value = h
     mist(p, 0.151 + 2.17 * pulse(p, 0.052, 0.281, 0.485, 0.933) + 0.116 * h)
   }

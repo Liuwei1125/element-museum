@@ -1,3 +1,4 @@
+import { take151 } from './film151.js'
 import traces from './recorded.json'
 import { takes, takePhase, license } from '../takes131/catalog.js'
 import k from '../takes131/k-side.mp4?url'
@@ -32,13 +33,16 @@ function nearest(take, t) {
 }
 export function evidence({ id, tr, deck, panel, icon, hit, pause, follow }) {
   const source = media[id]
+  const cut = take151(id)
   const film =
-    source &&
-    phaseKeys(
-      takes.find((t) => t.id === source[0]),
-      hit,
-    )
-  const audio = film && id !== 82
+    cut ||
+    (source &&
+      phaseKeys(
+        takes.find((t) => t.id === source[0]),
+        hit,
+      ))
+  const independent = !!cut?.independent
+  const audio = film && (id === 12 || id === 19)
   const zone = panel.querySelector('.mx-source')
   const wrap = document.createElement('div')
   wrap.className = 'mx-media'
@@ -46,7 +50,11 @@ export function evidence({ id, tr, deck, panel, icon, hit, pause, follow }) {
   const el = document.createElement(film ? 'video' : 'img')
   const out = document.createElement('output')
   const badge = document.createElement('span')
-  badge.textContent = film ? tr('实拍', 'FILM') : tr('实物照片', 'STILL')
+  badge.textContent = independent
+    ? tr('独立实拍', 'SEPARATE FILM')
+    : film
+      ? tr('实拍', 'FILM')
+      : tr('实物照片', 'STILL')
   wrap.append(el, out, badge)
   deck.append(wrap)
   let active = false,
@@ -62,21 +70,31 @@ export function evidence({ id, tr, deck, panel, icon, hit, pause, follow }) {
       ? 'https://commons.wikimedia.org/wiki/File:Cristalizaci%C3%B3n_de_bismuto.101_-_Santiago.jpg'
       : 'https://commons.wikimedia.org/wiki/File:Orangenes_Antimonsulfid_(Sb2S3)_f%C3%A4llt_beim_Ans%C3%A4uern_der_Arsengruppe_aus.jpg'
   const author = film ? film.artist : id === 83 ? 'Fernando Losada Rodríguez' : 'Johannes Schneider'
-  const name = film
-    ? audio
-      ? tr('原速播放 · 含原声', 'Film + audio')
-      : tr('原速播放 · 无声', 'Play silent film')
-    : null
+  let requested = 0
+  const name = cut
+    ? tr('播放节选 · 无声', 'Play silent cut')
+    : film
+      ? audio
+        ? tr('原速播放 · 含原声', 'Film + audio')
+        : tr('原速播放 · 无声', 'Play silent film')
+      : null
   zone.innerHTML =
     (film ? '<button data-mx="film"></button>' : '') +
     '<p>' +
     (film
       ? tr(...film.note) +
         ' ' +
-        tr(
-          '按可见事件近似对齐。原速播放由视频驱动，模拟拖动仅显示最近一帧。',
-          'Aligned by event. Film playback drives the diagram. Scrubbing selects the closest frame.',
-        )
+        (independent
+          ? tr('录像与模型可各自拖动，时间独立。', 'Clip and model have separate clocks.')
+          : cut
+            ? tr(
+                '按可见事件近似对齐，播放节选可带动模型。',
+                'Playback drives the model by approximate visual landmarks.',
+              )
+            : tr(
+                '按可见事件近似对齐。原速播放由视频驱动，模拟拖动仅显示最近一帧。',
+                'Aligned by event. Film playback drives the diagram. Scrubbing selects the closest frame.',
+              ))
       : id === 83
         ? tr(
             '三张不连续的照片，只对照熔池、表面与晶阶形貌。',
@@ -93,14 +111,17 @@ export function evidence({ id, tr, deck, panel, icon, hit, pause, follow }) {
     ' ↗</a>' +
     ' · <a target="_blank" rel="noopener" href="' +
     (film?.terms || license) +
-    '">CC BY-SA 4.0</a>'
+    '">' +
+    (film?.licence || 'CC BY-SA 4.0') +
+    '</a>'
   const play = zone.querySelector('[data-mx=film]')
   let mark = () => {}
   if (film) {
     const line = document.createElement('div')
     line.className = 'mx-offset'
     const frames =
-      id === 19
+      cut?.frames ||
+      (id === 19
         ? [
             [21, '初闪', 'Flare'],
             [177, '声峰', 'Audio peak'],
@@ -113,10 +134,16 @@ export function evidence({ id, tr, deck, panel, icon, hit, pause, follow }) {
           : [
               [117, '翻转', 'Turning'],
               [230, '闪点', 'Glint'],
-            ]
+            ])
+    const cursor = () => (independent ? requested : nearest(film, now))
     const jump = (i) => {
       pause()
-      const t = takePhase(film, Math.max(0, Math.min(film.count - 1, i)))
+      requested = Math.max(0, Math.min(film.count - 1, i))
+      if (independent) {
+        manual(now)
+        return
+      }
+      const t = takePhase(film, requested)
       follow(t)
       manual(t)
     }
@@ -128,10 +155,33 @@ export function evidence({ id, tr, deck, panel, icon, hit, pause, follow }) {
       b.onclick = action
       line.append(b)
     }
-    step('prevFrame', '−1', tr('上一帧', 'Previous frame'), () => jump(nearest(film, now) - 1))
+    step('prevFrame', '−1', tr('上一帧', 'Previous frame'), () => jump(cursor() - 1))
     for (const [i, cn, en] of frames) step('frame' + i, tr(cn, en), tr(cn, en), () => jump(i))
-    step('nextFrame', '+1', tr('下一帧', 'Next frame'), () => jump(nearest(film, now) + 1))
+    step('nextFrame', '+1', tr('下一帧', 'Next frame'), () => jump(cursor() + 1))
     play.after(line)
+    if (independent) {
+      const slider = document.createElement('input')
+      slider.type = 'range'
+      slider.min = 0
+      slider.max = film.count - 1
+      slider.step = 1
+      slider.value = 0
+      slider.dataset.mx = 'clipTime'
+      slider.setAttribute('aria-label', tr('独立录像帧', 'Separate film frame'))
+      slider.style.cssText =
+        'position:absolute;bottom:22px;width:88%;left:6%;height:21px;margin:0;accent-color:#ffcf8a;cursor:ew-resize'
+      badge.style.letterSpacing = '.06em'
+      badge.style.top = '6px'
+      out.style.bottom = '4px'
+      el.style.top = '23px'
+      el.style.height = 'calc(100% - 69px)'
+      slider.oninput = () => jump(+slider.value)
+      wrap.append(slider)
+      mark = (i) => {
+        slider.value = i
+        slider.setAttribute('aria-valuetext', i + 1 + ' / ' + film.count)
+      }
+    }
     if (traces[id]) {
       const { pixels, peakTenths } = traces[id]
       const max = Math.max(...pixels),
@@ -211,9 +261,9 @@ export function evidence({ id, tr, deck, panel, icon, hit, pause, follow }) {
       out.textContent = tr('独立照片 ', 'Still ') + (next + 1) + ' / ' + photos[id].length
       return
     }
-    const i = nearest(film, t)
+    const i = independent ? requested : nearest(film, t)
     mark(i)
-    const outside = t < film.keys[0][1] || t > film.keys.at(-1)[1]
+    const outside = !independent && (t < film.keys[0][1] || t > film.keys.at(-1)[1])
     if (i !== index && el.readyState >= 1 && !el.seeking) {
       index = i
       el.currentTime = (i + 0.45) / film.fps
@@ -226,11 +276,14 @@ export function evidence({ id, tr, deck, panel, icon, hit, pause, follow }) {
     const i = Math.min(film.count - 1, Math.floor(el.currentTime * film.fps))
     if (i !== index) {
       index = i
-      now = takePhase(film, i)
-      follow(now)
+      if (independent) requested = i
+      else {
+        now = takePhase(film, i)
+        follow(now)
+      }
     }
     mark(i)
-    out.textContent = i + 1 + ' / ' + film.count + '  ·  1×'
+    out.textContent = i + 1 + ' / ' + film.count + (cut ? tr(' · 节选', ' · Cut') : '  ·  1×')
   }
   el.onerror = () => {
     failed = true
@@ -283,7 +336,7 @@ export function evidence({ id, tr, deck, panel, icon, hit, pause, follow }) {
     for (const e of deck.querySelectorAll('.mw-photo,.mx-lens,.mw-legend')) e.inert = active
     if (active) {
       if (film && !loaded) {
-        el.src = source[1]
+        el.src = cut?.src || source[1]
         loaded = true
       }
       manual(now)
@@ -294,6 +347,7 @@ export function evidence({ id, tr, deck, panel, icon, hit, pause, follow }) {
     stop,
     manual,
     frame,
+    independent,
     get active() {
       return active
     },

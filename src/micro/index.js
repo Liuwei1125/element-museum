@@ -5,7 +5,7 @@ import { spectra } from './spectra.js'
 import { protons } from './protons.js'
 import { cloud } from './cloud.js'
 import { atom } from './atom.js'
-import { choices, linked } from './moments.js'
+import { choices, linked, extended } from './moments.js'
 import { linkedScene } from './linked.js'
 import { reaction } from './reaction.js'
 import { makeBench } from './bench.js'
@@ -33,6 +33,7 @@ export function openWorld({
   depth,
   returnToLab,
   throwPose,
+  labOptions,
   gas,
 }) {
   if (document.getElementById('micro-world')) return
@@ -69,8 +70,9 @@ export function openWorld({
       sourceId: demo,
       sourcePhase: phase,
       sourcePose: pose,
-      phase: relevantLab && !linked.includes(demo) ? phase : undefined,
-      pose: relevantLab && !linked.includes(demo) ? pose : undefined,
+      labOptions,
+      phase: relevantLab && !linked.includes(demo) && !extended.includes(demo) ? phase : undefined,
+      pose: relevantLab && !linked.includes(demo) && !extended.includes(demo) ? pose : undefined,
       depth,
     },
     atom: { z: demo === 119 ? 29 : z, ...(demo === 98 ? { mass: 252 } : {}) },
@@ -210,7 +212,8 @@ export function openWorld({
     // A link to a specific atom starts a fresh inspection. A tab switch keeps the prior selection.
     if (key === 'atom' && patch?.z) memo.atom = { turn: memo.atom.turn }
     Object.assign((memo[key] ??= {}), patch)
-    const link = key === 'reaction' && linked.includes(memo.reaction.id)
+    const link =
+      key === 'reaction' && (linked.includes(memo.reaction.id) || extended.includes(memo.reaction.id))
     win.dataset.screen = key
     win.classList.toggle('mx-linked', link)
     win.classList.toggle('mx-lab', key === 'reaction')
