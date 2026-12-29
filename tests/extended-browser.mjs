@@ -1,6 +1,6 @@
 // Run against the standalone museum by default. Set MW_URL to a local development server for iteration.
 import assert from 'node:assert/strict'
-import { launchMuseumBrowser, museumUrl } from './micro-harness.mjs'
+import { launchMuseumBrowser, museumUrl, playAndPauseFilm } from './micro-harness.mjs'
 import { extended, symbols, titles } from '../src/micro/moments.js'
 import { exhibits } from '../src/micro/exhibits151.js'
 
@@ -120,15 +120,22 @@ try {
       await frame(17)
     }
     const time = await mx('time').inputValue()
+    const video = at('.mx-media video')
+    const [paused] = await playAndPauseFilm(page, video, mx('film'))
+    assert.equal(paused, false)
+    assert.ok(await video.evaluate((v) => v.paused && v.muted))
+    // Observe the resumed clip and, for linked films, the next model frame.
+    // Close is unconditional even if the clip has already run to completion.
     await mx('film').click()
     await page.waitForFunction(
-      (t) => document.querySelector('.mx-media video').currentTime > t,
-      independent ? 4.1 : 0.94,
+      ({ threshold, independent, time }) =>
+        document.querySelector('.mx-media video').currentTime > threshold &&
+        (independent || document.querySelector('[data-mx="time"]').value !== time),
+      { threshold: independent ? 4.1 : 0.94, independent, time },
     )
-    await mx('film').click()
-    assert.equal((await mx('time').inputValue()) === time, independent)
-    assert.ok(await at('.mx-media video').evaluate((v) => v.paused && v.muted))
     await mx('real').click()
+    assert.equal((await mx('time').inputValue()) === time, independent)
+    assert.ok(await video.evaluate((v) => v.paused && v.muted))
     assert.ok(await at('.mx-media').isHidden())
   }
 

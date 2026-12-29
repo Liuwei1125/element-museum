@@ -23,3 +23,26 @@ export const launchMuseumBrowser = () =>
       process.platform === 'darwin' ? '--disable-crashpad-for-testing' : '--use-angle=swiftshader',
     ],
   })
+
+// Some landmarks have <2 seconds left. A software WebGL frame and a
+// Playwright round trip can outlast the clip, turning Pause into Replay.
+// Sample playback and operate the real Pause control on the playing event.
+export async function playAndPauseFilm(page, video, button) {
+  const sample = await video.evaluateHandle((v) => {
+    const result = {}
+    v.addEventListener(
+      'playing',
+      () => {
+        result.state = [v.paused, v.muted, v.playbackRate]
+        document.querySelector('[data-mx="film"]').click()
+      },
+      { once: true },
+    )
+    return result
+  })
+  await button.click()
+  await page.waitForFunction((result) => !!result.state, sample)
+  const state = await sample.evaluate((result) => result.state)
+  await sample.dispose()
+  return state
+}
