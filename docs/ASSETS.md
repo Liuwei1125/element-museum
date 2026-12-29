@@ -6,6 +6,14 @@
 
 The [MIT licence](../LICENSE) covers original project code. The media and data have separate terms. Find an asset by its source path in the manifest, then keep its author credit, source links, licence and description of edits with your copy. Adaptations of ShareAlike works retain the stated licence. A file tagged `Project material` is a museum render or a generated effect. This provenance tag does not grant additional reuse rights.
 
+## 15.3 晶体生长与相变 / Crystal growth and phase change
+
+[物性与晶体结构来源](atomic-world/linked153.md) · [双语图版和短片](../press/linked153/README.md)
+
+新增宣传图版和短片均为模拟画面。展项复用原清单中 Deni Ingilizovski 的 [液氮玫瑰](https://commons.wikimedia.org/wiki/File:57._%D0%A0%D1%83%D0%B6%D0%B0_%D0%B2%D0%BE_%D1%82%D0%B5%D1%87%D0%B5%D0%BD_%D0%B0%D0%B7%D0%BE%D1%82.ogg) 无声剪辑 `src/witness/7.mp4`，沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。片段单独播放，没有混入宣传短片。冰、硅与镓的形貌和粒子运动由程序生成。
+
+The separate rose clip reuses the museum's silent cut of Deni Ingilizovski's footage under CC BY-SA 4.0. The new press material contains the simulated scenes only.
+
 ## 15.2 光谱与屏幕颜色 / Emission and colour
 
 [原子线来源](atomic-world/atlas152.md) · [分子带归属](atomic-world/bands152.md) · [光谱实验](atomic-world/linked152.md)

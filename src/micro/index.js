@@ -5,7 +5,8 @@ import { spectra } from './spectra.js'
 import { protons } from './protons.js'
 import { cloud } from './cloud.js'
 import { atom } from './atom.js'
-import { choices, linked, extended, lightLabs } from './moments.js'
+import { choices, linked, extended, lightLabs, crystals } from './moments.js'
+import { crystal153 } from './crystal153.js'
 import { linkedScene } from './linked.js'
 import { reaction } from './reaction.js'
 import { makeBench } from './bench.js'
@@ -72,11 +73,19 @@ export function openWorld({
       sourcePose: pose,
       labOptions,
       phase:
-        relevantLab && !linked.includes(demo) && !extended.includes(demo) && !lightLabs[demo]
+        relevantLab &&
+        !linked.includes(demo) &&
+        !extended.includes(demo) &&
+        !lightLabs[demo] &&
+        !crystals.includes(demo)
           ? phase
           : undefined,
       pose:
-        relevantLab && !linked.includes(demo) && !extended.includes(demo) && !lightLabs[demo]
+        relevantLab &&
+        !linked.includes(demo) &&
+        !extended.includes(demo) &&
+        !lightLabs[demo] &&
+        !crystals.includes(demo)
           ? pose
           : undefined,
       depth,
@@ -220,10 +229,12 @@ export function openWorld({
     Object.assign((memo[key] ??= {}), patch)
     const link =
       key === 'reaction' && (linked.includes(memo.reaction.id) || extended.includes(memo.reaction.id))
+    const phaseLab = key === 'reaction' && crystals.includes(memo.reaction.id)
+    win.classList.toggle('mc153', phaseLab)
     const lightKey = key === 'reaction' ? lightLabs[memo.reaction.id] : null
     win.classList.toggle('ml152', !!lightKey || key === 'spectra')
     win.dataset.screen = key
-    win.classList.toggle('mx-linked', link)
+    win.classList.toggle('mx-linked', link || phaseLab)
     win.classList.toggle('mx-lab', key === 'reaction')
     const split = key === 'reaction' || key === 'spectra'
     deck.hidden = lower.hidden = !split
@@ -243,7 +254,7 @@ export function openWorld({
     width = height = 0
     size()
     try {
-      const factory = lightKey ? spectra : link ? linkedScene : chapters[key][0]
+      const factory = phaseLab ? crystal153 : lightKey ? spectra : link ? linkedScene : chapters[key][0]
       slot = factory({
         stage,
         panel,

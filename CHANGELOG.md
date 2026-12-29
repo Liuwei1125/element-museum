@@ -1,5 +1,12 @@
 # Museum history · 版本记录
 
+## 15.3.0 · Crystal growth and phase change / 一颗晶种带来的变化
+
+- Three new lab links bring the collection to 27. 新增直拉硅、镓匙和液氮玫瑰。独立纯水对照演示过冷、成核与回温。
+- Place one or three seeds. Compare temperature and solid fraction during the latent heat plateau. 从无晶种的过冷状态放入晶种，调节热浴并观察潜热。
+- Pick a particle, hold the thermal state or inspect a tetrahedron, a gallium pair or a puckered ice ring. 追踪粒子，定温回看振动与近邻交换，比较三种晶体结构。
+- [Methods / 科学说明](docs/atomic-world/linked153.md) · [28 plates and two films / 图版和短片](press/linked153/README.md)
+
 ## 15.2.0 · Emission spectroscopy / 从一次碰撞到元素的光
 
 - Compare 12 sources and follow nine new theatre links. 24 组实验可在宏观与微观之间往返。放电球支持拖动，氦、铷、铯可直接点选仪器谱线。

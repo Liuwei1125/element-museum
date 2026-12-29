@@ -115,5 +115,15 @@ export function experiment(z) {
       light = undefined
     }
   }
+  if ([7, 14, 31].includes(z)) {
+    let thermal
+    object.labOptions = () => ({ thermal })
+    object.configureLab = (options) => {
+      thermal = options.thermal
+    }
+    object.resetLab = () => {
+      thermal = undefined
+    }
+  }
   return outfit(object, z, experiments[z].color)
 }

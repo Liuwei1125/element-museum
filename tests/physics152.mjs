@@ -17,7 +17,7 @@ import {
 } from '../src/micro/emission152.js'
 import { lightPhase } from '../src/micro/radiance152-model.js'
 import { choices } from '../src/micro/moments.js'
-assert.equal(new Set(choices).size, 24)
+assert.equal(new Set(choices).size, choices.length)
 assert.equal(keys.length, 12)
 const near = (a, b, tol = 1e-11) => assert.ok(Math.abs(a - b) < tol, a + ' != ' + b)
 for (const key of keys) {

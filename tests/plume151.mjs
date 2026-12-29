@@ -15,7 +15,7 @@ import {
   iodineState,
 } from '../src/micro/plume151-model.js'
 
-assert.equal(new Set(choices).size, 24)
+assert.equal(new Set(choices).size, choices.length)
 assert.deepEqual(Object.keys(exhibits).map(Number), extended)
 const inRange = (x) => assert.ok(x >= 0 && x <= 1, x + ' outside unit interval')
 for (const [key, c] of Object.entries(exhibits)) {

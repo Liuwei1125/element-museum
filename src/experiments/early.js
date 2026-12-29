@@ -1652,73 +1652,199 @@ function jump(k) {
 }
 
 function silicon(k) {
-  const { root: g, glow, silver, gold, black, dark, finish } = k
-  const crucible = lathe(g, black, [
-    [0, -1.142],
-    [0.59, -1.142],
-    [0.731, -1.07],
-    [0.881, -0.429],
-    [0.873, -0.334],
-    [0.778, -0.321],
-    [0.717, -0.667],
-    [0, -0.667],
+  const { root: g, glow, silver, dark, black, finish } = k
+  // Cutaway of the puller without the outer furnace. The graphite support
+  // encloses a lighter silica liner. A polished lip catches the hot surface.
+  lathe(g, black, [
+    [0, -1.099],
+    [0.536, -1.099],
+    [0.706, -1.033],
+    [0.817, -0.82],
+    [0.87, -0.496],
+    [0.886, -0.422],
+    [0.877, -0.361],
+    [0.801, -0.349],
+    [0.705, -0.685],
+    [0, -0.685],
   ])
-  for (const y of [-0.372, -0.403, -0.469, -0.537, -0.604, -0.678])
-    hoop(g, silver, 0.882 - (y < -0.43 ? (-y - 0.43) * 0.244 : 0), 0.009, 0, y)
+  const liner = metal(0xb99882, 0.316, 0.37, { emissive: 0xde6623, emissiveIntensity: 0.6 })
+  lathe(g, liner, [
+    [0.852, -0.391],
+    [0.823, -0.319],
+    [0.808, -0.308],
+    [0.788, -0.308],
+    [0.766, -0.323],
+    [0.723, -0.537],
+    [0.751, -0.631],
+  ])
+  hoop(g, silver, 0.882, 0.009, 0, -0.406)
+  hoop(g, dark, 0.868, 0.014, 0, -0.473)
+  hoop(g, silver, 0.718, 0.011, 0, -1.014)
+  hoop(g, dark, 0.596, 0.048, 0, -1.088)
+  cyl(g, black, 0.605, 0.083, 0, -1.118)
+  hoop(g, silver, 0.604, 0.007, 0, -1.137)
+  const ribs = metal(0x88716a, 0.298, 0.87, { emissive: 0x812705, emissiveIntensity: 0.19 })
+  for (let i = 0; i < 5; i++) {
+    const r = 0.88 - i * 0.0114
+    hoop(g, ribs, r, 0.026, 0, -0.526 - i * 0.064)
+    hoop(g, lamp(0xff5721, 0.41), r - 0.003, 0.0047, 0, -0.558 - i * 0.064)
+  }
+  for (let i = 0; i < 12; i++) {
+    const a = ((i + 0.5) * tau) / 12
+    const support = group(g, 0.765 * sin(a), -0.936, 0.765 * cos(a))
+    support.rotation.y = a
+    support.rotation.order = 'YXZ'
+    support.rotation.x = 0.45
+    block(support, dark, 0.092, 0.166, 0.034)
+    cyl(support, ribs, 0.025, 0.024, 0, 0, 0.016, 0.025, 6).rotation.x = PI / 2
+  }
+  // The surface is one shared radial mesh with a moving contact line.
+  // A narrow reflective band rides on the curved meniscus. The radiance
+  // shown here is an exposure choice and carries no temperature scale.
   const melt = shader(
-    `vec4 paint(vec3 n,vec3 v,float rim){
-  float r=length(P.xz),t=p*9.;
-  float swirl=r*3.-t*.55;
-  vec2 w=mat2(cos(swirl),sin(swirl),-sin(swirl),cos(swirl))*P.xz;
-  float grain=fbm(vec3(w*6.,t*.21));
-  float corrugation=.5+.5*cos(r*43.-t*1.1+21.*grain);
-  float front=.313*(.127+.883*smoothstep(.056,.445,p));
-  float hot=exp(-43.*abs(r-front));
-  float cool=smoothstep(.654,.789,r);
-  vec3 temp=vec3(1.,.109,.009)+vec3(.1,.58,.277)*(.224*corrugation+.435*grain+1.39*hot);
-  return vec4(temp*(1.-.741*cool),1.);
- }`,
-    {},
+    `uniform float front;
+  vec4 paint(vec3 n,vec3 v,float rim){
+    float r=length(P.xz),t=p*8.;
+    float phi=r*3.28-t*.37;
+    vec2 w=mat2(cos(phi),sin(phi),-sin(phi),cos(phi))*P.xz;
+    float grain=fbm(vec3(w*4.3+fbm(vec3(w*2.,t*.31)),t*.22));
+    float cells=fbm(vec3(w*17.+1.37*grain,t*.45));
+    float wave=sin(r*57.-t*2.1+19.*grain+cells*2.);
+    float d=r-front;
+    vec3 R=reflect(-v,normalize(n+vec3(cells-.5,0.,.25*wave)*.15));
+    float glint=pow(max(0.,1.-abs(R.x+.3*R.z)),17.);
+    float band=exp(-1200.*(d-.028)*(d-.028));
+    float hot=exp(-118.*abs(d-.018))+.42*exp(-131.*abs(d-.074));
+    float contact=smoothstep(.59,.79,r);
+    float baffle=.5+.5*sin(8.*atan(R.z,R.x)+.43*wave);
+    float seam=.19+.68*smoothstep(.286,.77,grain+.16*wave)+.32*cells;
+    vec3 temp=vec3(1.16,.203,.012)*seam+vec3(.37,.39,.102)*(.21*wave+.4*grain+.33*cells+.17*glint);
+    temp*=.62+.36*baffle;
+    temp+=vec3(1.3,.68,.21)*(hot+band)*(1.+.51*glint);
+    temp=mix(temp,vec3(.92,.12,.009),.6*contact);
+    temp+=vec3(1.,.62,.19)*(.48*glint+.7*exp(-85.*abs(r-.752))+.16*rim);
+    return vec4(max(vec3(.004),temp),1.);
+  }`,
+    { front: 0.047 },
     false,
     false,
   )
-  cyl(g, melt, 0.789, 0.146, 0, -0.441)
-  const halo = glow(g, 0xff4207, 2.724, 0, -0.325, 0.16, 0.93, 1.25)
-  const body = group(g)
-  const profile = [
-    [0, -0.005],
-    [0.312, -0.005],
-    [0.314, 0.787],
-    [0.302, 0.853],
-    [0.132, 0.996],
-    [0.05, 1.01],
-    [0.05, 1.142],
-    [0, 1.142],
+  const meltProfile = [
+    0, 0.004, 0.009, 0.014, 0.021, 0.029, 0.038, 0.05, 0.065, 0.088, 0.115, 0.15, 0.21, 0.31, 0.49, 0.75, 1,
   ]
-  const boule = lathe(body, metal(0x695f5c, 0.188, 0.972), profile)
-  cyl(body, silver, 0.078, 0.191, 0, 1.161)
-  cyl(body, dark, 0.052, 0.16, 0, 1.306)
-  const meniscus = hoop(g, lamp(0xffb03e), 0.313, 0.018, 0, -0.357)
-  for (let j = 0; j < 118; j++)
-    hoop(
-      body,
-      metal(j % 5 === 1 ? 0x8d827c : 0x554f4d, 0.199, 0.938),
-      0.314,
-      0.001 + (j % 3) * 0.0007,
-      0,
-      0.048 + 0.00631 * j,
-    )
-  const light = put(g, new T.PointLight(0xff7917, 0.417, 1.8), 0, -0.283, 0.423)
-  g.rotation.set(0.249, -0.108, 0)
+  const lake = lathe(
+    g,
+    melt,
+    meltProfile.map((q) => [0.052 + q * 0.73, -0.376]),
+  )
+  const ripple = lake.geometry.attributes.position
+  const halo = glow(g, 0xff6113, 2.98, 0, -0.306, 0.15, 0.42, 1.47)
+  const rim = hoop(g, lamp(0xffde96, 0.91), 1, 0.012, 0, -0.292)
+  const ring = hoop(g, lamp(0xff9419, 0.54), 1, 0.017, 0, -0.369)
+  const light = put(g, new T.PointLight(0xff8720, 0.58, 2.17), 0, -0.219, 0.447)
+  // Build the revolving body in material coordinates measured downward from
+  // the shoulder. Existing material rises without being stretched radially.
+  const body = group(g)
+  const height = (p) => 0.014 + 0.99 * p
+  const radius = (d) => 0.045 + 0.287 * s(d, 0.042, 0.318)
+  const skin = shader(
+    `uniform float height;uniform sampler2D labMap;
+  vec4 paint(vec3 n,vec3 v,float rim){
+    float d=-P.y,h=height-d;
+    float a=atan(P.z,P.x);
+    float f=noise(P*vec3(3.,52.,3.));
+    float l=d*383.+.49*sin(4.*a)+2.83*f;
+    float micro=sin(l)*.56+sin(l*1.69)*.17+sin(l*.54)*.27;
+    float atten=exp(-.32*fwidth(l));
+    float texture0=atten*micro+.28*f;
+    vec3 R=reflect(-v,normalize(n+vec3(0.,.079*texture0,.014*f)));
+    vec2 uv=vec2(atan(R.z,R.x)/6.283185+.75,asin(clamp(R.y,-1.,1.))/3.14159+.5);
+    vec3 env=textureLod(labMap,uv,1.32).rgb;
+    env=env/(.8+env);
+    float strip=exp(-17.*abs(R.x-.54*R.z+.137));
+    float narrow=exp(-56.*abs(R.x+.53*R.z+.345));
+    float ridge=pow(max(0.,cos(4.*a)),190.)*smoothstep(.079,.26,d);
+    float front=exp(-8.53*max(h,0.));
+    float pool=pow(max(0.,-R.y),3.);
+    vec3 cold=vec3(.012,.019,.04)+env*vec3(.568,.697,.925)*(.55+.19*texture0);
+    cold+=vec3(.67,.78,1.)*(.68*strip+.71*narrow+.073*texture0+.132*rim+.14*ridge);
+    cold*=.63+.37*pow(abs(R.x),1.2);
+    cold*=.46+.56*smoothstep(.025,.306,h);
+    vec3 hot=vec3(1.,.172,.018)*front*(1.42+.3*texture0+.21*f);
+    hot+=vec3(1.,.51,.14)*(pow(front,4.)*(.87+.22*f)+.62*pool);
+    return vec4(max(vec3(.003),cold+hot),1.);
+  }`,
+    { height: 0.014, labMap: null },
+    false,
+    false,
+  )
+  const layers = 64
+  const rod = lathe(
+    body,
+    skin,
+    Array.from({ length: layers + 1 }, (_, i) => [0.045, i / layers - 1]),
+  )
+  const section = rod.geometry.attributes.position
+  const neck = cyl(
+    body,
+    metal(0x9da1a1, 0.19, 0.88, { emissive: 0xd34b07, emissiveIntensity: 0.13 }),
+    0.045,
+    0.213,
+    0,
+    0.106,
+  )
+  const grip = metal(0x97a1b0, 0.245, 0.92)
+  cyl(body, dark, 0.073, 0.096, 0, 0.211, 0.0, 0.102)
+  cyl(body, grip, 0.104, 0.116, 0, 0.299)
+  cyl(body, black, 0.077, 0.046, 0, 0.374)
+  cyl(body, grip, 0.039, 0.128, 0, 0.466)
+  for (let j = 0; j < 3; j++) hoop(body, dark, 0.105, 0.005, 0, 0.262 + j * 0.032)
+  for (let j = 0; j < 6; j++) {
+    const a = (tau * j) / 6
+    const jaw = group(body, 0.058 * sin(a), 0.172, 0.058 * cos(a))
+    jaw.rotation.y = a
+    block(jaw, silver, 0.021, 0.067, 0.034, 0, 0, 0, 0.003)
+  }
+  const azimuth = Array.from({ length: 97 }, (_, j) => [sin((j * tau) / 96), cos((j * tau) / 96)])
+  rod.frustumCulled = lake.frustumCulled = false
+  g.rotation.set(0.358, -0.108, 0)
+  g.scale.setScalar(1.106)
   return finish((p) => {
-    const height = 0.291 + 0.771 * s(p, 0.017, 0.966),
-      r = 0.127 + 0.883 * s(p, 0.056, 0.445)
-    body.position.y = -0.366
-    body.scale.set(r, height, r)
-    body.rotation.y = p * 8.3
-    meniscus.scale.setScalar(r)
-    halo.material.opacity = 0.561 + 0.043 * cos(p * 47) + 0.013 * sin(p * 73)
+    const lift = height(p),
+      front = radius(lift)
+    body.position.y = -0.29 + lift
+    body.rotation.y = p * 10.8
+    neck.material.emissiveIntensity = 0.041 + 0.46 * exp(-7.1 * lift)
+    for (let j = 0; j <= 96; j++) {
+      const [x, z] = azimuth[j]
+      for (let i = 0; i <= layers; i++) {
+        const depth = lift * (1 - i / layers)
+        const r = radius(depth) * (1 + 0.004 * pow(Math.max(0, cos((4 * j * tau) / 96)), 33))
+        section.setXYZ(j * (layers + 1) + i, r * x, -depth, r * z)
+      }
+      for (let i = 0; i < meltProfile.length; i++) {
+        const q = meltProfile[i],
+          r = front + q * (0.781 - front)
+        ripple.setXYZ(
+          j * meltProfile.length + i,
+          r * x,
+          -0.376 + 0.087 * exp(-37 * (r - front)) + 0.024 * exp(-39 * (0.781 - r)),
+          r * z,
+        )
+      }
+    }
+    for (const surface of [rod, lake]) {
+      surface.geometry.attributes.position.needsUpdate = true
+      surface.geometry.computeVertexNormals()
+      surface.geometry.boundingSphere = null
+    }
+    skin.uniforms.height.value = lift
+    melt.uniforms.front.value = front
     melt.uniforms.p.value = p
+    rim.scale.setScalar(front + 0.002)
+    ring.scale.setScalar(front + 0.073)
+    halo.material.opacity = 0.274 + 0.026 * cos(p * 47) + 0.008 * sin(p * 61)
+    light.intensity = 0.561 + 0.053 * sin(17 * p)
   })
 }
 function phosphorus(k) {

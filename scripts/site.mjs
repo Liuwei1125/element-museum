@@ -69,8 +69,8 @@ function home(ch) {
   const first = pictures[0]
   const card = (l, i) =>
     `<a class="card ${l[1]}" href="${p + expLink(l, ch)}"><div class="crop"><img src="${p}media/${l[1]}.webp" width="1160" height="924" loading="lazy" alt=""><span class="index">${l[0].split('/')[0]}</span><span class="go">${arrow}</span></div><h3>${t(l[2], l[3])}</h3><p>${t(l[4], l[5])}</p></a>`
-  const stop = ([route, symbol, name, label, question], spectral = false) => {
-    const version = spectral ? 'linked152' : 'linked151'
+  const stop = ([route, symbol, name, label, question], spectral = false, crystal = false) => {
+    const version = crystal ? 'linked153' : spectral ? 'linked152' : 'linked151'
     const source = `press/${version}/${lang}/${name}.jpg`
     const dest = `media/${version}-${lang}-${name}.jpg`
     const hasImage = existsSync(source)
@@ -96,6 +96,40 @@ function home(ch) {
     return `<a class="linked-stop" href="${entry}#micro/${spectral ? 'spectra' : 'reaction'}/${route}"><span class="linked-view" aria-hidden="true">${visual}${strip}</span>
 <span class="linked-title"><span>${symbol}</span><b>${label}</b>${arrow}</span><small>${question}</small></a>`
   }
+  const crystals = [
+    [
+      7,
+      'H₂O',
+      'ice',
+      t('Ice from a seed', '从一颗晶种到一片冰'),
+      t(
+        'Tap supercooled water to place a seed. Why does the temperature rise?',
+        '在过冷的水中放入晶种。开始结冰时，水温为什么反而升高？',
+      ),
+    ],
+    [
+      14,
+      'Si',
+      'silicon',
+      t('Silicon growth', '直拉硅单晶'),
+      t(
+        'Trace a silicon atom from the melt to a tetrahedral neighbourhood.',
+        '追踪一个硅原子，看它如何从熔体进入四面体结构。',
+      ),
+    ],
+    [
+      31,
+      'Ga',
+      'gallium',
+      t('A melting spoon', '消失的镓匙'),
+      t(
+        'Watch the spoon melt, then cool a separate droplet with three seeds.',
+        '先看金属匙熔化，再给独立的液滴放入三颗晶种。',
+      ),
+    ],
+  ]
+    .map((row) => stop(row, false, true))
+    .join('')
   const lightCards = [
     [
       'he',
@@ -216,8 +250,13 @@ function home(ch) {
 <a class="orbital" href="${entry}#micro/cloud"><img src="${p}media/hydrogen-cloud.jpg" width="1407" height="1236" loading="lazy" alt="${t('Blue and amber lobes of the hydrogen 2p orbital', '氢原子 2p 轨道的两瓣电子云')}">
 <small>H　2p<sub>z</sub>　 /　${t('Color shows wavefunction sign', '颜色区分波函数正负')}</small></a>
 </div>
+<div class="wrap linked-lab" id="crystals">
+<div class="tag">${t('27 linked experiments · Crystal growth', '27 组宏微联动 · 晶体生长与相变')}</div>
+<h3>${t('Where does a crystal begin?', '晶体从哪里开始生长？')}</h3>
+<p>${t('Set the bath temperature. Watch a crystal grow, then hold the sample at one temperature to follow a single particle.', '调节热浴温度，观察固液界面移动。定住温度和固相比例，再追踪一个粒子的运动。')}</p>
+<div class="linked-primary">${crystals}</div></div>
 <div class="wrap linked-lab" id="emission">
-<div class="tag">${t('24 linked experiments · 12 light sources', '24 组宏微联动 · 12 种光源')}</div>
+<div class="tag">${t('Emission spectra · 12 light sources', '发射光谱 · 12 种光源')}</div>
 <h3>${t('Why do elements glow in different colours?', '不同元素为什么发出不同颜色的光？')}</h3>
 <p>${t('Follow a photon back to the transition that produced it. Compare 62 lines from 10 neutral atomic species and 8 molecular band reference positions.', '选中一条谱线，回看发出光子时的能级变化。对照 10 种中性原子的 62 条谱线和 8 个分子带参考位置。')}</p>
 <div class="linked-primary">${lightCards}</div>

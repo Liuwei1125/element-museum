@@ -17,6 +17,20 @@
 
 **观看提示**　宣传片和部分演示含短暂强光。短片无声，手动播放。馆内音量可调。所有操作仅供虚拟观察，请勿在现实中尝试。
 
+## 15.3 · 一颗晶种，为什么能让水回温？
+
+打开 **微观世界 → 实验联动 → N → 纯水对照**，选择“无晶种”，再点左侧样品池。观察冰枝从指尖铺开，同时留意下方的两条曲线。凝固释放的潜热让水温短暂回升，随后温度趋于稳定，固相比例还在增加。
+
+| 过冷的水开始结冰 | 硅晶体的四面体近邻 | 镓匙熔化与原子运动 |
+|:---|:---|:---|
+| [![过冷的水开始结冰](press/linked153/zh/ice.jpg)](press/linked153/zh/ice.jpg) | [![硅晶体的四面体近邻](press/linked153/zh/tetrahedron.jpg)](press/linked153/zh/tetrahedron.jpg) | [![镓匙熔化与原子运动](press/linked153/zh/gallium.jpg)](press/linked153/zh/gallium.jpg) |
+
+现在有 **27 组宏微联动实验**。调节热浴，点选硅或镓原子。用“定温看热运动”观察同一编号在格点附近振动或在液体中更换近邻。纯水模型和液氮玫瑰实拍分开呈现。
+
+[观看 28 秒无声短片](press/linked153/zh/tour.mp4) · [双语图集](press/linked153/README.md) · [热学原理与模型边界](docs/atomic-world/linked153.md)
+
+本地运行 `npm run dev` 后进入 [H₂O](http://127.0.0.1:5482/?lang=zh#micro/reaction/7) · [Si](http://127.0.0.1:5482/?lang=zh#micro/reaction/14) · [Ga](http://127.0.0.1:5482/?lang=zh#micro/reaction/31)。线上与最新公开下载可能是较早版本。
+
 ## 15.2 · 不同元素为什么发出不同颜色的光？
 
 [观看 28 秒无声短片](press/linked152/zh/tour.mp4) · [查看谱线依据与模型边界](docs/atomic-world/linked152.md)

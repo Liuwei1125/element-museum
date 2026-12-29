@@ -17,6 +17,20 @@
 
 **Light and sound** · The film and some demonstrations contain bright flashes. The film is silent and starts on request. The museum has sound controls. These are educational simulations for virtual observation only. Do not attempt the reactions.
 
+## 15.3 · Why does water warm as it starts to freeze?
+
+Open **Atomic world → Lab link → N → Pure water**. Choose **No seed**, then tap the supercooled water. Watch the two curves as ice branches grow from your fingertip. Latent heat raises the temperature briefly. As freezing continues, the temperature levels off while the solid fraction rises.
+
+| Ice growing in supercooled water | Four neighbours in silicon | The melting gallium spoon |
+|:---|:---|:---|
+| [![Ice growing in supercooled water](press/linked153/en/ice.jpg)](press/linked153/en/ice.jpg) | [![Four neighbours in silicon](press/linked153/en/tetrahedron.jpg)](press/linked153/en/tetrahedron.jpg) | [![The melting gallium spoon](press/linked153/en/gallium.jpg)](press/linked153/en/gallium.jpg) |
+
+There are now **27 linked exhibits**. Set the bath temperature, select a silicon or gallium atom and choose **Hold and track** to inspect motion at a fixed thermal state. The rose footage is independent of the pure-water model.
+
+[Watch the silent 28-second tour](press/linked153/en/tour.mp4) · [Plates](press/linked153/README.md) · [Evidence and model limits](docs/atomic-world/linked153.md)
+
+After starting `npm run dev` open [H₂O](http://127.0.0.1:5482/?lang=en#micro/reaction/7) · [Si](http://127.0.0.1:5482/?lang=en#micro/reaction/14) · [Ga](http://127.0.0.1:5482/?lang=en#micro/reaction/31). The public site and downloads may still show an earlier release.
+
 ## 15.2 · Why do elements glow in different colours?
 
 [Watch the 28-second silent tour](press/linked152/en/tour.mp4) · [Read the data sources and model notes](docs/atomic-world/linked152.md)
