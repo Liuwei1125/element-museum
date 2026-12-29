@@ -1,6 +1,6 @@
 {
   "name": "element-museum",
-  "version": "14.4.0",
+  "version": "14.5.0",
   "type": "module",
   "private": true,
   "scripts": {
@@ -11,11 +11,12 @@
     "build:offline": "node scripts/build-offline.mjs",
     "preview": "node scripts/serve.mjs",
     "audit": "node scripts/audit-assets.mjs",
-    "test": "npm run audit && node tests/verify.mjs && node scripts/audit-assets-dist.mjs",
-    "test:browser": "node tests/browser.mjs && node scripts/test-museum.mjs",
+    "test": "npm run audit && node tests/verify.mjs && node scripts/audit-assets-dist.mjs && npm run test:micro",
+    "test:browser": "node tests/browser.mjs && node scripts/test-museum.mjs && node tests/atomic-browser.mjs && node tests/spectra-browser.mjs && node tests/atlas-browser.mjs",
     "press:images": "node tools/plates/press.mjs",
     "press:render": "node tools/plates/export.mjs",
-    "bundle": "npm test && python3 scripts/release.py"
+    "bundle": "npm test && python3 scripts/release.py",
+    "test:micro": "node tests/dip.mjs && node tests/cloud.mjs && node tests/protons.mjs && node tests/atom.mjs && node tests/lines.mjs"
   },
   "dependencies": {
     "lucide": "0.562.0",

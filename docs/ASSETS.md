@@ -59,3 +59,9 @@ python3 scripts/audit-assets-thermal.py
 The offline audit reads source bytes, checks the recorded photo hashes and media categories, rejects unknown licence codes and known excluded encodings, then compares the generated manifest and credits with their committed versions. After building, the distribution check matches media hashes, the inlined thermal data and legal notices in the web museum, the published museum copy when present, and the standalone HTML. The optional Commons check requests metadata only. It compares licence labels and upstream photo revisions. The thermal check retrieves a small pinned JSON file, verifies its SHA-256 and reproduces the extract.
 
 When adding material, verify the work, creator, licence, third-party exceptions and permitted changes at the publisher. Keep non-commercial, unclear or unneeded media outside the public tree. A source link can remain as a research reference. Record edits and credits in the source catalogue, update the review rules deliberately, then run `node scripts/audit-assets.mjs --write`. Review both generated files and run the offline audit again. Do not regenerate silently when upstream files or claims change. These checks detect drift and do not establish ownership or clear unrelated logos, privacy or publicity rights.
+
+## 微观世界 · Atomic world, 14.5.0
+
+原有 511 项馆藏媒体与物性数据的清单保持独立。新增的原子数据、核子密度分位点和谱线属于程序模型的输入。取值依据与简化方式见[原子档案](atomic-world/atom.md)、[氢原子](atomic-world/cloud.md)、[质子接力](atomic-world/protons.md)、[金属界面](atomic-world/redox.md)与[光谱](atomic-world/spectra.md)。官网使用的[氢原子图](../site/media/hydrogen-cloud.jpg)取自本项目 WebGL 画面，颜色标示所选实波函数的符号。
+
+The existing inventory covers original gallery media and physical data. The linked model notes identify sources for configurations, isotopes, derived nuclear quantiles, wavelengths and level values. The hydrogen illustration is a rendering by this project. No external illustration, video or audio was added for these models.

@@ -209,29 +209,43 @@ function density(model) {
   g.setAttribute('position', new T.BufferAttribute(positions, 3))
   g.setAttribute('kind', new T.BufferAttribute(types, 1))
   const m = new T.ShaderMaterial({
-    uniforms: { size: { value: 3 }, highlight: { value: -1 } },
+    uniforms: { size: { value: 3 }, highlight: { value: -1 }, section: { value: new T.Vector2(0, -1) } },
     vertexShader: `attribute float kind;
     uniform float size;
+    uniform vec2 section;
     varying float t;
     void main(){
       t=kind;
       gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
-      gl_PointSize=size;
+      // The selected slab moves in object coordinates. Orbit to inspect it edge-on.
+      if (section.y > 0. && abs(position.z-section.x)>section.y) gl_Position=vec4(2.,2.,2.,1.);
+      gl_PointSize=size*(section.y>0.?1.28:1.);
     }`,
     fragmentShader: `varying float t;
+    uniform vec2 section;
     uniform float highlight;
     void main(){
       vec2 uv=gl_PointCoord*2.-1.;
       if(highlight>-.1 && abs(t-highlight)>.1) discard;
       vec3 c=mix(vec3(.12,.52,1.),vec3(1.,.38,.085),t);
-      gl_FragColor=vec4(c,exp(-dot(uv,uv)*4.5)*(highlight<-.1?.29:.44));
+      gl_FragColor=vec4(c,exp(-dot(uv,uv)*4.5)*(section.y>0.?.91:highlight<-.1?.29:.44));
     }`,
     transparent: true,
     depthWrite: false,
     blending: T.AdditiveBlending,
   })
   const mesh = new T.Points(g, m)
-  return { mesh, radius }
+  const section = (offset, kind) => {
+    const visible = offset != null
+    m.uniforms.section.value.set((offset ?? 0) / radius, visible ? 0.2 / radius : -1)
+    let count = 0
+    for (let i = 0; i < total; i++) {
+      if (kind >= 0 && types[i] !== kind) continue
+      if (!visible || Math.abs(positions[3 * i + 2] * radius - offset) <= 0.2) count++
+    }
+    return count
+  }
+  return { mesh, radius, section }
 }
 
 export function atomScene({ canvas, renderer, state, pick }) {
@@ -340,6 +354,10 @@ export function atomScene({ canvas, renderer, state, pick }) {
   return {
     frame,
     setData,
+    section(offset) {
+      dirty = true
+      return source.section(offset, state.highlight)
+    },
     reset,
     dispose() {
       state.eye = camera.position.toArray()

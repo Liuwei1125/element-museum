@@ -1,6 +1,7 @@
 import * as T from 'three'
 import { tr, english } from '../i18n/index.js'
 import { elements } from '../data/elements.ts'
+import { spectra } from './spectra.js'
 import { protons } from './protons.js'
 import { cloud } from './cloud.js'
 import { atom } from './atom.js'
@@ -13,6 +14,7 @@ const chapters = {
   cloud: [cloud, 'Scan', '电子云', 'Cloud'],
   protons: [protons, 'Waypoints', '质子接力', 'Protons'],
   reaction: [reaction, 'FlaskConical', '界面反应', 'Redox'],
+  spectra: [spectra, 'Activity', '发射光谱', 'Spectra'],
 }
 
 export function openWorld({
@@ -34,7 +36,7 @@ export function openWorld({
   win.id = 'micro-world'
   const opener = document.activeElement
   const lastHold = viewer.holdFrame
-  viewer.holdFrame = true
+
   const make = (className, tag = 'div') => Object.assign(document.createElement(tag), { className })
   const head = make('mw-bar'),
     body = make('mw-body'),
@@ -56,7 +58,13 @@ export function openWorld({
   document.body.append(win)
   const relevantLab = [119, 47, 50].includes(demo)
   const memo = {
-    reaction: { id: relevantLab ? demo : 119, track, phase: relevantLab ? phase : undefined, pose: relevantLab ? pose : undefined, depth },
+    reaction: {
+      id: relevantLab ? demo : 119,
+      track,
+      phase: relevantLab ? phase : undefined,
+      pose: relevantLab ? pose : undefined,
+      depth,
+    },
     atom: { z: demo === 119 ? 29 : z, ...(demo === 98 ? { mass: 252 } : {}) },
     spectra: {
       gas: ['mix', 'ne', 'h'].includes(gas) ? gas : demo === 10 ? 'mix' : z === 10 ? 'ne' : 'h',
@@ -64,12 +72,27 @@ export function openWorld({
     },
   }
   const originalHash = previous ?? location.hash
-  const renderer = new T.WebGLRenderer({
-    canvas,
-    alpha: true,
-    antialias: true,
-    powerPreference: 'high-performance',
-  })
+  let renderer
+  try {
+    renderer = new T.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: 'high-performance',
+    })
+  } catch (err) {
+    win.remove()
+    const status = document.querySelector('#status')
+    status.textContent = tr(
+      '无法打开 3D 视图，请关闭其他占用显卡的标签页后重试。',
+      'Could not open a 3D context. Close other graphics tabs and try again.',
+    )
+    status.classList.add('on')
+    setTimeout(() => status.classList.remove('on'), 5000)
+    console.error(err)
+    return
+  }
+  viewer.holdFrame = true
   const bench = makeBench(deck)
   let slot,
     frame,
@@ -176,6 +199,8 @@ export function openWorld({
     slot = null
     bench.detach()
     active = key
+    // A link to a specific atom starts a fresh inspection. A tab switch keeps the prior selection.
+    if (key === 'atom' && patch?.z) memo.atom = { turn: memo.atom.turn }
     Object.assign((memo[key] ??= {}), patch)
     win.dataset.screen = key
     const split = key === 'reaction' || key === 'spectra'
@@ -195,21 +220,27 @@ export function openWorld({
     header()
     width = height = 0
     size()
-    slot = chapters[key][0]({
-      stage,
-      panel,
-      tr,
-      renderer,
-      canvas,
-      state: memo[key],
-      z,
-      deck,
-      lower,
-      bench,
-      show,
-      icon,
-      updateHash,
-    })
+    try {
+      slot = chapters[key][0]({
+        stage,
+        panel,
+        tr,
+        renderer,
+        canvas,
+        state: memo[key],
+        z,
+        deck,
+        lower,
+        bench,
+        show,
+        icon,
+        updateHash,
+        close,
+      })
+    } catch (e) {
+      close()
+      throw e
+    }
     panel.scrollTop = keep
     lastTimestamp = 0
     updateHash()
@@ -239,7 +270,7 @@ export function openWorld({
         history.replaceState(history.state, '', originalHash || location.pathname + location.search)
       } catch {}
     if (!navigating) {
-      if (storeTrack) storeTrack(memo.reaction)
+      if (storeTrack && memo.reaction.apply) storeTrack(memo.reaction)
       opener?.focus({ preventScroll: true })
     }
   }

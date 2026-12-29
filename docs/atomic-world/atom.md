@@ -30,3 +30,9 @@ The seven light-nucleus plots use derived radial quantiles of Argonne AV18 and A
 运行 `node tests/atom.mjs` 核对 118 个元素、379 个选例、1,426 种核素和电荷组合。检查电荷、核子数、电子总数、各亚层容量、特殊组态、预测标记和全部分位点。对七个轻核的分位点反演结果计算均方根半径，要求与原表对应半径的相对偏差小于 2%。此阈值只检验抽样近似误差，不代表理论与实验间的精度。
 
 电子图把各层电子数排成同心的计数带。每个点代表一个电子占据。带半径只编码主量子数顺序，角度只用于排版。点击某一层可在右侧选择亚层，对应占据点出现白边。无电子的核不显示此入口。
+
+### 薄层扫描 / Slab scan
+
+在任一轻核的分布页选择「薄层扫描」。沿模型 z 轴拖动厚 0.40 fm 的薄层，偏移量从核质心量起。转动视角可以从侧面检查薄层。点质子或中子只查看该类样本，点中心恢复偏移为零。读数统计选取范围中的模拟采样点，包含取景框外的点。滑块步长只为交互服务，数据精度受原始分箱和分位点压缩限制。
+
+The scan selects positions within ±0.20 fm of the chosen local z plane. The readout counts selected samples, including those outside the camera crop. It uses the same seeded positions as the point renderer. Moving the plane leaves the underlying distribution fixed.

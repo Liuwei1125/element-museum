@@ -20,6 +20,9 @@ def collect(folder):
 web = collect('publish')
 offline = Path('offline/Element-Museum.html')
 press = [p for p in source if p.parts[0] == 'press']
+assert len([p for p in press if p.parts[1] == 'atomic' and p.suffix == '.jpg']) == 16
+press += [Path('site/media/hydrogen-cloud.jpg')]
+press += [p for p in source if p.parts[:2] == ('docs', 'atomic-world')]
 assert len([p for p in press if p.suffix == '.mp4']) == 4
 assert offline.is_file() and Path('publish/index.html') in web
 hashes = []

@@ -35,3 +35,9 @@ Each iteration should include a bilingual desktop and mobile check, an offline l
 | 16.0 | 自由探索 · Open exploration | 跨实验比较、可重复观察、开放的证据与模型对照。 |
 
 每个阶段都要验证中英文、深浅主题、移动布局、离线启动、重播与科学误解风险。现象与模型按事件对齐，教学时间不得冒充实测。标本外观保持独立，轨道、核子或光谱模型只在明确选择的观察视图中展示。
+
+## 14.5.0 · 已实现的展项 / Implemented exhibits
+
+[铁、铜、银与锡的置换](atomic-world/redox.md) · [氢电子云](atomic-world/cloud.md) · [水中质子传递](atomic-world/protons.md) · [原子图和轻核分布](atomic-world/atom.md) · [放电和谱线](atomic-world/spectra.md) · [验收记录](VALIDATION.md)
+
+原子档案覆盖 118 种元素。同步的界面反应限于铁片析铜、银树、锡枝。放电包含氢与氖标本、混合气体球，谱线采用选定的中性原子数据。选题表包含仍在调研的内容。后续每增加一项联动，都应分别写明可控输入、宏观事件、微观画面、参考资料、无法推导的量和回放断言。

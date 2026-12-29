@@ -845,7 +845,7 @@ function micro(tab, previous, gas) {
   tab ??= [119,47,50].includes(demo) ? 'reaction' : demo===10||(!lab&&[10,1].includes(current.z)) ? 'spectra' : 'atom'
   const phase = lab ? Number($('#scrub')?.value)/1000 : 0
   openWorld({viewer,icon,z:current.z,tab,demo,previous,gas,
-    phase:phase || undefined,pose:viewer.capturePose(),
+    phase:previous||!lab ? undefined:phase,pose:viewer.capturePose(),
     depth:viewer.model.handle?.depth})
 }
 const cmds = {
@@ -996,6 +996,7 @@ let openRotunda
 function route() {
   const path = location.hash.slice(1).toLowerCase()
   if (path.startsWith('micro/') && viewer) {
+    if (tourIndex >= 0 || document.body.classList.contains('full')) setFull(false)
     const [,tab,value] = path.split('/')
     let z = elements.find(e=>e.symbol.toLowerCase()===value)?.z ?? current?.z ?? 29
     if (tab==='reaction') {

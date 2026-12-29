@@ -74,7 +74,7 @@ function home(ch) {
 <script>try{const s=new URLSearchParams(location.search).get('lang');const choose=s||localStorage.getItem('element-museum-lang')||navigator.language;if(s)localStorage.setItem('element-museum-lang',s==='zh'?'zh-CN':'en');if(${!ch}&&/^zh/i.test(choose)&&s!=='en')location.replace('./zh/'+location.hash)}catch{}</script>
 </head><body id="top"><a class="skip" href="#collection">${t('Skip to collection', '到馆藏')}</a>
 <header><div class="wrap bar">${brand}
-<nav><a href="#collection">${t('Collection', '馆藏')}</a><a href="#experiments">${t('Experiments', '实验')}</a><a href="#visit">${t('About', '关于')}</a></nav>
+<nav><a href="#collection">${t('Collection', '馆藏')}</a><a href="#experiments">${t('Experiments', '实验')}</a><a href="#atomic">${t('Atomic world', '微观世界')}</a><a href="#visit">${t('About', '关于')}</a></nav>
 <div class="menu">${lens}<a lang="${t('zh-CN', 'en')}" class="lang" href="${t('./zh/?lang=zh', '../?lang=en')}">${t('中文', 'EN')}</a>
 <a class="git" href="${github}">GitHub ${arrow}</a></div></div></header>
 <main>
@@ -96,6 +96,14 @@ function home(ch) {
 <div class="grid" id="other" hidden>${labs.slice(4).map(card).join('')}</div>
 <button class="toggle" aria-expanded="false" aria-controls="other" data-less="${t('Show fewer', '收起')}" data-more="${t('Four more experiments', '再看四项实验')}"><span>${t('Four more experiments', '再看四项实验')}</span> <i></i></button>
 </section>
+<section class="feature atomic" id="atomic"><div class="wrap atomic-inner">
+<div><div class="tag">${t('Atomic world', '微观世界')}</div><h2>${t('Where is the electron?', '电子在哪里？')}</h2>
+<p>${t('Take one measurement of a hydrogen atom. Now repeat it thousands of times. Watch two lobes emerge, separated by a plane where the electron density vanishes.', '在氢原子里测一次电子的位置，再对同样的状态重复采样数千次。两瓣云逐渐显现，中间却始终隔着一片密度为零的平面。')}</p>
+<a class="enter" href="${entry}#micro/cloud">${t('Explore the electron cloud', '走进电子云')} ${arrow}</a>
+<div class="bottom"><a class="more" href="${entry}#micro/protons">${t('Proton relay', '质子接力')} ${arrow}</a><a class="more" href="${entry}#micro/reaction/119">${t('Copper on iron', '铁片析铜')} ${arrow}</a><a class="more" href="${entry}#micro/spectra/ne">${t('Neon lines', '氖的谱线')} ${arrow}</a></div></div>
+<a class="orbital" href="${entry}#micro/cloud"><img src="${p}media/hydrogen-cloud.jpg" width="1407" height="1236" loading="lazy" alt="${t('Blue and amber lobes of the hydrogen 2p orbital', '氢原子 2p 轨道的两瓣电子云')}">
+<small>H　2p<sub>z</sub>　 /　${t('Color shows wavefunction sign', '颜色区分波函数正负')}</small></a>
+</div></section>
 <section class="feature" id="visit"><div class="wrap feature-inner"><div class="photo"><img src="${p}media/c.webp" alt="${t('Rendered brilliant-cut diamond', '三维渲染的明亮式切割钻石')}" width="1512" height="1280" loading="lazy"></div><div>
 <div class="tag">${t('The photography studio', '科学摄影室')}</div>
 <h2>${t('Find your angle', '从你的角度看')}</h2>

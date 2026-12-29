@@ -1,3 +1,23 @@
+# 14.5.0 · 微观世界 / Atomic world
+
+本地 Chrome 159.0.8154.113，通过 Playwright 验证网页和单文件版。网页从官网的中英文入口进入。离线版使用本地文件，启动时不需要服务器或登录。下列结果来自自动化和本机画面检查，未做独立科研审稿、真人课堂测评、真机触控或 Safari 兼容性验收。
+
+| 检查项 | 已核对内容 |
+| --- | --- |
+| 原子档案 | 118 元素的中性电子图在浏览器中逐项核数。数值检查覆盖 379 个核素选例、1,426 组核素与电荷组合和 7 种轻核分布。 |
+| 氢电子云 | 归一化、节点、上下半空间积分、径向累积量和 480,000 个位置样本。浏览器验证了剖面、相干叠加、暂停与采样。 |
+| 质子接力 | 601 个时点核对组成、关联、身份与连续性。指针拖动 H₁ 走完第一步，共享构型和第三步检查氢核与正电荷读数。 |
+| 置换 | A/B 的局部进度、出液保留、分支、续录、恢复、显式写回。银树与锡枝分别验证两种离子计量、前后标签和电子配平。剧场进度为零时可往返。 |
+| 放电 | 核对 NIST 表中 4 条氢和 15 条氖参考线。检查能量差与波长、亮暗像素、光丝对触点的响应、谱线固定、键盘选线和暂停保帧。 |
+| 界面 | 中英文、深浅主题。五个展项在 320、390、768、820、914 和 1100 CSS 像素宽度下检查主要容器边界，含一组横屏。详见[中英文画面](../press/atomic/README.md)。 |
+| 既有功能 | 官网、252 个展项分享链接、正常 WebGL、静态降级、加载中断、离线和 119 组混音回归。单文件 61,378,503 字节。原 13.3.5 归档独立保存。 |
+
+复核流程为 `npm ci`、`npm run build`、`npm test`、`npm run test:browser`。单独的数值回归可用 `npm run test:micro`。浏览器测试使用本机 Chrome 或 Playwright Chromium。微观展项的三个脚本默认打开单文件，开发时支持设置 `MW_URL` 为主馆地址。
+
+The checks cover data invariants, visibility, sample statistics and interaction state. Results apply to the tested local Chrome environment. Browser viewports approximate screen sizes. Simulation clocks, camera moves, glow and particle positions in the teaching scenes are illustrative. These tests do not establish physical time scales or measured trajectories.
+
+---
+
 # 13.3.5 验收记录 / Validation report
 
 **本地自动化验收通过。尚无外部访客试用数据。** 官网反馈表中的 Au 成功记录由测试脚本生成，仅用于验证 JSON 下载。

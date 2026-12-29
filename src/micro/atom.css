@@ -367,3 +367,18 @@
     height: 27px;
   }
 }
+.atom-scan {
+  padding-block: 12px;
+  font-size: 13px;
+}
+.atom-scan label {
+  display: block;
+  margin-top: 14px;
+}
+.atom-scan output {
+  color: var(--mw-accent);
+  font: 12px var(--mono);
+}
+.atom-scan label div {
+  margin-bottom: 9px;
+}

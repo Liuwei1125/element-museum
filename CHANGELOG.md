@@ -1,5 +1,16 @@
 # Museum history · 版本记录
 
+## 14.5.0 · Atomic world / 微观世界
+
+- **14.5** · Compare four hydrogen lines and fifteen neon lines. 氢与氖放电、混合气体触控、谱线对照、能级与光子能量。
+- **14.4** · Inspect all 118 elements. 原子结构、核素与电荷切换、电子分层、亚层占据及七种轻核的计算分布。
+- **14.3** · Track a nucleus and an excess charge separately. 水中质子接力、逐步拖动和共享构型。
+- **14.2** · Sample hydrogen orbitals. 概率密度、切片、等值面、独立采样和相干叠加。
+- **14.1** · Compare silver and tin displacement. 银树与锡枝的界面过程、离子与电子收支。
+- **14.0** · Follow local copper deposition on iron. 浸镀史、A/B 双探头、回放与接手。
+
+[Design and limits / 规划与科学边界](docs/ROADMAP.md) · [Tests / 验收](docs/VALIDATION.md)
+
 ## 13.3.5 · First public edition / 首个公开版
 
 These milestones describe the work leading to one public release. The private 13.3.0 research archive remains separate.

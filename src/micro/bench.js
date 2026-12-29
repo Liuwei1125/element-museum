@@ -72,6 +72,7 @@ export function makeBench(container) {
       ctx.fillRect(0, 0, c.width, c.height)
       ctx.drawImage(surface, 0, 0)
       v.dirty = false
+      return true
     }
     return { v, c, model: v.model, draw }
   }

@@ -11,7 +11,7 @@
 
 ## 电子结构和分类
 
-- 电子排布基于 [美国国家医学图书馆 PubChem 元素表 CSV](https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV)。每个中性原子按主量子数汇总占据电子数，再将电子层总数与原子序数核对。方括号中的稀有气体符号代表已经填入的内层电子。本馆只展示宏观形态，不绘制电子分层。
+- 电子排布基于 [美国国家医学图书馆 PubChem 元素表 CSV](https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV)。每个中性原子按主量子数汇总占据电子数，再将电子层总数与原子序数核对。方括号中的稀有气体符号代表已经填入的内层电子。标本馆展示宏观形态。微观世界的[原子结构](atomic-world/atom.md)另有分层计数和亚层占据图。
 - 铹采用 [NIST 的铹基态条目](https://physics.nist.gov/cgi-bin/Elements/elInfo.pl?element=103) 所列 7p¹，与英国皇家化学学会（RSC）一致。103–118 号元素的排布保守标记为预测。逐项对照 RSC 后，110、111 号采用 PubChem 给出的 6d⁸ 7s²、6d⁹ 7s²；RSC 对应的预测为 [6d⁹ 7s¹](https://periodic-table.rsc.org/element/110/darmstadtium) 和 [6d¹⁰ 7s¹](https://periodic-table.rsc.org/element/111/roentgenium)。
 - 分类按 PubChem 的 GroupBlock 转成十个中文教学类别。碱金属不含氢，锌、镉、汞归到宽泛的过渡金属分区，钋归入类金属。有些书采用不同的边界。超重元素的类别主要表示表中所处的区域，不能据此推断已知物性。
 

@@ -40,6 +40,11 @@ let count = 0
 for (const locale of ['', 'zh/']) {
   const lang = locale ? 'zh' : 'en'
   const landing = text(site + locale + 'index.html')
+  for (const path of ['cloud', 'protons', 'reaction/119', 'spectra/ne'])
+    assert(landing.includes('lang=' + lang + '#micro/' + path + '"'))
+  check(site + 'media/hydrogen-cloud.jpg')
+  const plates = readdirSync('press/atomic/' + lang).filter((x) => x.endsWith('.jpg'))
+  assert.equal(plates.length, 8)
   for (const [sym] of specimens) check(site + 'media/' + sym.toLowerCase() + '.webp')
   for (const tag of ['og:title', 'og:description', 'og:image', 'twitter:card', 'hreflang'])
     assert(landing.includes(tag))
@@ -70,6 +75,10 @@ for (const file of [
   'CHANGELOG.md',
   'CONTRIBUTING.md',
   'OPEN_SOURCE.md',
+  'press/atomic/README.md',
+  ...readdirSync('docs/atomic-world')
+    .filter((x) => x.endsWith('.md'))
+    .map((x) => 'docs/atomic-world/' + x),
   ...readdirSync('docs')
     .filter((x) => x.endsWith('.md'))
     .map((x) => 'docs/' + x),

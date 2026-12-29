@@ -214,7 +214,16 @@ export function interfaceScene({ stage, renderer, canvas, tr }, id) {
     a.shell.material.opacity = charged * 0.64
     a.envelop.material.uniforms.fade.value = charged
   }
+  let dirty = true,
+    last = ''
+  controls.addEventListener('change', () => {
+    dirty = true
+  })
   function draw(w, h, progress, immersed, waterVisible, clock) {
+    const tag = [w, h, progress, immersed, waterVisible, clock].join('/')
+    if (!dirty && tag === last) return
+    last = tag
+    dirty = false
     cam.aspect = w / h
     cam.fov = (2 * Math.atan((1.78 / 6.4) * Math.max(1, 1.04 / cam.aspect)) * 180) / Math.PI
     cam.updateProjectionMatrix()

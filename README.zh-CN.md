@@ -17,6 +17,21 @@
 
 **观看提示**　宣传片和部分演示含短暂强光。短片无声，手动播放。馆内音量可调。所有操作仅供虚拟观察，请勿在现实中尝试。
 
+## 14.5 · 走进微观世界
+
+[<img src="site/media/hydrogen-cloud.jpg" width="420" alt="氢原子 2p 轨道的概率密度投影，两色表示波函数的正负">](docs/atomic-world/cloud.md)
+
+[查看八张微观世界运行截图](press/atomic/README.md)
+
+在 14.5 的网页或离线版里打开 **微观世界**。试着在氢原子 2p 态中测一次电子的位置，再将独立采样数调到十万。切到 XY 中央剖面，看看为什么两瓣之间会暗下来。
+
+- [界面反应](docs/atomic-world/redox.md)　让铁片只浸入一半，比较 A、B 两点。到银树里，再找一次铜，看看谁交出了电子。
+- [质子接力](docs/atomic-world/protons.md)　沿虚线拖动 H₁，依次完成三步，比较青色氢核与金色正电荷各走了多远。
+- [原子结构](docs/atomic-world/atom.md)　选 ⁶³Cu 和 ⁶⁵Cu，再试 Cu²⁺。点电子图查看亚层，切到 ⁷Li 扫描核子分布。
+- [发射光谱](docs/atomic-world/spectra.md)　固定氢的红线，切换到纯氖。拖动波长尺，观察每条谱线对应的能级差。
+
+[长期规划](docs/ROADMAP.md)收录全部 119 项演示的选题。当前有三项金属置换联动。电子云、核子分布及界面动画均为有明确适用范围的科学可视化。
+
 ## 看看光在哪里停留
 
 <a href="https://liuwei1125.github.io/element-museum/zh/element/bismuth/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="press/kit/zh/01-museum.jpg"><img src="press/video/bismuth-loop.webp" width="100%" alt="三维铋晶在光下缓慢转动"></picture></a>

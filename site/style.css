@@ -989,3 +989,70 @@ video {
 #response .enter {
   padding: 11px 18px;
 }
+.atomic {
+  background: #060913;
+  border-block: 1px solid var(--line);
+}
+.atomic-inner {
+  display: grid;
+  grid-template-columns: 46% 54%;
+  align-items: center;
+}
+.atomic-inner > div {
+  z-index: 1;
+  padding: 56px 0;
+}
+.orbital {
+  display: block;
+  position: relative;
+  text-align: center;
+}
+.orbital img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mask-image: radial-gradient(ellipse closest-side, #000 73%, transparent);
+  transition: transform 0.7s ease;
+}
+.orbital small {
+  position: absolute;
+  bottom: 6%;
+  width: 100%;
+  left: 0;
+  font: 12px var(--mono);
+  color: #a7bccd;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbital:hover img {
+    transform: scale(1.045);
+  }
+}
+@media (min-width: 821px) and (max-width: 1080px) {
+  nav {
+    gap: 15px;
+    font-size: 13px;
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  .atomic-inner {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .atomic-inner > div {
+    padding: 18px 0 26px;
+  }
+  .orbital {
+    width: min(100%, 430px);
+  }
+  .orbital small {
+    font-size: 10px;
+  }
+  .atomic .bottom {
+    gap: 8px 16px;
+  }
+  .atomic .more {
+    font-size: 13px;
+    gap: 6px;
+  }
+}

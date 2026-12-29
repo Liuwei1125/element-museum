@@ -36,6 +36,8 @@ export function atom({ stage, panel, tr, renderer, canvas, state, z, updateHash 
   state.turn ??= !reduced
   state.split ??= false
   state.density ??= false
+  state.section ??= false
+  state.offset ??= 0
   const scene = atomScene({ canvas, renderer, state, pick: focusKind })
   const name = (e) => tr(e.name, e.english)
   const labels = [tr('中子', 'Neutrons'), tr('质子', 'Protons'), tr('电子', 'Electrons')]
@@ -160,8 +162,14 @@ export function atom({ stage, panel, tr, renderer, canvas, state, z, updateHash 
         return button('rho' + key, superscript(m) + sym, state.density && key === id)
       })
       .join('')
+    const extent = profile ? Math.max(...profile.map((p) => p[14])) : 0
+    state.offset = Math.max(-extent, Math.min(extent, state.offset))
     const chart = state.density
       ? `
+      <div class="atom-scan">
+      <div class="mw-split">${button('section', tr('薄层扫描', 'Scan a slab'), state.section)}${state.section ? button('centre', tr('回到中心', 'Centre')) : ''}<output data-layer-count></output></div>
+      ${state.section ? `<label><div class="mw-split">${tr('切面偏移', 'Offset')}<output data-layer-offset></output></div><input data-layer type="range" step="0.001" min="${-extent}" max="${extent}" value="${state.offset}"></label><p>${tr('薄层厚 0.40 fm。转动视角可从侧面观察。读数为当前可选范围内的采样点数，与真实核子数无关。', 'Thickness 0.40 fm. Rotate to see the slab edge-on. The count refers to samples inside the selection, independent of the actual nucleon count.')}</p>` : ''}
+      </div>
       <div class="atom-caption">${tr('径向距离中位数', 'Median radial distance')} <span>${id === 'H2' ? 'AV18' : 'AV18 + UX'}</span></div>
       ${[1, 0]
         .map((kind) => {
@@ -223,6 +231,22 @@ export function atom({ stage, panel, tr, renderer, canvas, state, z, updateHash 
       if (e.target.isConnected) state.open = e.target.open
     }
   }
+  function scan() {
+    if (!state.density) return
+    const count = scene.section(state.section ? state.offset : null)
+    aside.querySelector('[data-layer-count]').textContent =
+      count.toLocaleString('en-US') + tr(' 个样本', ' samples')
+    if (state.section) {
+      const value = state.offset.toFixed(2) + ' fm'
+      aside.querySelector('[data-layer-offset]').textContent = value
+      aside.querySelector('[data-layer]').setAttribute('aria-valuetext', value)
+    }
+  }
+  aside.oninput = (e) => {
+    if (!e.target.matches('[data-layer]')) return
+    state.offset = Number(e.target.value)
+    scan()
+  }
   function draw() {
     const active = document.activeElement?.dataset.at
     model = composition(state.z, state.mass, state.q)
@@ -240,6 +264,7 @@ export function atom({ stage, panel, tr, renderer, canvas, state, z, updateHash 
     scene.setData(model)
     renderOverlay()
     renderPanel()
+    scan()
     if (active)
       (
         aside.querySelector('[data-at="' + active + '"]') || surface.querySelector('[data-at="' + active + '"]')
@@ -279,6 +304,13 @@ export function atom({ stage, panel, tr, renderer, canvas, state, z, updateHash 
     if (key === 'wheel') state.wheel = !state.wheel
     else if (key === 'density') state.density = !state.density
     else if (key === 'turn') state.turn = !state.turn
+    else if (key === 'section') {
+      state.section = !state.section
+      if (state.section) {
+        state.turn = false
+        scene.reset()
+      }
+    } else if (key === 'centre') state.offset = 0
     else if (key === 'split') state.split = !state.split
     else if (key.startsWith('type')) return focusKind(+key.slice(4))
     else if (key.startsWith('rho')) {

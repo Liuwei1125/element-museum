@@ -63,7 +63,7 @@ export function cloud({ stage, panel, tr, renderer, canvas, state, show }) {
       play: !matchMedia('(prefers-reduced-motion: reduce)').matches,
       plane: 0,
       xy: false,
-      signed: false,
+      signed: true,
       count: 1,
       seed: 29172,
       surface: -3.2,

@@ -17,6 +17,21 @@
 
 **Light and sound** · The film and some demonstrations contain bright flashes. The film is silent and starts on request. The museum has sound controls. These are educational simulations for virtual observation only. Do not attempt the reactions.
 
+## 14.5 · Atomic world
+
+[<img src="site/media/hydrogen-cloud.jpg" width="420" alt="Two lobes of a hydrogen 2p orbital. Colour encodes wavefunction sign.">](docs/atomic-world/cloud.md)
+
+[Eight views of the exhibit](press/atomic/README.md)
+
+Open **Atomic world** in the 14.5 web or offline build. Take one simulated position measurement of an electron in a hydrogen 2p state. Repeat with 100,000 identically prepared atoms. Try a central XY slice to find the nodal plane.
+
+- [Redox](docs/atomic-world/redox.md) · Dip the strip halfway and compare A and B. Then grow a silver tree and see how copper changes roles.
+- [Proton relay](docs/atomic-world/protons.md) · Drag H₁ along a hydrogen bond. After three transfers, compare the marked nucleus with the positive charge.
+- [Atomic atlas](docs/atomic-world/atom.md) · Switch between ⁶³Cu and ⁶⁵Cu, then inspect Cu²⁺. Select a shell to see occupancy or scan a slice of ⁷Li.
+- [Emission spectra](docs/atomic-world/spectra.md) · Pin the hydrogen lines and switch to neon. Drag the wavelength ruler to inspect each energy gap.
+
+The [roadmap](docs/ROADMAP.md) covers all 119 demonstrations. Three metal displacement exhibits currently link the macro scene to a local redox model. The model notes explain the scope of each view.
+
 ## Follow the light
 
 <a href="https://liuwei1125.github.io/element-museum/element/bismuth/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="press/kit/01-museum.jpg"><img src="press/video/bismuth-loop.webp" width="100%" alt="A simulated hopper crystal turning through the light"></picture></a>

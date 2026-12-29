@@ -30,7 +30,7 @@ export function reaction(env) {
   r.rate ??= 1
   r.dip ??= r.track
     ? { at: r.track.frame, samples: r.track.samples.slice(), manual: true }
-    : { samples: preset(), at: 94, manual: !r.phase }
+    : { samples: preset(), at: 94, manual: r.id !== 119 || r.phase == null }
   const d = r.dip
   const manual = copper && d.manual
   const events = (r.events ??= {})
@@ -57,7 +57,7 @@ export function reaction(env) {
   const formula = donor + ' + ' + spec() + ' → ' + donor + '²⁺ + ' + (n === 2 ? '2' : '') + acceptor
   panel.innerHTML = `<div class="mw-kicker">01　/　${t('金属置换', 'DISPLACEMENT')}</div>
     <h3>${t('谁得到了电子？', 'Who gains electrons?')}</h3>
-    <div class="mw-row rx-select">${[119, 47, 50].map((i) => '<button data-rx-id="' + i + '" aria-pressed="' + (i === id) + '">' + metals[i].donor + ' → ' + metals[i].acceptor + '</button>').join('')}</div>
+    <div class="mw-row rx-select">${[119, 47, 50].map((i) => '<button data-rx-id="' + i + '" aria-pressed="' + (i === id) + '">' + metals[i].donor + ' / ' + metals[i].acceptor + '</button>').join('')}</div>
     ${
       copper
         ? `<div class="mw-group rx-probes">
@@ -71,6 +71,7 @@ export function reaction(env) {
     <div class="mw-row rx-options">${btn('save', t('留存轨迹', 'Snapshot'))}${btn('load', t('恢复', 'Restore'))}${btn('fresh', t('新轨迹', 'New run'))}</div>`
         : btn('manual', t('自己操作浸镀', 'Try manual dipping'))
     }
+    ${r.track ? btn('apply', t('采用这条轨迹并返回', 'Apply track and return')) : ''}
     <p class="rx-story"></p></div>`
         : ''
     }
@@ -93,7 +94,7 @@ export function reaction(env) {
               )
       }</p>
       ${btn('step', t('慢看一次电子转移', 'Inspect one exchange'))}
-      <div class="mw-row rx-filters">${btn('water', t('水分子', 'Water'))}${btn('atom', t('查看', 'Inspect') + ' ' + acceptIon + ' ↗')}</div>
+      <div class="mw-row rx-filters">${btn('water', t('水分子', 'Water'))}${btn('donor', donor + '²⁺ ↗')}${btn('atom', acceptIon + ' ↗')}</div>
       </div>
       <details class="rx-test" ${copper ? '' : 'open'}>
         <summary>${t('挑战 · 配平这一幕', 'Balance this reaction')}</summary>
@@ -121,7 +122,7 @@ export function reaction(env) {
   const tip = document.createElement('div')
   tip.className = 'mw-hint'
   tip.textContent = manual
-    ? t('上下拖动铁片 · 拖动 A / B 取样', 'Drag strip or move A / B')
+    ? t('轻点取样 · 拖动铁片或 A / B', 'Tap to probe · Drag strip or A / B')
     : t('拖动旋转 · 滚轮缩放', 'Drag to orbit · Scroll to zoom')
   deck.append(tip)
   const pins = copper
@@ -158,9 +159,18 @@ export function reaction(env) {
     if (manual) d.at = at
     else events[id] = at
   }
+  const resume = () => manual && at === length() && at < cap && d.resumeDepth != null
   function transport() {
     get('play').innerHTML = icon(playing ? 'Pause' : 'Play')
-    get('play').setAttribute('aria-label', playing ? t('暂停', 'Pause') : t('播放', 'Play'))
+    const action = playing
+      ? t('暂停', 'Pause')
+      : resume()
+        ? t('继续记录', 'Resume recording')
+        : at && at >= length()
+          ? t('重播', 'Replay')
+          : t('播放', 'Play')
+    get('play').title = action
+    get('play').setAttribute('aria-label', action)
     get('reset').setAttribute('aria-label', t('回到开头', 'Rewind'))
     get('play').setAttribute('aria-pressed', playing)
     get('speed').textContent = r.rate + '×'
@@ -172,12 +182,14 @@ export function reaction(env) {
     dirty = true
   }
   function pause() {
+    if (live && at < cap) d.resumeDepth = target
     playing = false
     live = false
     elapsed = 0
     transport()
   }
   function start() {
+    if (resume()) return record(d.resumeDepth)
     if (!length() && manual) return record(500)
     if (at >= length()) at = 0
     playing = true
@@ -197,7 +209,9 @@ export function reaction(env) {
   }
   function seek(f) {
     pause()
+    d.resumeDepth = null
     at = clamp(f, 0, length())
+    transport()
     saveIndex()
     dirty = true
   }
@@ -206,6 +220,13 @@ export function reaction(env) {
     $('#rx-loc').value = r.sites[i] * 1000
     dirty = true
   }
+  if (get('apply'))
+    get('apply').onclick = () => {
+      pause()
+      r.apply = true
+      d.edited = true
+      env.close()
+    }
   get('play').onclick = () => (playing ? pause() : start())
   v.onPlay = get('play').onclick
   get('reset').onclick = () => seek(0)
@@ -233,6 +254,8 @@ export function reaction(env) {
     r.water = !r.water
     transport()
   }
+  get('donor').onclick = () =>
+    show('atom', { z: { Fe: 26, Cu: 29, Zn: 30 }[donor], q: 2, mass: { Fe: 56, Cu: 63, Zn: 64 }[donor] })
   get('atom').onclick = () => show('atom', { z, mass: { 29: 63, 47: 107, 50: 120 }[z], q: 2 / n })
   get('step').onclick = () => {
     if (manual) {
@@ -325,8 +348,11 @@ export function reaction(env) {
         (e) => {
           if (!drag || e.pointerId !== drag.id) return
           e.stopImmediatePropagation()
-          if (i === undefined) record(drag.depth + ((e.clientY - drag.y) * 1460) / Math.max(60, drag.scale))
-          else {
+          if (i === undefined) {
+            if (!drag.moving && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return
+            drag.moving = true
+            record(drag.depth + ((e.clientY - drag.y) * 1460) / Math.max(60, drag.scale))
+          } else {
             const y = drag.loc + toLocal(e).y - toLocal({ clientX: drag.x, clientY: drag.y }).y
             r.sites[i] = clamp(y, -0.965, 0.299)
             choose(i)
@@ -339,7 +365,11 @@ export function reaction(env) {
       })
       el.addEventListener(
         'pointerup',
-        () => {
+        (e) => {
+          if (drag && drag.id === e.pointerId && !drag.moving && i === undefined) {
+            r.sites[r.index] = clamp(toLocal(e).y, -0.965, 0.299)
+            choose(r.index)
+          }
           drag = null
         },
         true,
@@ -406,7 +436,7 @@ export function reaction(env) {
     }
     const story = !immersed
       ? progress > 0
-        ? t('已离液 · 保留沉积', 'Lifted · deposit retained')
+        ? t('已离液 · 进度保留', 'Lifted · progress saved')
         : t('等待接触', 'Before contact')
       : progress < 0.29
         ? t('接触界面', 'At the interface')
@@ -414,7 +444,7 @@ export function reaction(env) {
           ? t('电子转移', 'Electron transfer')
           : t('金属析出', 'Metal deposited')
     label.querySelector('b').textContent = (copper ? footprint(r.index) + ' · ' : '') + story
-    sub.textContent = say()
+    sub.textContent = !playing && resume() ? t('已暂停 · 可继续记录', 'Paused · resume recording') : say()
     output.textContent = (at / hz).toFixed(2) + ' s  /  ' + (length() / hz).toFixed(1) + ' s'
     clock.max = range()
     clock.value = at
@@ -435,8 +465,7 @@ export function reaction(env) {
       }
       const change = dirty || at !== frame
       if (change) refresh()
-      draw(change)
-      v.moveProbes?.()
+      if (draw(change)) v.moveProbes?.()
       picture.draw(w, h, progress, immersed, r.water, at / hz)
       dirty = false
     },
