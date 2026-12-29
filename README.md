@@ -17,6 +17,19 @@
 
 **Light and sound** · The film and some demonstrations contain bright flashes. The film is silent and starts on request. The museum has sound controls. These are educational simulations for virtual observation only. Do not attempt the reactions.
 
+## 15.0 · Eight experiments at two scales
+
+When the glare fades, where has the oxygen gone? Open **Atomic world → Lab link → Mg**. Drag the timeline from the burning ribbon to the white residue. Switch to **Oxygen** and follow two oxygen atoms into the magnesium oxide lattice.
+
+| [Burning magnesium](docs/atomic-world/magnesium.md) | [Potassium on water](docs/atomic-world/potassium.md) |
+|:---|:---|
+| [![Magnesium ribbon and the model of its reaction with oxygen](press/linked/en/magnesium.jpg)](press/linked/en/magnesium.jpg) | [![Potassium at the water surface alongside the particle model](press/linked/en/potassium.jpg)](press/linked/en/potassium.jpg) |
+| **Mg** · Check the electron balance. How many electrons do two magnesium atoms give up in total? | **K** · Select **Hydrogen**, rewind to first contact and follow the two marked hydrogen nuclei from water to H₂. |
+
+The other six linked views cover **copper on iron, the silver tree, tin crystals, golden rain, antimony sulfide and bismuth terraces**. The views share events on the timeline. Particle motion, relative scale and timing are illustrative. The electron counts describe the net reaction. [Read the model notes](docs/atomic-world/linked.md)
+
+These views are in the 15.0 source and its offline build. The public site and latest download may show an earlier release. After `npm run dev`, open [magnesium](http://127.0.0.1:5482/?lang=en#micro/reaction/12) or [potassium](http://127.0.0.1:5482/?lang=en#micro/reaction/19) locally.
+
 ## 14.5 · Atomic world
 
 [<img src="site/media/hydrogen-cloud.jpg" width="420" alt="Two lobes of a hydrogen 2p orbital. Colour encodes wavefunction sign.">](docs/atomic-world/cloud.md)
@@ -30,7 +43,7 @@ Open **Atomic world** in the 14.5 web or offline build. Take one simulated posit
 - [Atomic atlas](docs/atomic-world/atom.md) · Switch between ⁶³Cu and ⁶⁵Cu, then inspect Cu²⁺. Select a shell to see occupancy or scan a slice of ⁷Li.
 - [Emission spectra](docs/atomic-world/spectra.md) · Pin the hydrogen lines and switch to neon. Drag the wavelength ruler to inspect each energy gap.
 
-The [roadmap](docs/ROADMAP.md) covers all 119 demonstrations. Three metal displacement exhibits currently link the macro scene to a local redox model. The model notes explain the scope of each view.
+The [roadmap](docs/ROADMAP.md) covers all 119 demonstrations. The first three linked experiments explore metal displacement. The model notes explain the scope of each view.
 
 ## Follow the light
 
@@ -70,6 +83,8 @@ npm run preview
 ```
 
 Visit [the local homepage](http://127.0.0.1:5398/). Serve `publish/` as a static site. The self-contained file lands in `offline/`. [Build, test and release guide](CONTRIBUTING.md)
+
+Run `npm run test:micro` for the numerical checks, including atom and charge balance. After building, `node tests/linked-browser.mjs` checks the paired views in the offline file with Playwright. It inspects both rendered canvases and exercises the timeline.
 
 ## Help curate the next exhibit
 

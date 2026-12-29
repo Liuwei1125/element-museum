@@ -36,6 +36,12 @@ Each iteration should include a bilingual desktop and mobile check, an offline l
 
 每个阶段都要验证中英文、深浅主题、移动布局、离线启动、重播与科学误解风险。现象与模型按事件对齐，教学时间不得冒充实测。标本外观保持独立，轨道、核子或光谱模型只在明确选择的观察视图中展示。
 
+## 15.0.0 · 八件微距实验 / Eight linked exhibits
+
+[完整展线与证据](atomic-world/linked.md) · [镁带](atomic-world/magnesium.md) · [钾遇水](atomic-world/potassium.md) · [黄金雨与橙云](atomic-world/precipitate.md) · [铋晶光路](atomic-world/bismuth.md)
+
+五个新增展项与首批三个置换实验共用切换入口。镁和钾分开演示形式电子收支、物质去向及发光。实拍对照有独立的帧号、亮区和采样峰值记录。下一轮 15.x 继续核实资料来源、可用许可和独立复现条件。硫化锑、铋晶目前仍缺同条件离线连续实拍，黄金雨当前影片无声。
+
 ## 14.5.0 · 已实现的展项 / Implemented exhibits
 
 [铁、铜、银与锡的置换](atomic-world/redox.md) · [氢电子云](atomic-world/cloud.md) · [水中质子传递](atomic-world/protons.md) · [原子图和轻核分布](atomic-world/atom.md) · [放电和谱线](atomic-world/spectra.md) · [验收记录](VALIDATION.md)

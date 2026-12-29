@@ -5,6 +5,8 @@ import { spectra } from './spectra.js'
 import { protons } from './protons.js'
 import { cloud } from './cloud.js'
 import { atom } from './atom.js'
+import { choices, linked } from './moments.js'
+import { linkedScene } from './linked.js'
 import { reaction } from './reaction.js'
 import { makeBench } from './bench.js'
 import './world.css'
@@ -13,7 +15,7 @@ const chapters = {
   atom: [atom, 'Fingerprint', '原子结构', 'Atom'],
   cloud: [cloud, 'Scan', '电子云', 'Cloud'],
   protons: [protons, 'Waypoints', '质子接力', 'Protons'],
-  reaction: [reaction, 'FlaskConical', '界面反应', 'Redox'],
+  reaction: [reaction, 'FlaskConical', '实验联动', 'Lab link'],
   spectra: [spectra, 'Activity', '发射光谱', 'Spectra'],
 }
 
@@ -29,6 +31,8 @@ export function openWorld({
   storeTrack,
   pose,
   depth,
+  returnToLab,
+  throwPose,
   gas,
 }) {
   if (document.getElementById('micro-world')) return
@@ -56,13 +60,17 @@ export function openWorld({
   body.append(display, panel)
   win.append(head, body)
   document.body.append(win)
-  const relevantLab = [119, 47, 50].includes(demo)
+  const relevantLab = choices.includes(demo)
   const memo = {
     reaction: {
       id: relevantLab ? demo : 119,
       track,
-      phase: relevantLab ? phase : undefined,
-      pose: relevantLab ? pose : undefined,
+      throwPose,
+      sourceId: demo,
+      sourcePhase: phase,
+      sourcePose: pose,
+      phase: relevantLab && !linked.includes(demo) ? phase : undefined,
+      pose: relevantLab && !linked.includes(demo) ? pose : undefined,
       depth,
     },
     atom: { z: demo === 119 ? 29 : z, ...(demo === 98 ? { mass: 252 } : {}) },
@@ -194,7 +202,7 @@ export function openWorld({
   function show(key, patch) {
     if (ended) return
     if (!chapters[key]) key = Object.keys(chapters)[0]
-    const keep = active === key ? panel.scrollTop : 0
+    const keep = active === key && !patch?.id ? panel.scrollTop : 0
     slot?.dispose()
     slot = null
     bench.detach()
@@ -202,7 +210,10 @@ export function openWorld({
     // A link to a specific atom starts a fresh inspection. A tab switch keeps the prior selection.
     if (key === 'atom' && patch?.z) memo.atom = { turn: memo.atom.turn }
     Object.assign((memo[key] ??= {}), patch)
+    const link = key === 'reaction' && linked.includes(memo.reaction.id)
     win.dataset.screen = key
+    win.classList.toggle('mx-linked', link)
+    win.classList.toggle('mx-lab', key === 'reaction')
     const split = key === 'reaction' || key === 'spectra'
     deck.hidden = lower.hidden = !split
     stage.replaceChildren(canvas)
@@ -221,7 +232,8 @@ export function openWorld({
     width = height = 0
     size()
     try {
-      slot = chapters[key][0]({
+      const factory = link ? linkedScene : chapters[key][0]
+      slot = factory({
         stage,
         panel,
         tr,
@@ -235,6 +247,7 @@ export function openWorld({
         show,
         icon,
         updateHash,
+        returnToLab: track ? null : returnToLab,
         close,
       })
     } catch (e) {

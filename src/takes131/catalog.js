@@ -55,7 +55,8 @@ export const takes = [
     note: waterNote,
     keys: [
       [0, 0.026],
-      [24, 0.11, '接触', 'Contact'],
+      [15, 0.11, '入水附近', 'Entry region'],
+      [21, 0.129, '初闪', 'Early flare'],
       [32, 0.162],
       [84, 0.35, '火舌', 'Flame'],
       [177, 0.446, '声峰', 'Pop'],
@@ -76,7 +77,8 @@ export const takes = [
     note: waterNote,
     keys: [
       [0, 0.026],
-      [24, 0.11, '接触', 'Contact'],
+      [15, 0.11, '入水附近', 'Entry region'],
+      [21, 0.129, '初闪', 'Early flare'],
       [32, 0.162],
       [85, 0.35, '火光', 'Flare'],
       [177, 0.446, '声峰', 'Pop'],
@@ -129,7 +131,8 @@ export const takes = [
     keys: [
       [0, 0],
       [48, 0.065, '起燃', 'Ignite'],
-      [64, 0.196, '白热', 'Glare'],
+      [64, 0.196],
+      [70, 0.354, '亮区峰', 'Glare peak'],
       [97, 0.536],
       [123, 0.747, '余烬', 'Ember'],
       [144, 0.92],
@@ -301,7 +304,8 @@ export function takePhase(t, i) {
   for (let j = 1; j < points.length; j++) {
     const [a, p] = points[j - 1],
       [b, q] = points[j]
-    if (i <= b) return p + ((q - p) * Math.max(0, i - a)) / (b - a)
+    if (i === b) return q
+    if (i < b) return p + ((q - p) * Math.max(0, i - a)) / (b - a)
   }
   return points.at(-1)[1]
 }

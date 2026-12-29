@@ -82,6 +82,7 @@ import {
 } from 'lucide'
 
 import './appearance.css'
+import { choices as linkedLabs } from './micro/moments.js'
 import { openWorld } from './micro/index.js'
 import { exploration } from './trail/index.js'
 import { bindDeposits } from './trail/pick.js'
@@ -156,7 +157,8 @@ const shots = import.meta.glob('./scenes/*.webp', { import: 'default', eager: tr
 const macroPosters = import.meta.glob('./macro-posters/*.webp', { eager: true, import: 'default' })
 const poster = (z) =>
   lab ? macroPosters['./macro-posters/' + z + '.webp'] || shots['./scenes/' + z + '.webp'] : photo(z)
-const fromHome = /^https?:$/.test(location.protocol) && new URLSearchParams(location.search).get('from') === 'home'
+const fromHome =
+  /^https?:$/.test(location.protocol) && new URLSearchParams(location.search).get('from') === 'home'
 if (fromHome) {
   const home = $('#home')
   home.title = '返回官网'
@@ -689,8 +691,14 @@ function panel(which) {
   const link = (url, n) =>
     `<a href="${url}" rel="noopener noreferrer" target="_blank">${n}${icon('ExternalLink')}</a>`
   const thermalSources =
-    link('https://github.com/Bowserinator/Periodic-Table-JSON/tree/a4859536499c2cb7ddf2666d8273e4ec98084d0a', 'Bowserinator &amp; contributors · Periodic Table JSON') +
-    link('https://creativecommons.org/licenses/by-sa/3.0/', tr('CC BY-SA 3.0 · 物性摘录与单位换算', 'CC BY-SA 3.0 · Selected physical data, units converted'))
+    link(
+      'https://github.com/Bowserinator/Periodic-Table-JSON/tree/a4859536499c2cb7ddf2666d8273e4ec98084d0a',
+      'Bowserinator &amp; contributors · Periodic Table JSON',
+    ) +
+    link(
+      'https://creativecommons.org/licenses/by-sa/3.0/',
+      tr('CC BY-SA 3.0 · 物性摘录与单位换算', 'CC BY-SA 3.0 · Selected physical data, units converted'),
+    )
   if (which === 'archive') {
     title = tr('元素档案', 'Element profile')
     const mass = e.mass.startsWith('[')
@@ -842,11 +850,30 @@ function micro(tab, previous, gas) {
   if (!viewer) return
   if (viewer.playing && lab) player.play()
   const demo = lab ? activeDemo : null
-  tab ??= [119,47,50].includes(demo) ? 'reaction' : demo===10||(!lab&&[10,1].includes(current.z)) ? 'spectra' : 'atom'
-  const phase = lab ? Number($('#scrub')?.value)/1000 : 0
-  openWorld({viewer,icon,z:current.z,tab,demo,previous,gas,
-    phase:previous||!lab ? undefined:phase,pose:viewer.capturePose(),
-    depth:viewer.model.handle?.depth})
+  tab ??= linkedLabs.includes(demo)
+    ? 'reaction'
+    : demo === 10 || (!lab && [10, 1].includes(current.z))
+      ? 'spectra'
+      : 'atom'
+  const phase = lab ? player.phase : 0
+  openWorld({
+    viewer,
+    icon,
+    z: current.z,
+    tab,
+    demo,
+    previous,
+    gas,
+    phase: previous || !lab ? undefined : phase,
+    pose: viewer.capturePose(),
+    returnToLab(id, time, pose) {
+      if (!lab || activeDemo !== id) select(id, false, true)
+      player.seekPhase(time)
+      if (pose) viewer.restorePose({ ...pose, nd: viewer.model.nd ?? 0 })
+    },
+    throwPose: demo === 19 ? viewer.model.handle?.throwPose : undefined,
+    depth: viewer.model.handle?.depth,
+  })
 }
 const cmds = {
   micro: () => micro(),
@@ -997,24 +1024,28 @@ function route() {
   const path = location.hash.slice(1).toLowerCase()
   if (path.startsWith('micro/') && viewer) {
     if (tourIndex >= 0 || document.body.classList.contains('full')) setFull(false)
-    const [,tab,value] = path.split('/')
-    let z = elements.find(e=>e.symbol.toLowerCase()===value)?.z ?? current?.z ?? 29
-    if (tab==='reaction') {
-      const id=[47,50].includes(+value) ? +value : 119
-      z=id===119?26:id
-      select(z,true,true,id===119)
-      micro(tab, '#lab/'+el(z).symbol+(id===119?'/CuSO4':''))
+    const [, tab, value] = path.split('/')
+    let z = elements.find((e) => e.symbol.toLowerCase() === value)?.z ?? current?.z ?? 29
+    if (tab === 'reaction') {
+      const which = Number(value) || elements.find((e) => e.symbol.toLowerCase() === value)?.z
+      const id = linkedLabs.includes(which) ? which : 119
+      z = id === 119 ? 26 : id
+      select(z, true, true, id === 119)
+      micro(tab, '#lab/' + el(z).symbol + (id === 119 ? '/CuSO4' : ''))
     } else {
-      const mix=tab==='spectra'&&value==='mix'
-      if (tab==='cloud'||tab==='protons') z=1
-      if (tab==='spectra') z=value==='ne'||mix?10:1
-      select(z,true,mix)
-      micro(tab, (mix?'#lab/':'#')+el(z).symbol, value)
+      const mix = tab === 'spectra' && value === 'mix'
+      if (tab === 'cloud' || tab === 'protons') z = 1
+      if (tab === 'spectra') z = value === 'ne' || mix ? 10 : 1
+      select(z, true, mix)
+      micro(tab, (mix ? '#lab/' : '#') + el(z).symbol, value)
     }
     return
   }
   if (path.startsWith('show/')) {
-    const index = Math.max(0, reel.findIndex((z) => el(z).symbol.toLowerCase() === path.slice(5)))
+    const index = Math.max(
+      0,
+      reel.findIndex((z) => el(z).symbol.toLowerCase() === path.slice(5)),
+    )
     if (viewer) startShow(index)
     else select(reel[index], true, true)
     return
@@ -1028,9 +1059,9 @@ function route() {
     return
   }
   if (path.startsWith('studio/')) {
-    const e=elements.find(e=>e.symbol.toLowerCase()===path.slice(7)) ?? el(83)
-    select(e.z,true,false)
-    if(viewer)photoStudio(viewer,e,icon)
+    const e = elements.find((e) => e.symbol.toLowerCase() === path.slice(7)) ?? el(83)
+    select(e.z, true, false)
+    if (viewer) photoStudio(viewer, e, icon)
     return
   }
   const mode = path.startsWith('lab/')

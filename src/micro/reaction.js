@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { gallery, bindGallery } from './moments.js'
 import { interfaceScene, metals } from './metal.js'
 import { s } from '../experiments/energy.js'
 import './reaction.css'
@@ -55,7 +56,7 @@ export function reaction(env) {
   const status = t('电子收支示意', 'Net electron balance')
   const btn = (name, label) => '<button data-rx="' + name + '">' + label + '</button>'
   const formula = donor + ' + ' + spec() + ' → ' + donor + '²⁺ + ' + (n === 2 ? '2' : '') + acceptor
-  panel.innerHTML = `<div class="mw-kicker">01　/　${t('金属置换', 'DISPLACEMENT')}</div>
+  panel.innerHTML = `${gallery(id, t)}<div class="mw-kicker">${t('金属置换', 'DISPLACEMENT')}</div>
     <h3>${t('谁得到了电子？', 'Who gains electrons?')}</h3>
     <div class="mw-row rx-select">${[119, 47, 50].map((i) => '<button data-rx-id="' + i + '" aria-pressed="' + (i === id) + '">' + metals[i].donor + ' / ' + metals[i].acceptor + '</button>').join('')}</div>
     ${
@@ -105,6 +106,7 @@ export function reaction(env) {
       <details class="rx-more"><summary>${t('模型与依据', 'About the model')}</summary>
       <p>${t('界面展示一个配平单元。亮带只表示金属内的净电子传递方向。省略旁观离子与大部分溶剂。色彩、间距和节奏为示意，局部进度不代表膜厚或粒子数。', 'One balanced unit. Light indicates net electron transport inside the conductor. Spectator ions and most water are omitted. Colors, spacing and timing are schematic. Progress is neither thickness nor a particle count.')}</p>
       <a target="_blank" rel="noopener" href="${id === 119 ? 'https://www.sciencedirect.com/science/article/abs/pii/S0304386X04001835' : id === 47 ? 'https://chem.washington.edu/lecture-demos/replacement-reaction-silver-copper' : 'https://github.com/Liuwei1125/element-museum/blob/v13.3.5/docs/study-refs.json'}">${t('查阅来源', 'Reference')} ↗</a></details>`
+  bindGallery(panel, id, show)
   c.setAttribute('aria-label', names[id])
   const legend = (into, n, name) => {
     const el = document.createElement('div')
@@ -470,6 +472,11 @@ export function reaction(env) {
       dirty = false
     },
     dispose() {
+      // A remounted transport starts with a fresh HTML range. Its previous
+      // data-frame must not survive until the first animation frame.
+      delete panel.dataset.frame
+      delete panel.dataset.progress
+      delete panel.dataset.inLiquid
       saveIndex()
       ;(r.poses ??= {})[id] = v.capturePose()
       picture.dispose()

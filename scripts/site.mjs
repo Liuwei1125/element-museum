@@ -103,6 +103,14 @@ function home(ch) {
 <div class="bottom"><a class="more" href="${entry}#micro/protons">${t('Proton relay', '质子接力')} ${arrow}</a><a class="more" href="${entry}#micro/reaction/119">${t('Copper on iron', '铁片析铜')} ${arrow}</a><a class="more" href="${entry}#micro/spectra/ne">${t('Neon lines', '氖的谱线')} ${arrow}</a></div></div>
 <a class="orbital" href="${entry}#micro/cloud"><img src="${p}media/hydrogen-cloud.jpg" width="1407" height="1236" loading="lazy" alt="${t('Blue and amber lobes of the hydrogen 2p orbital', '氢原子 2p 轨道的两瓣电子云')}">
 <small>H　2p<sub>z</sub>　 /　${t('Color shows wavefunction sign', '颜色区分波函数正负')}</small></a>
+</div>
+<div class="wrap linked-lab" id="linked">
+<div><h3 class="tag">${t('8 experiments · Two scales', '八组实验 · 宏微联动')}</h3>
+<p>${t('Drag the timeline to compare a reaction with its particle model.', '拖动时间轴，对照实验现象与微观模型。')}</p></div>
+<a href="${entry}#micro/reaction/12"><span class="tile" aria-hidden="true"><small>12</small><strong>Mg</strong></span>
+<span><b>${t('Burning magnesium', '镁带燃烧')}</b><small>${t('Follow oxygen into the white ash.', '白光褪去，氧留在了哪里？')}</small></span>${arrow}</a>
+<a href="${entry}#micro/reaction/19"><span class="tile" aria-hidden="true"><small>19</small><strong>K</strong></span>
+<span><b>${t('Potassium on water', '钾遇水')}</b><small>${t('Trace the hydrogen back to water.', '从氢气分子追溯到水中的氢。')}</small></span>${arrow}</a>
 </div></section>
 <section class="feature" id="visit"><div class="wrap feature-inner"><div class="photo"><img src="${p}media/c.webp" alt="${t('Rendered brilliant-cut diamond', '三维渲染的明亮式切割钻石')}" width="1512" height="1280" loading="lazy"></div><div>
 <div class="tag">${t('The photography studio', '科学摄影室')}</div>

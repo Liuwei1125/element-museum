@@ -173,13 +173,14 @@ export function hopperGrowth() {
   const u = mat.uniforms
   u.rise = { value: 0 }
   u.air = { value: 0 }
+  u.filmProbe = { value: -1 }
   u.up = { value: v(0, 1, 0).applyQuaternion(crystal.quaternion.clone().invert()) }
   u.labMap = { value: null }
   u.sideKey = { value: 0 }
   stage.add(hopperBench(u.azimuth, u.sideKey))
   mat.defines = { DISK: 1 }
   mat.fragmentShader =
-    'uniform float rise,air,sideKey;uniform vec3 up;uniform sampler2D labMap;\n' +
+    'uniform float rise,air,sideKey,filmProbe;uniform vec3 up;uniform sampler2D labMap;\n' +
     mat.fragmentShader
       .replace(
         'vec3 n=normalize(N)',
@@ -212,6 +213,12 @@ export function hopperGrowth() {
   h+=.56*(optical-1.)+.056*layer-.023*rim;
   h+=.061*(shelf-.5)+.046*rim+.019*(streak-.5);
   vec3 irid=palette(h);
+  // Optional optical control. Surface grain perturbs the reference film.
+  if(filmProbe>=0.){
+    float delay=filmProbe*(1.+.035*layer-.015*rim+.023*(shelf-.5));
+    irid=.06+.94*(.5+.5*cos(6.2831853*delay/vec3(644.,530.,445.)));
+    oxide=smoothstep(0.,128.,filmProbe)*smoothstep(.006,.084,dry);
+  }
   irid=mix(irid,vec3(.591,.421,.219),tarnish*.69);
   vec3 metal=mix(vec3(.514,.608,.565),mix(irid,vec3(.714,.671,.64),.038+.077*rim),oxide);
   metal*=1.-.41*exp(-dry*26.);
@@ -488,6 +495,9 @@ export function hopperGrowth() {
   return {
     root,
     focusPoint,
+    setFilmProbe(delay) {
+      u.filmProbe.value = delay
+    },
     setLight: model.setLight,
     setStudio(active) {
       u.sideKey.value = Number(active)

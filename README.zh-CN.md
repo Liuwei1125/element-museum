@@ -17,6 +17,19 @@
 
 **观看提示**　宣传片和部分演示含短暂强光。短片无声，手动播放。馆内音量可调。所有操作仅供虚拟观察，请勿在现实中尝试。
 
+## 15.0 · 八组实验，宏微联动
+
+白光褪去后，氧留在了哪里？打开 **微观世界 → 实验联动 → Mg**，拖动时间轴，从燃烧的镁带看到白色残灰。切换到 **氧的去向**，找出两个氧原子在氧化镁晶格中对应的位置。
+
+| [镁带燃烧](docs/atomic-world/magnesium.md) | [钾遇水](docs/atomic-world/potassium.md) |
+|:---|:---|
+| [![并排观察镁带燃烧和镁与氧的反应模型](press/linked/zh/magnesium.jpg)](press/linked/zh/magnesium.jpg) | [![水面上的钾和对应的微观粒子模型](press/linked/zh/potassium.jpg)](press/linked/zh/potassium.jpg) |
+| **Mg**　切换到「电子收支」，看看两个镁原子一共交出了几个电子。 | **K**　选择「追踪氢」，回到接触水面的瞬间，看看水中两个被标记的氢核如何组成 H₂。 |
+
+另外六组是 **铁片析铜、银树、锡晶、黄金雨、硫化锑和铋晶出液**。两侧画面按关键事件同步，粒子运动、相对尺寸和时间均为教学示意，电子收支表示净反应。[查看八组模型的依据与边界](docs/atomic-world/linked.md)
+
+这些功能随 15.0 源码和对应的离线构建提供。官网与最新下载页可能仍是较早版本。运行 `npm run dev` 后，可直接在本机进入[镁带燃烧](http://127.0.0.1:5482/?lang=zh#micro/reaction/12)或[钾遇水](http://127.0.0.1:5482/?lang=zh#micro/reaction/19)。
+
 ## 14.5 · 走进微观世界
 
 [<img src="site/media/hydrogen-cloud.jpg" width="420" alt="氢原子 2p 轨道的概率密度投影，两色表示波函数的正负">](docs/atomic-world/cloud.md)
@@ -30,7 +43,7 @@
 - [原子结构](docs/atomic-world/atom.md)　选 ⁶³Cu 和 ⁶⁵Cu，再试 Cu²⁺。点电子图查看亚层，切到 ⁷Li 扫描核子分布。
 - [发射光谱](docs/atomic-world/spectra.md)　固定氢的红线，切换到纯氖。拖动波长尺，观察每条谱线对应的能级差。
 
-[长期规划](docs/ROADMAP.md)收录全部 119 项演示的选题。当前有三项金属置换联动。电子云、核子分布及界面动画均为有明确适用范围的科学可视化。
+[长期规划](docs/ROADMAP.md)收录全部 119 项演示的选题。首批三组联动展示金属置换。电子云、核子分布及界面动画均为有明确适用范围的科学可视化。
 
 ## 看看光在哪里停留
 
@@ -70,6 +83,8 @@ npm run preview
 ```
 
 打开[本地官网](http://127.0.0.1:5398/)。静态网站在 `publish/`，独立单文件在 `offline/`。详见[构建、测试与发布](CONTRIBUTING.md)。
+
+运行 `npm run test:micro` 可检查数值模型、原子与电荷守恒。构建后运行 `node tests/linked-browser.mjs`，使用 Playwright 打开离线版，检查两侧实际渲染的画面和时间轴操作。
 
 ## 一起完善馆藏
 

@@ -6,6 +6,12 @@
 
 The [MIT licence](../LICENSE) covers original project code. The media and data have separate terms. Find an asset by its source path in the manifest, then keep its author credit, source links, licence and description of edits with your copy. Adaptations of ShareAlike works retain the stated licence. A file tagged `Project material` is a museum render or a generated effect. This provenance tag does not grant additional reuse rights.
 
+## 15.0 实验联动 / Lab link
+
+本版双屏对照复用清单中已有的 3 段视频及 4 张照片。镁带与钾遇水的逐帧对照还展示了两条由馆内片段提取的曲线。[测量方法](atomic-world/linked.md)与原始片段的署名一并保留。图表仅列出帧级统计量。新增宣传图为模拟画面，不包含原视频帧。
+
+The viewer uses the original credits and licences for the three film cuts and four photographs. The frame summaries in `src/micro/recorded.json` are measurements of the museum cuts of the magnesium and potassium demonstrations by Bergische Universität Wuppertal. See `mg-front.mp4` and `k-side.mp4` in the manifest for authors, source pages, edits and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
 ## 公开版收录范围 · Public inventory
 
 The inventory covers the museum's source media under `src/` and the thermal table. It excludes launch artwork, distribution bundles and external references. Counts refer to files. Multiple views, cuts and sounds can come from a single recording.

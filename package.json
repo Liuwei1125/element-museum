@@ -1,6 +1,6 @@
 {
   "name": "element-museum",
-  "version": "14.5.0",
+  "version": "15.0.0",
   "type": "module",
   "private": true,
   "scripts": {
@@ -12,11 +12,12 @@
     "preview": "node scripts/serve.mjs",
     "audit": "node scripts/audit-assets.mjs",
     "test": "npm run audit && node tests/verify.mjs && node scripts/audit-assets-dist.mjs && npm run test:micro",
-    "test:browser": "node tests/browser.mjs && node scripts/test-museum.mjs && node tests/atomic-browser.mjs && node tests/spectra-browser.mjs && node tests/atlas-browser.mjs",
+    "test:browser": "node tests/browser.mjs && node scripts/test-museum.mjs && node tests/atomic-browser.mjs && node tests/spectra-browser.mjs && node tests/atlas-browser.mjs && node tests/linked-browser.mjs && node tests/linked-gesture.mjs",
+    "press:linked": "node tools/plates/linked.mjs",
     "press:images": "node tools/plates/press.mjs",
     "press:render": "node tools/plates/export.mjs",
     "bundle": "npm test && python3 scripts/release.py",
-    "test:micro": "node tests/dip.mjs && node tests/cloud.mjs && node tests/protons.mjs && node tests/atom.mjs && node tests/lines.mjs"
+    "test:micro": "node tests/dip.mjs && node tests/cloud.mjs && node tests/protons.mjs && node tests/atom.mjs && node tests/lines.mjs && node tests/linked.mjs"
   },
   "dependencies": {
     "lucide": "0.562.0",

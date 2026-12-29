@@ -113,6 +113,12 @@ export function theatre(viewer, icon, advance) {
   }
   return {
     play,
+    get phase() {
+      return Math.min(t, 1)
+    },
+    seekPhase(value) {
+      go(Math.min(1, Math.max(0, value)))
+    },
     refreshLanguage() {
       if (!viewer) return
       stages.forEach((button, i) => {

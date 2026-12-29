@@ -1,5 +1,13 @@
 # Museum history · 版本记录
 
+## 15.0.0 · Eight linked exhibits / 八件微距实验
+
+- Follow the oxygen in a magnesium flame and trace the hydrogen released by potassium in water. 镁带和钾遇水分别追踪电子收支、晶格和界面产物。触水相位跟随投掷。
+- Isolate a lead iodide platelet or a floc of antimony sulfide. Inspect bismuth terraces, two reflected rays and an A7 lattice. 点选金片或橙色絮团，改变示例氧化层的厚度与入射角。
+- Step through film frames and compare recorded brightness and audio peaks with the model. 三段离线视频中两段有现场音轨，另两项以照片对照。新增双语截图、主站入口与手势回归。
+
+[Exhibit notes / 展项说明](docs/atomic-world/linked.md) · [Captured views / 版本配图](press/linked/README.md)
+
 ## 14.5.0 · Atomic world / 微观世界
 
 - **14.5** · Compare four hydrogen lines and fifteen neon lines. 氢与氖放电、混合气体触控、谱线对照、能级与光子能量。

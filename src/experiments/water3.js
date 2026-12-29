@@ -1654,6 +1654,8 @@ export function water(z) {
       deform(0, 1, 0)
     },
     drop(point, velocity) {
+      // Snapshot launch inputs before transforming them into tank coordinates.
+      handle.throwPose = { point: point.clone(), velocity: velocity?.clone() }
       dragging = false
       local(point, start)
       start.y = clamp(start.y, 0.111, 1.61)
@@ -1740,6 +1742,8 @@ export function water(z) {
       at.y =
         (k ? 0.033 : 0.047) * consumed + 0.034 * exp(-22 * t) * cos(86 * t) + 0.014 * cos(111 * t) * reaction
     }
+    // Complete the impact continuously from the end of the potassium arc.
+    if (k && !dragging && t >= 0) at.y += 0.018 * (1 - s(t, 0, 0.012))
     object.rotation.set(0.296 + min(p, 0.56) * 3.42, 0.363 + 4.59 * p, 0.18 + min(p, 0.317) * 4.14)
     transform(at, object.position)
     const melt = s(t, 0, 0.086)
