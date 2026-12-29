@@ -1,0 +1,369 @@
+.mw-stage:has(.atom-overlay) {
+  background:
+    radial-gradient(ellipse at 32% 47%, #64271653, transparent 42%),
+    radial-gradient(ellipse at 64% 46%, #15366a80, transparent 49%), #040913;
+}
+.atom-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: #e7f2ff;
+}
+.atom-overlay button {
+  pointer-events: auto;
+  border: 1px solid #a9cce82e;
+  background: #091323a8;
+  backdrop-filter: blur(12px);
+  color: #daeaff;
+  height: 37px;
+  border-radius: 9px;
+  padding: 0 12px;
+  gap: 7px;
+  font-size: 13px;
+}
+.atom-overlay button:hover,
+.atom-overlay button[aria-pressed='true'] {
+  border-color: #9cdedf77;
+  color: #a6fff4;
+  background: #244047ae;
+}
+.atom-overlay button:disabled {
+  opacity: 0.48;
+}
+.atom-overlay .mw-legend {
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.atom-symbol {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #f3f5ff;
+  margin-top: 6px;
+  font: 460 clamp(33px, 4vw, 64px) / 1.05 system-ui;
+  letter-spacing: -0.01em;
+}
+.atom-symbol span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: end;
+}
+.atom-overlay .atom-symbol b {
+  display: block;
+  font: 500 0.35em/1 var(--mono);
+  color: #aec1d5;
+  margin: 0;
+}
+.atom-symbol sup {
+  align-self: flex-start;
+  font-size: 0.62em;
+  color: #a2ffef;
+  letter-spacing: 0.06em;
+}
+.atom-key,
+.atom-controls {
+  display: flex;
+  gap: 6px;
+  position: absolute;
+}
+.atom-controls {
+  right: 19px;
+  top: 18px;
+}
+.atom-controls [data-at='turn'],
+.atom-controls [data-at='reset'] {
+  padding: 0;
+  width: 37px;
+}
+.atom-key {
+  bottom: 46px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.atom-key b {
+  font: 600 15px var(--mono);
+  color: white;
+}
+.atom-key i {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 12px #68b5ff99;
+  background: #75c4ff;
+  border-radius: 50%;
+}
+.atom-key [data-at='type1'] i {
+  background: #ff8854;
+  box-shadow: 0 0 12px #fa753999;
+}
+.atom-aside {
+  container-type: inline-size;
+}
+.atom-selector {
+  display: grid;
+  grid-template-columns: 36px 1fr 36px;
+  gap: 6px;
+  align-items: stretch;
+}
+.atom-selector select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font:
+    500 16px/1.25 'Element Glyphs',
+    system-ui;
+  background-color: var(--mw-soft);
+  cursor: pointer;
+  color: var(--mw-ink);
+  padding-inline: 9px;
+}
+.atom-selector option {
+  background-color: var(--mw-panel);
+  color: var(--mw-ink);
+}
+.atom-selector button {
+  width: 36px;
+  padding: 0;
+}
+.atom-caption {
+  font-size: 13px;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 17px 0 8px;
+}
+.atom-caption span {
+  color: var(--mw-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.atom-options,
+.atom-shells,
+.atom-boxes,
+.atom-counts {
+  display: flex;
+  gap: 5px;
+}
+.atom-options {
+  flex-wrap: wrap;
+}
+.atom-options button {
+  min-width: 45px;
+  padding: 5px 10px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.atom-counts {
+  margin-top: 17px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px 0 14px;
+  border-bottom: 1px solid var(--mw-line);
+}
+.atom-counts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  color: var(--mw-accent);
+}
+.atom-counts > div + div {
+  border-left: 1px solid var(--mw-line);
+}
+.atom-counts > div:first-child {
+  color: #ff9867;
+}
+.atom-counts > div:nth-child(2) {
+  color: #87caff;
+}
+[data-theme='light'] .atom-counts > div:first-child {
+  color: #ae4211;
+}
+[data-theme='light'] .atom-counts > div:nth-child(2) {
+  color: #15619b;
+}
+.atom-counts b {
+  font: 500 24px/1.1 var(--mono);
+}
+.atom-counts small {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.atom-aside .atom-delta {
+  font-size: 12px;
+  color: var(--mw-accent);
+  margin: 8px 0;
+}
+.atom-aside .atom-config {
+  font: 500 17px/1.5 var(--mono);
+  letter-spacing: 0.01em;
+  color: var(--mw-ink);
+  margin: 4px 0 11px;
+  overflow-wrap: anywhere;
+}
+.atom-shells button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--mono);
+  padding: 5px 1px;
+}
+.atom-shells small {
+  font-size: 10px;
+  opacity: 0.78;
+}
+.atom-shells b {
+  font-size: 15px;
+  line-height: 1.1;
+  font-weight: 500;
+}
+.atom-boxes {
+  flex-direction: column;
+}
+.atom-boxes button {
+  justify-content: flex-start;
+  gap: 5px;
+  padding: 6px;
+  color: var(--mw-muted);
+}
+.atom-boxes b {
+  width: 36px;
+  flex: none;
+  text-align: left;
+  font: 500 14px var(--mono);
+}
+.atom-block {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+}
+.atom-box {
+  height: 26px;
+  width: min(14%, 30px);
+  padding: 0 2px;
+  background: var(--mw-panel);
+  border: 1px solid var(--mw-line);
+  border-radius: 4px;
+  font:
+    600 15px/1 Arial,
+    sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.atom-density,
+.atom-aside details {
+  border-top: 1px solid var(--mw-line);
+  margin-top: 16px;
+}
+.atom-density > button {
+  margin-right: 6px;
+  margin-top: 8px;
+}
+.atom-density .atom-options button {
+  flex: 1 0 20%;
+  min-width: 47px;
+  padding-inline: 5px;
+}
+.atom-quantile {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  margin-top: 9px;
+  color: var(--mw-muted);
+}
+.atom-quantile i {
+  flex: 1;
+  height: 5px;
+  border-radius: 4px;
+  background: var(--mw-soft);
+}
+.atom-quantile b {
+  display: block;
+  height: 5px;
+  background: #ff905b;
+  border-radius: 4px;
+}
+.atom-quantile + .atom-quantile b {
+  background: #72bdff;
+}
+.atom-aside summary {
+  cursor: pointer;
+  color: var(--mw-accent);
+  font-size: 13px;
+  padding: 14px 0;
+}
+@container (max-width:278px) {
+  .atom-boxes b {
+    width: 29px;
+    font-size: 12px;
+  }
+  .atom-box {
+    font-size: 13px;
+  }
+  .atom-counts small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 880px) and (orientation: portrait), (max-width: 729px), (max-height: 560px) {
+  .atom-controls {
+    top: 9px;
+    right: 10px;
+    gap: 4px;
+  }
+  .atom-overlay button {
+    height: 31px;
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  .atom-controls [data-at='turn'],
+  .atom-controls [data-at='reset'] {
+    width: 31px;
+  }
+  .atom-controls svg {
+    width: 16px;
+    height: 16px;
+  }
+  .atom-key {
+    bottom: 27px;
+    gap: 5px;
+  }
+  .atom-overlay .mw-legend {
+    font-size: 10px;
+    top: 11px;
+  }
+  .atom-symbol {
+    font-size: 32px;
+  }
+  .atom-key b {
+    font-size: 13px;
+  }
+  .atom-counts {
+    padding: 0 0 9px;
+    margin-top: 12px;
+  }
+  .atom-caption {
+    margin-top: 12px;
+  }
+  .atom-aside .mw-kicker {
+    font-size: 10px;
+    margin-bottom: 7px;
+  }
+}
+@media (max-height: 560px) and (max-width: 729px) {
+  .atom-overlay .mw-hint {
+    display: none;
+  }
+  .atom-key {
+    bottom: 6px;
+  }
+  .atom-overlay button {
+    height: 27px;
+  }
+}

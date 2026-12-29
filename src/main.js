@@ -82,6 +82,7 @@ import {
 } from 'lucide'
 
 import './appearance.css'
+import { openWorld } from './micro/index.js'
 import { exploration } from './trail/index.js'
 import { bindDeposits } from './trail/pick.js'
 import { openCabinet } from './cabinet/index.js'
@@ -419,7 +420,7 @@ function select(z, initial = false, mode = lab, secondary = false) {
   if (changed) {
     lab = mode
     document.body.classList.toggle('lab', lab)
-    for (const node of document.querySelectorAll('.modes button'))
+    for (const node of document.querySelectorAll('.modes button:not(#micro-open)'))
       node.setAttribute('aria-pressed', (node.dataset.cmd === 'laboratory') === lab)
     $('[data-cmd=gallery]').innerHTML = icon('LayoutGrid') + galleryTitle()
     $('#gallery').setAttribute('aria-label', galleryTitle())
@@ -837,7 +838,18 @@ dialog.onclose = () => {
     prevFocus?.focus({ preventScroll: true })
   }
 }
+function micro(tab, previous, gas) {
+  if (!viewer) return
+  if (viewer.playing && lab) player.play()
+  const demo = lab ? activeDemo : null
+  tab ??= [119,47,50].includes(demo) ? 'reaction' : demo===10||(!lab&&[10,1].includes(current.z)) ? 'spectra' : 'atom'
+  const phase = lab ? Number($('#scrub')?.value)/1000 : 0
+  openWorld({viewer,icon,z:current.z,tab,demo,previous,gas,
+    phase:phase || undefined,pose:viewer.capturePose(),
+    depth:viewer.model.handle?.depth})
+}
 const cmds = {
+  micro: () => micro(),
   cabinet: () => {
     if (viewer && !lab) openCabinet(viewer, current, icon, (z) => select(z, false, false))
   },
@@ -983,6 +995,23 @@ function dust() {
 let openRotunda
 function route() {
   const path = location.hash.slice(1).toLowerCase()
+  if (path.startsWith('micro/') && viewer) {
+    const [,tab,value] = path.split('/')
+    let z = elements.find(e=>e.symbol.toLowerCase()===value)?.z ?? current?.z ?? 29
+    if (tab==='reaction') {
+      const id=[47,50].includes(+value) ? +value : 119
+      z=id===119?26:id
+      select(z,true,true,id===119)
+      micro(tab, '#lab/'+el(z).symbol+(id===119?'/CuSO4':''))
+    } else {
+      const mix=tab==='spectra'&&value==='mix'
+      if (tab==='cloud'||tab==='protons') z=1
+      if (tab==='spectra') z=value==='ne'||mix?10:1
+      select(z,true,mix)
+      micro(tab, (mix?'#lab/':'#')+el(z).symbol, value)
+    }
+    return
+  }
   if (path.startsWith('show/')) {
     const index = Math.max(0, reel.findIndex((z) => el(z).symbol.toLowerCase() === path.slice(5)))
     if (viewer) startShow(index)
@@ -1016,6 +1045,8 @@ document.addEventListener('pointerdown', (ev) => {
   }
 })
 window.onhashchange = () => {
+  $('#micro-world')?.leave()
+  if ($('#dip[open]')) $('#dip [data-dip="close"]').click()
   // Hand back the shared canvas synchronously before another route acquires it.
   $('#showcase[open],#rotunda[open]')?.leaveForNavigation()
   const cameraDialog = $('#studio')

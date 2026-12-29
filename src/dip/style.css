@@ -401,3 +401,5 @@
     display: none;
   }
 }
+#dip button[data-dip=micro]{color:var(--aqua);font-size:12px;padding-inline:6px}
+@media(max-width:420px){#dip [data-dip=micro]+strong{display:none}}

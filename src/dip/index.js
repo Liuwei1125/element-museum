@@ -1,5 +1,6 @@
 import { Vector2, Vector3 } from 'three'
 import { tr } from '../i18n/index.js'
+import { openWorld } from '../micro/index.js'
 import { dipSound } from './sound.js'
 import './style.css'
 
@@ -48,7 +49,7 @@ export function openDip(view, fx, icon, restore) {
  <input type="range" id="dip-depth" min="0" max="1000" value="0">
  <div class="dip-presets">${[tr('提起', 'Lift'), tr('半浸', 'Half'), tr('浸到底', 'Lower')].map((label, i) => `<button data-place="${i * 500}">${label}</button>`).join('')}</div></div>
  <div class="dip-stats">${stat('wet', tr('浸没比例', 'In liquid'))}${stat('coverage', tr('模拟覆盖', 'Coating'))}${stat('sediment', tr('脱落碎屑', 'Flakes'))}</div>
- <div class="dip-line"><strong>${tr('操作轨迹', 'Depth history')}</strong><span id="dip-mode"></span></div>
+ <div class="dip-line"><button data-dip="micro">${icon('Fingerprint')}${tr('微观世界 · 取样','Atomic view')}</button><strong>${tr('操作轨迹', 'Depth history')}</strong><span id="dip-mode"></span></div>
  <svg class="dip-graph" viewBox="0 0 300 66" preserveAspectRatio="none" aria-hidden="true"><path d="M0 33H300 M75 0V66 M150 0V66 M225 0V66" stroke="currentColor" opacity=".18" stroke-dasharray="3 4"/><path class="dip-fill"/><path class="dip-trace"/><path class="dip-index" d="M0 0V66"/></svg>
  <div class="dip-play">${button('pause', 'Play', tr('开始', 'Start'), true)}${button('replay', 'Repeat', tr('重播', 'Replay'), true)}<button data-dip="rate" aria-label="${tr('模拟速度', 'Simulation speed')}">1×</button>${button('next', 'ChevronRight', tr('步进一帧', 'Step one frame'))}${button('reset', 'RotateCcw', tr('清空', 'Clear'))}</div>
  <div class="dip-file">${button('save', 'Bookmark', tr('保存到本机', 'Save locally'), true)}${button('load', 'History', tr('重放存档', 'Play saved'), true)}</div>
@@ -340,6 +341,21 @@ export function openDip(view, fx, icon, restore) {
       e.preventDefault()
       toggle()
     }
+  }
+  control('micro').onclick = () => {
+    pause()
+    openWorld({viewer:view,icon,z:29,demo:119,tab:'reaction',pose:view.capturePose(),
+      track:{samples:samples.slice(),frame},
+      storeTrack:({dip})=>{
+        if(!dip || closed || !dip.edited) return
+        samples=dip.samples.slice()
+        frame=dip.at
+        current=target=samples[frame-1]??0
+        slider.value=current
+        stats=model.seekDip(samples,frame)
+        playback=frame<samples.length
+        status()
+      }})
   }
   control('view').onclick = framing
   control('in').onclick = () => view.zoomBy(1.22)

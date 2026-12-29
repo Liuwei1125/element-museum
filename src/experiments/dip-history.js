@@ -159,6 +159,29 @@ export function manualDip({ bar, handle, u, grains, sites, drops, debris, beads,
   }
 
   return {
+    // The same height coordinate used by the surface shader at strip x=0.
+    // Progress is a bounded visual index, never a thickness or particle count.
+    probe(y) {
+      const i = Math.min(bands - 1, band(y))
+      if (!u.dipMode.value) return {
+        submerged: y < u.waterY.value,
+        progress: y < u.limit.value ? u.age.value : 0,
+        wet: y < u.waterY.value ? 1 : 0,
+      }
+      return { submerged: i < submerged, progress: pixels[2*i]/255, wet: pixels[2*i+1]/255 }
+    },
+    seekDip(samples, end) {
+      this.resetDip()
+      // Retain the detachment history. The expensive vertex transforms are
+      // only needed for the last frame.
+      for (let i=0; i<end; i++) {
+        frame++
+        plate(samples[i]/1000)
+        settle()
+      }
+      if (end) coat()
+      return dipStats()
+    },
     dip(depth) {
       frame++
       const changed = plate(T.MathUtils.clamp(Number.isFinite(depth) ? depth : 0, 0, 1))

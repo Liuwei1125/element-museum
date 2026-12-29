@@ -1,0 +1,252 @@
+import * as T from 'three'
+import { tr, english } from '../i18n/index.js'
+import { elements } from '../data/elements.ts'
+import { atom } from './atom.js'
+import { reaction } from './reaction.js'
+import { makeBench } from './bench.js'
+import './world.css'
+
+const chapters = {
+  atom: [atom, 'Fingerprint', '原子结构', 'Atom'],
+  reaction: [reaction, 'FlaskConical', '界面反应', 'Redox'],
+}
+
+export function openWorld({
+  viewer,
+  icon,
+  z,
+  tab,
+  demo,
+  track,
+  phase,
+  previous,
+  storeTrack,
+  pose,
+  depth,
+  gas,
+}) {
+  if (document.getElementById('micro-world')) return
+  const win = document.createElement('dialog')
+  win.id = 'micro-world'
+  const opener = document.activeElement
+  const lastHold = viewer.holdFrame
+  viewer.holdFrame = true
+  const make = (className, tag = 'div') => Object.assign(document.createElement(tag), { className })
+  const head = make('mw-bar'),
+    body = make('mw-body'),
+    display = make('mw-display')
+  const stage = make('mw-stage'),
+    canvas = make('mw-canvas', 'canvas'),
+    panel = make('mw-panel', 'section')
+  const topics = make('mw-topics')
+  const tools = make('mw-tools')
+  const mark = make('mw-mark')
+  const deck = make('mw-deck')
+  const lower = make('mw-lower')
+  const wide = make('mw-wide')
+  head.append(mark, topics, tools)
+  display.append(wide, lower)
+  wide.append(deck, stage)
+  body.append(display, panel)
+  win.append(head, body)
+  document.body.append(win)
+  const memo = {
+    reaction: { id: [119, 47, 50].includes(demo) ? demo : 119, track, phase, pose, depth },
+    atom: { z: demo === 119 ? 29 : z, ...(demo === 98 ? { mass: 252 } : {}) },
+    spectra: {
+      gas: ['mix', 'ne', 'h'].includes(gas) ? gas : demo === 10 ? 'mix' : z === 10 ? 'ne' : 'h',
+      off: !demo && [1, 10].includes(z) && !!viewer.target,
+    },
+  }
+  const originalHash = previous ?? location.hash
+  const renderer = new T.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'high-performance',
+  })
+  const bench = makeBench(deck)
+  let slot,
+    frame,
+    active,
+    ended = false,
+    lastTimestamp = 0
+  const updateHash = () => {
+    if (track) return
+    const value =
+      active === 'atom'
+        ? elements[memo.atom.z - 1]?.symbol
+        : active === 'reaction'
+          ? memo.reaction.id
+          : active === 'spectra'
+            ? memo.spectra.gas
+            : ''
+    const hash = '#micro/' + active + (value ? '/' + value : '')
+    if (location.hash !== hash)
+      try {
+        history.replaceState(history.state, '', hash)
+      } catch {}
+  }
+  function header() {
+    win.setAttribute('aria-label', tr('微观世界', 'Atomic world'))
+    mark.innerHTML =
+      '<img alt=""><div><b>' + tr('微观世界', 'Atomic World') + '</b><small>ELEMENT MUSEUM</small></div>'
+    // Use the already resolved / inlined museum mark in the single-file build.
+    mark.firstChild.src = document.querySelector('.brand img').src
+    topics.setAttribute('role', 'group')
+    topics.setAttribute('aria-label', tr('观察主题', 'Exhibits'))
+    topics.innerHTML = Object.entries(chapters)
+      .map(
+        ([key, [, glyph, cn, en]]) =>
+          '<button data-mw="' +
+          key +
+          '" aria-pressed="' +
+          (key === active) +
+          '">' +
+          icon(glyph) +
+          tr(cn, en) +
+          '</button>',
+      )
+      .join('')
+    tools.innerHTML =
+      '<button class="mw-theme" aria-label="' +
+      document.querySelector('#theme').title +
+      '">' +
+      document.querySelector('#theme').innerHTML +
+      '</button>' +
+      (track
+        ? ''
+        : '<button class="mw-lang" aria-label="' +
+          tr('切换到英文', 'Switch to Chinese') +
+          '">' +
+          (english ? '中' : 'EN') +
+          '</button>') +
+      '<button class="mw-close" aria-label="' +
+      tr('返回展厅', 'Back to gallery') +
+      '">' +
+      icon('X') +
+      '</button>'
+    tools.querySelector('.mw-close').onclick = () => close()
+    tools.querySelector('.mw-theme').onclick = () => {
+      document.querySelector('#theme').click()
+      header()
+    }
+    const lang = tools.querySelector('.mw-lang')
+    if (lang)
+      lang.onclick = () => {
+        document.querySelector('#language').click()
+        show(active)
+      }
+    topics.onclick = (e) => {
+      const key = e.target.closest('[data-mw]')?.dataset.mw
+      if (key && key !== active) show(key)
+    }
+  }
+  let width = 0,
+    height = 0
+  function size() {
+    const w = stage.clientWidth,
+      h = stage.clientHeight
+    if (!w || !h || (w === width && h === height)) return
+    width = w
+    height = h
+    renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1, 1740 / Math.max(w, h)))
+    renderer.setSize(w, h, false)
+  }
+  function animate(now) {
+    if (ended) return
+    const dt = lastTimestamp ? Math.min(0.085, (now - lastTimestamp) / 1000) : 0
+    lastTimestamp = now
+    if (!document.hidden) {
+      size()
+      if (width && height) slot?.frame(dt, width, height)
+    }
+    frame = requestAnimationFrame(animate)
+  }
+  function show(key, patch) {
+    if (ended) return
+    if (!chapters[key]) key = Object.keys(chapters)[0]
+    const keep = active === key ? panel.scrollTop : 0
+    slot?.dispose()
+    slot = null
+    bench.detach()
+    active = key
+    Object.assign((memo[key] ??= {}), patch)
+    win.dataset.screen = key
+    const split = key === 'reaction' || key === 'spectra'
+    deck.hidden = lower.hidden = !split
+    stage.replaceChildren(canvas)
+    panel.replaceChildren()
+    lower.replaceChildren()
+    canvas.className = 'mw-canvas'
+    canvas.style.cssText = ''
+    canvas.hidden = false
+    canvas.setAttribute('aria-label', tr(chapters[key][2], chapters[key][3]))
+    renderer.resetState()
+    renderer.toneMapping = T.NoToneMapping
+    renderer.outputColorSpace = T.SRGBColorSpace
+    renderer.setClearColor(0, 0)
+    renderer.clear()
+    header()
+    width = height = 0
+    size()
+    slot = chapters[key][0]({
+      stage,
+      panel,
+      tr,
+      renderer,
+      canvas,
+      state: memo[key],
+      z,
+      deck,
+      lower,
+      bench,
+      show,
+      icon,
+      updateHash,
+    })
+    panel.scrollTop = keep
+    lastTimestamp = 0
+    updateHash()
+    if (!viewer.reduced)
+      display.animate(
+        [
+          { opacity: 0.32, filter: 'blur(4px)' },
+          { opacity: 1, filter: 'blur(0)' },
+        ],
+        { duration: 340 },
+      )
+  }
+  function close(navigating = false) {
+    if (ended) return
+    ended = true
+    cancelAnimationFrame(frame)
+    slot?.dispose()
+    bench.dispose()
+    renderer.dispose()
+    renderer.forceContextLoss()
+    if (win.open) win.close()
+    win.remove()
+    viewer.holdFrame = lastHold
+    viewer.dirty = true
+    if (!navigating && !track && location.hash.startsWith('#micro/'))
+      try {
+        history.replaceState(history.state, '', originalHash || location.pathname + location.search)
+      } catch {}
+    if (!navigating) {
+      if (storeTrack) storeTrack(memo.reaction)
+      opener?.focus({ preventScroll: true })
+    }
+  }
+  win.leave = () => close(true)
+  win.onclose = () => close()
+  win.oncancel = (e) => {
+    e.preventDefault()
+    close()
+  }
+  win.addEventListener('click', (e) => e.stopPropagation())
+  win.addEventListener('change', updateHash)
+  win.showModal()
+  show(tab)
+  frame = requestAnimationFrame(animate)
+}
