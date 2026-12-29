@@ -123,14 +123,34 @@ try {
         await waitPhase(4460)
       }
       await page.waitForFunction(() => !document.querySelector('.mx-media video').seeking)
-      await mx('film').click()
-      await ahead(landmark)
+      // K has only 1.7 s left at its sound peak. A single software WebGL
+      // frame plus a Playwright round trip can outlast that entire tail.
+      // Sample real playback and click Pause in the playing event itself.
       const video = at('.mx-media video')
-      assert.deepEqual(await video.evaluate((v) => [v.paused, v.muted, v.playbackRate]), [false, id === 82, 1])
+      const sample = await video.evaluateHandle((v) => {
+        const result = {}
+        v.addEventListener(
+          'playing',
+          () => {
+            result.state = [v.paused, v.muted, v.playbackRate]
+            document.querySelector('[data-mx="film"]').click()
+          },
+          { once: true },
+        )
+        return result
+      })
       await mx('film').click()
+      await page.waitForFunction((result) => !!result.state, sample)
+      assert.deepEqual(await sample.evaluate((result) => result.state), [false, id === 82, 1])
+      await sample.dispose()
       assert.ok(await video.evaluate((v) => v.paused))
       await paused()
+      // Resume and verify the model clock follows the film. Rewind is safe
+      // whether the short film is still running or has just reached its end.
+      await mx('film').click()
+      await ahead(landmark)
       await mx('rewind').click()
+      assert.ok(await video.evaluate((v) => v.paused))
       await waitPhase(0)
       assert.ok((await at('.mx-media output').innerText()).endsWith('1 / ' + total))
     } else {
