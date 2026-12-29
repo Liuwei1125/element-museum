@@ -35,7 +35,7 @@ const operations = `
 32 switch 启用红外探测器 lens
 33 sweep 拖动光斑扫过晶簇 -.62 0 .4 optics
 34 sweep 拖动光斑扫过硒片 -.67 .04 .47 photo
-35 right 向右抽出中间隔板 0 0 .54 diffuse
+35 right 右推滑块，开启隔板 0 0 .54 diffuse
 36 dial 向右微调干涉光路 align
 37 switch 点亮分光仪 spectrum
 38 sky 点按夜空，指定绽放位置 0 .19 1.32 fireworks

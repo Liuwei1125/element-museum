@@ -70,7 +70,8 @@ function home(ch) {
   const card = (l, i) =>
     `<a class="card ${l[1]}" href="${p + expLink(l, ch)}"><div class="crop"><img src="${p}media/${l[1]}.webp" width="1160" height="924" loading="lazy" alt=""><span class="index">${l[0].split('/')[0]}</span><span class="go">${arrow}</span></div><h3>${t(l[2], l[3])}</h3><p>${t(l[4], l[5])}</p></a>`
   const stop = ([route, symbol, name, label, question], spectral = false, crystal = false) => {
-    const version = crystal ? 'linked153' : spectral ? 'linked152' : 'linked151'
+    const version =
+      crystal === 'transport' ? 'linked154' : crystal ? 'linked153' : spectral ? 'linked152' : 'linked151'
     const source = `press/${version}/${lang}/${name}.jpg`
     const dest = `media/${version}-${lang}-${name}.jpg`
     const hasImage = existsSync(source)
@@ -96,6 +97,30 @@ function home(ch) {
     return `<a class="linked-stop" href="${entry}#micro/${spectral ? 'spectra' : 'reaction'}/${route}"><span class="linked-view" aria-hidden="true">${visual}${strip}</span>
 <span class="linked-title"><span>${symbol}</span><b>${label}</b>${arrow}</span><small>${question}</small></a>`
   }
+  const transport = [
+    [
+      35,
+      'Br₂',
+      'bromine',
+      t('Vapour in motion', '溴蒸气扩散'),
+      t(
+        'Reverse the gradient, then try equal concentrations. Does exchange stop?',
+        '反转梯度，再把两边调成一样浓。分子还会穿过中面吗？',
+      ),
+    ],
+    [
+      46,
+      'Pd',
+      'octahedron',
+      t('Hydrogen inside palladium', '钯吸氢'),
+      t(
+        'Follow one hydrogen atom from the surface into a cage of six Pd atoms. Watch the laser spot move.',
+        '跟随氢原子进入六个钯原子围成的间隙，同时留意反射光斑。',
+      ),
+    ],
+  ]
+    .map((row) => stop(row, false, 'transport'))
+    .join('')
   const crystals = [
     [
       7,
@@ -250,8 +275,13 @@ function home(ch) {
 <a class="orbital" href="${entry}#micro/cloud"><img src="${p}media/hydrogen-cloud.jpg" width="1407" height="1236" loading="lazy" alt="${t('Blue and amber lobes of the hydrogen 2p orbital', '氢原子 2p 轨道的两瓣电子云')}">
 <small>H　2p<sub>z</sub>　 /　${t('Color shows wavefunction sign', '颜色区分波函数正负')}</small></a>
 </div>
+<div class="wrap linked-lab" id="transport">
+<div class="tag">${t('29 linked experiments · Transport', '29 组宏微联动 · 扩散与吸附')}</div>
+<h3>${t('How can random steps lead in one direction?', '分子随机走，为什么扩散有方向？')}</h3>
+<p>${t('Trace one of 400 molecules. Count crossings in both directions, then compare the difference with the prediction from Fick’s law.', '从 400 个分子里选一颗追踪。数一数穿过中面的分子，再把两个方向的差值与菲克模型的预期对照。')}</p>
+<div class="linked-primary">${transport}</div></div>
 <div class="wrap linked-lab" id="crystals">
-<div class="tag">${t('27 linked experiments · Crystal growth', '27 组宏微联动 · 晶体生长与相变')}</div>
+<div class="tag">${t('Crystal growth and phase changes', '晶体生长与相变')}</div>
 <h3>${t('Where does a crystal begin?', '晶体从哪里开始生长？')}</h3>
 <p>${t('Set the bath temperature. Watch a crystal grow, then hold the sample at one temperature to follow a single particle.', '调节热浴温度，观察固液界面移动。定住温度和固相比例，再追踪一个粒子的运动。')}</p>
 <div class="linked-primary">${crystals}</div></div>

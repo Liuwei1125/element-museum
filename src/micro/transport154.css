@@ -1,0 +1,220 @@
+.mt154 .mw-panel {
+  padding: clamp(13px, 1.25vw, 21px);
+}
+.mt154 .mc-header {
+  margin: 14px 0 9px;
+}
+.mt154 .mc-quick button {
+  flex-direction: row;
+  gap: 10px;
+  min-height: 39px;
+}
+.mt154 .mw-panel [data-mt='go'],
+.mt154 .mw-lower [data-mt='play'] {
+  background: #91edde;
+  color: #0b2b33;
+  font-weight: 600;
+}
+.mt154 .mt-acts {
+  margin-top: 9px;
+}
+.mt154 .mt-presets button {
+  min-height: 28px;
+  padding: 3px 1px;
+  font-size: 11px;
+}
+.mt154 .mc-mode {
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.mt154 .mc-range {
+  margin: 10px 0 4px;
+}
+.mt154 .mc-range output {
+  font-size: 14px;
+}
+.mt154 .mt-strip {
+  margin-top: 13px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--mw-line);
+  background: var(--mw-soft);
+}
+.mt154 .mt-strip > small {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--mw-muted);
+}
+.mt-strip > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 9px;
+}
+.mt-strip > div span {
+  font-size: 11px;
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  color: var(--mw-muted);
+}
+.mt-strip > div span + span {
+  border-left: 1px solid var(--mw-line);
+}
+.mt-strip b {
+  font: 500 21px/1.12 var(--mono);
+  color: #8fd4ff;
+}
+.mt-strip span:nth-child(2) b {
+  color: #ffc368;
+}
+.mt-strip span:last-child b {
+  color: var(--mw-accent);
+}
+.mt154:has([data-fast='35'][aria-pressed='true']) .mt-strip span:first-child b {
+  color: #ffc368;
+}
+.mt154:has([data-fast='35'][aria-pressed='true']) .mt-strip span:nth-child(2) b {
+  color: #8fd4ff;
+}
+.mt-profile {
+  margin-top: 14px;
+  font-size: 11px;
+}
+.mt-profile output,
+.mt-focus output {
+  color: var(--mw-accent);
+  font: 12px var(--mono);
+}
+.mt-bars,
+.mt-hist input {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+}
+.mt-bars i {
+  flex: 1;
+  position: relative;
+  background: var(--mw-soft);
+  border-radius: 2px;
+}
+.mt-bars i b,
+.mt-bars i em {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: 0;
+}
+.mt-bars i b {
+  background: linear-gradient(#8cf4df, #3695c1aa);
+  border-radius: 2px;
+}
+.mt-bars i em {
+  height: 2px;
+  background: #ffbf71;
+  box-shadow: 0 0 4px #ffa63355;
+}
+.mt-bars .mt-active {
+  outline: 1px solid var(--mw-accent);
+  outline-offset: 1px;
+}
+.mt-bars small {
+  color: var(--mw-ink);
+  position: absolute;
+  top: 1px;
+  font: 12px var(--mono);
+  text-align: center;
+  width: 100%;
+  text-shadow: 0 0 5px var(--mw-panel);
+}
+.mt-hist {
+  height: 62px;
+  position: relative;
+  margin: 9px 0 6px;
+}
+.mt154 .mt-hist input {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: crosshair;
+}
+.mt-hist:focus-within {
+  outline: 1px solid var(--mw-accent);
+  outline-offset: 4px;
+}
+.mt-focus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 7px 0 0;
+}
+.mt154 .mt-focus button {
+  width: 32px;
+  min-height: 27px;
+  font-size: 16px;
+  padding: 1px 5px;
+}
+.mt154 .mc-note p {
+  font-size: 13px;
+}
+.mt154 .mc-explain strong {
+  font: italic 18px Georgia;
+  color: var(--mw-accent);
+}
+.mt154 .mc-readout small {
+  font-size: 11px;
+}
+[data-theme='light'] .mt-strip b {
+  filter: brightness(0.62);
+}
+[data-theme='light'] .mt-bars i em {
+  background: #ab5c08;
+}
+@media (max-height: 790px) {
+  .mt154 .mc-note p {
+    font-size: 12px;
+  }
+  .mt154 .mt-hist {
+    height: 42px;
+  }
+  .mt154 .mt-strip {
+    padding: 6px;
+  }
+  .mt154 .mt-strip > div {
+    margin-top: 5px;
+  }
+}
+@media (max-width: 880px) and (orientation: portrait), (max-width: 729px) {
+  .mt154 .mw-panel {
+    padding: 12px;
+  }
+  .mt154 .mc-chapters button {
+    padding-inline: 1px;
+    font-size: 10px;
+  }
+  .mt154 .mc-readout span {
+    font-size: 10px;
+  }
+  .mt154 .mc-readout span strong {
+    font-size: 13px;
+  }
+  .mt154 .mt-profile {
+    font-size: 12px;
+  }
+  .mt154 .mc-header {
+    margin: 9px 0;
+  }
+}
+@media (max-width: 389px) {
+  .mt154 .mc-play [data-mt='rewind'] {
+    display: none;
+  }
+  .mt154 .mc-play .mc-chapters button {
+    font-size: 9px;
+    white-space: normal;
+  }
+  .mt154 .mc-readout {
+    gap: 4px;
+  }
+}

@@ -15,8 +15,11 @@ export const lightLabs = {
 }
 export const luminous = Object.keys(lightLabs).map(Number)
 export const crystals = [14, 31, 7]
-export const choices = [...linked, 119, 47, 50, ...extended, ...luminous, ...crystals]
+export const transport = [35, 46]
+export const choices = [...linked, 119, 47, 50, ...extended, ...luminous, ...crystals, ...transport]
 export const symbols = {
+  35: 'Br',
+  46: 'Pd',
   14: 'Si',
   31: 'Ga',
   7: 'N',
@@ -46,6 +49,8 @@ export const symbols = {
   50: 'Sn',
 }
 export const titles = {
+  35: ['溴蒸气扩散', 'Bromine diffusion'],
+  46: ['钯吸氢', 'Hydrogen in Pd'],
   14: ['熔池中的单晶', 'Crystal pulling'],
   31: ['消失的镓匙', 'Gallium spoon'],
   7: ['液氮里的玫瑰', 'Rose in nitrogen'],
@@ -77,7 +82,7 @@ export const titles = {
 export function gallery(id, tr) {
   return (
     '<div class="mx-gallery" role="group" aria-label="' +
-    tr('二十七组宏微联动实验', 'Twenty-seven linked experiments') +
+    tr(choices.length + ' 组宏微联动实验', choices.length + ' linked experiments') +
     '">' +
     choices
       .map(

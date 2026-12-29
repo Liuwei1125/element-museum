@@ -63,9 +63,9 @@ export function theatre(viewer, icon, advance) {
     range.style.setProperty('--percent', percent / 10 + '%')
     clock.textContent = (percent / 100).toFixed(1).padStart(4, '0') + ' s'
     const i =
-      pos < ({ 1: 0.06, 11: 0.26, 12: 0.065, 19: 0.31, 22: 0.1, 26: 0.175 }[z] ?? 0.255)
+      pos < ({ 1: 0.06, 11: 0.26, 12: 0.065, 19: 0.31, 22: 0.1, 26: 0.175, 35: 0.002, 46: 0.24 }[z] ?? 0.255)
         ? 0
-        : pos < ({ 1: 0.65, 11: 0.77, 12: 0.8, 19: 0.613 }[z] ?? 0.753)
+        : pos < ({ 1: 0.65, 11: 0.77, 12: 0.8, 19: 0.613, 35: 0.73, 46: 0.62 }[z] ?? 0.753)
           ? 1
           : 2
     if (currentStage !== i) {
@@ -221,7 +221,17 @@ export function theatre(viewer, icon, advance) {
       fx.onChange()
       sound.onclick = () => fx.set(!fx.enabled)
       vol.oninput = () => fx.set(+vol.value > 0, +vol.value / 100 || fx.volume)
-      stages.forEach((btn, i) => (btn.onclick = () => go([0.03, Math.min(0.71, peak(z)), 0.886][i])))
+      stages.forEach(
+        (btn, i) =>
+          (btn.onclick = () =>
+            go(
+              (z === 35
+                ? [0, 0.105, 0.95]
+                : z === 46
+                  ? [0.181, 0.55, 0.81]
+                  : [0.03, Math.min(0.71, peak(z)), 0.886])[i],
+            )),
+      )
       range.oninput = () => go(Number(range.value) / 1000)
       playButton.onclick = play
       get('#restart').onclick = () => go(0, true)

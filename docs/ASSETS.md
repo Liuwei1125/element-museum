@@ -6,6 +6,12 @@
 
 The [MIT licence](../LICENSE) covers original project code. The media and data have separate terms. Find an asset by its source path in the manifest, then keep its author credit, source links, licence and description of edits with your copy. Adaptations of ShareAlike works retain the stated licence. A file tagged `Project material` is a museum render or a generated effect. This provenance tag does not grant additional reuse rights.
 
+## 15.4 扩散与吸附 / Diffusion and sorption
+
+使用馆藏编号 35 的竖直双瓶实拍独立对照。片段经裁切和静音转码，保留原作者及 CC BY-SA 4.0 署名。钯传感器为放大示意。新增图版和无声影片均来自应用渲染，未录入第三方影像或新音频。[模型资料](atomic-world/linked154.md) · [图版与导览](../press/linked154/README.md)
+
+The archived footage of vertical jars plays separately. The new plates and silent tours show the simulated cell and sensor. The illustrations and optical responses are educational.
+
 ## 15.3 晶体生长与相变 / Crystal growth and phase change
 
 [物性与晶体结构来源](atomic-world/linked153.md) · [双语图版和短片](../press/linked153/README.md)

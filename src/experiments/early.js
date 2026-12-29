@@ -1,3 +1,4 @@
+import { bromineCell } from './transport154.js'
 import { volume as plume } from './energy.js'
 import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -177,8 +178,8 @@ export const earlyData = {
     '溴蒸气的扩散',
     '扩散',
     '#f77737',
-    '上下分层/边界模糊/浓度趋匀',
-    '红棕色的溴蒸气逐渐向上方空气扩散，清晰的交界面慢慢消失。下方颜色同时变浅。这里表现的是密闭气体间的扩散，时间已压缩。',
+    '两室分隔/边界模糊/浓度趋匀',
+    '开启隔板，密闭管中红棕色的溴蒸气从浓度高的一侧向另一侧净扩散。颜色逐渐趋于一致。模型假设空气静止，忽略对流，调整了色彩对比度与时间尺度。',
   ),
   36: entry(
     '氪光定义一米',
@@ -861,13 +862,12 @@ function interferometer(k) {
 // An optically layered fluid. Each front is advected by a warped noise field,
 // with path-dependent absorption and a bright meniscus. No reaction recipe.
 function chromatic(k) {
-  const { root: g, z, glow, rand, silver, dark, gold, finish } = k
-  const r = z === 35 ? 0.572 : 0.69
+  const { root: g, z, glow, rand, gold, finish } = k
+  const r = 0.69
   const colors = {
     23: [0xe9b000, 0x0685a9, 0x128576, 0x8c78bc],
     24: [0xeeb901, 0xd04c04, 0xcd3f04, 0xfdd607],
     25: [0x9226a3, 0x222f60, 0x05813d, 0xbc640f],
-    35: [0x8a4514, 0xde9b3e, 0xdba346, 0xcba45e],
   }[z].map(col)
   const chemistry = shader(
     `
@@ -894,32 +894,6 @@ function chromatic(k) {
   base=mix(base,C,smoothstep(.39,.56,shift));
   base=mix(base,D,smoothstep(.68,.881,shift));
   float opacity=.92;
-  ${
-    z === 35
-      ? `
-    // The septum opens locally. Solve the 1D diffusion equation with
-    // reflecting ends in a closed pair of jars. Time is compressed.
-    float elapsed=max(0.,p-.139-.041*q.x);
-    float hGas=clamp(P.y+.042*warp*sin(elapsed*3.66),-1.,1.);
-    float mixed=.5;
-    float time=.135*elapsed+4.5*pow(elapsed,3.);
-    for(int i=0;i<8;i++){
-      float harmonic=1.+2.*float(i);
-      mixed-=.63661977*sin(1.5707963*hGas*harmonic)*exp(-time*harmonic*harmonic)/harmonic;
-    }
-    float concentration=clamp(mix(1.-smoothstep(-.004,.004,P.y),mixed,smoothstep(0.,.036,elapsed)),0.,1.);
-    float chord=clamp(abs(dot(normalize(n.xz+vec2(.0001)),normalize(v.xz+vec2(.0001)))),.06,1.);
-    float path=concentration*mix(chord,sqrt(max(.0,1.-r*r)),smoothstep(.8,.99,abs(P.y)));
-    // White transmitted light is lost fastest in the blue band. A
-    // slight edge reflection remains independent of the gas density.
-    vec3 backlight=vec3(.92,.805,.554)*(.87+.087*P.y+.046*q.x);
-    vec3 transmission=exp(-vec3(.62,1.98,4.87)*path);
-    vec3 body=backlight*transmission;
-    float sheen=.06*pow(rim,4.)+.041*pow(abs(sin(5.8*q.x+.11)),16.);
-    return vec4(body+vec3(sheen),1.-exp(-2.38*path));
-  `
-      : ''
-  }
   float grad=1.04-.52*face;
   float depth=2.*sqrt(max(.001,1.-rim*rim));
   base=pow(max(base,vec3(.0001)),vec3(.68+.31*depth));
@@ -942,10 +916,9 @@ function chromatic(k) {
     { rad: r, A: colors[0], B: colors[1], C: colors[2], D: colors[3] },
   )
   chemistry.side = T.FrontSide
-  const gas = z === 35
   const mixer = group(g)
   const bottom = -0.976,
-    top = gas ? 0.992 : z === 24 ? 0.48 : 0.629
+    top = z === 24 ? 0.48 : 0.629
   const liquid = lathe(mixer, chemistry, [
     [0, bottom],
     [r * 0.937, bottom],
@@ -963,15 +936,7 @@ function chromatic(k) {
     [0.001, top],
   ])
   liquid.renderOrder = 1
-  if (gas) {
-    vessel(k, r, 1.021, -0.526, false, 0.75)
-    // The two open mouths meet at the removable plate.
-    const upper = group(g)
-    upper.rotation.z = PI
-    vessel({ ...k, root: upper }, r, 1.021, -0.526, false, 0.75)
-    cyl(g, dark, r + 0.04, 0.063, 0, 1.072)
-    hoop(g, gold, r + 0.04, 0.009, 0, 1.057)
-  } else if (z === 25) {
+  if (z === 25) {
     lathe(g, edge(), [
       [0, -1.04],
       [0.557, -1.04],
@@ -998,12 +963,7 @@ function chromatic(k) {
     hoop(g, gold, 0.241, 0.013, 0, 1.074)
     hoop(g, glass(0xffffff, 0.276), 0.656, 0.017, 0, -1.003)
   } else vessel(k, r, 2.029, -0.022)
-  if (!gas) hoop(g, glass(0xffffff, 0.3), r - 0.046, 0.011, 0, top + 0.013)
-  const slider = gas ? block(g, silver, 1.285, 0.028, 1.195, 0, 0, 0, 0.012) : null
-  if (slider) {
-    block(slider, dark, 0.247, 0.076, 0.485, 0.625)
-    block(slider, gold, 0.045, 0.078, 0.498, 0.522)
-  }
+  hoop(g, glass(0xffffff, 0.3), r - 0.046, 0.011, 0, top + 0.013)
   const glow0 = glow(g, 0xffffff, 2.43, 0, -0.29, -0.25, 0.25, 2.64)
   const glow1 = glow(g, 0xffffff, 1.7, 0, -0.981, 0.061, 0.47, 0.17)
   const lights = put(g, new T.PointLight(0xffffff, 0.16, 1.57), 0, -0.9, 0.49)
@@ -1027,16 +987,11 @@ function chromatic(k) {
       .lerp(colors[1], s(p, 0.15, 0.32))
       .lerp(colors[2], s(p, 0.37, 0.56))
       .lerp(colors[3], s(p, 0.65, 0.85))
-    glow0.material.opacity = gas ? 0.077 : 0.097
+    glow0.material.opacity = 0.097
     glow1.material.opacity = 0.173
     glow0.material.color.copy(c)
     glow1.material.color.copy(c)
     lights.color.copy(c)
-    if (slider) {
-      slider.position.x = 1.38 * s(p, 0.06, 0.23)
-      slider.scale.x = 1 - 0.999 * s(p, 0.156, 0.243)
-      slider.visible = p < 0.243
-    }
     if (dust) {
       const f = s(p, 0.57, 0.794)
       for (let i = 0; i < setup.length; i++) {
@@ -2253,9 +2208,9 @@ const registry = {
   32: thermal,
   33: crystals,
   34: selenium,
-  35: chromatic,
   36: interferometer,
 }
 export function early(z) {
+  if (+z === 35) return bromineCell()
   return registry[z](kit(z))
 }

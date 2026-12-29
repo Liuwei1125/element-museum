@@ -1,4 +1,4 @@
-import { gallery, bindGallery, titles } from './moments.js'
+import { gallery, bindGallery, titles, choices } from './moments.js'
 import { thermal153, initial153, materials153, theatre153, inverse153, clamp153 } from './thermal153.js'
 import { chart153, chapters153, stage153, caption153, barrierChart153 } from './graph153.js'
 import { silicon153 } from './silicon153.js'
@@ -158,7 +158,7 @@ export function crystal153(env) {
     </details>`
         : ''
     }
-    <details class="mc-list"><summary>${t('全部 27 组实验', 'All 27 experiments')}</summary>${gallery(id, t)}</details>`
+    <details class="mc-list"><summary>${t('全部 ' + choices.length + ' 组实验', 'All ' + choices.length + ' experiments')}</summary>${gallery(id, t)}</details>`
   lower.innerHTML = `
    <div class="mc-readout"><span>${ice ? t('纯水温度', 'Water temp.') : t('样品温度', 'Sample temp.')} <strong></strong></span>
     <span>${scale} <strong></strong></span><small>Tₘ ≈ ${ga ? '29.76' : m.tm} °C</small></div>

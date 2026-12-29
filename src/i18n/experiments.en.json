@@ -240,9 +240,9 @@
   {
     "title": "Bromine vapour spreads",
     "kind": "Diffusion",
-    "note": "Red-brown bromine vapour gradually diffuses into the air above. The sharp boundary disappears as the lower layer grows paler. Diffusion in this sealed chamber is sped up.",
-    "stages": ["Two layers", "Edge blurs", "Even colour"],
-    "gesture": "Pull the divider to the right"
+    "note": "In a sealed horizontal cell, red-brown bromine vapour spreads through still air from the richer half. The contrast fades. Bulk flow is excluded and timing and colour are illustrative.",
+    "stages": ["Two chambers", "Edge blurs", "Even colour"],
+    "gesture": "Slide right to open the gate"
   },
   {
     "title": "How krypton defined the meter",
@@ -317,8 +317,8 @@
   {
     "title": "Hydrogen bends a palladium beam",
     "kind": "Sensing",
-    "note": "Palladium expands as it absorbs hydrogen. The film and its backing stretch by different amounts, bending the cantilever. A reflected spot of light reveals this tiny change. The bend is exaggerated here.",
-    "stages": ["Beam aligned", "Film expands", "Light shifts"],
+    "note": "H₂ splits on palladium. Hydrogen enters the film and expands it against its backing. As hydrogen leaves, the beam relaxes and the laser spot returns. The bend is exaggerated.",
+    "stages": ["Hydrogen enters", "Film expands", "Beam recovers"],
     "gesture": "Open the sample gas line"
   },
   {
