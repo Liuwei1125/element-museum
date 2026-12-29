@@ -36,10 +36,19 @@ Each iteration should include a bilingual desktop and mobile check, an offline l
 | 15.3 | 晶体生长与相变 · Crystal growth | 成核与过冷、硅晶格延续、镓匙熔化、定温看热运动、显热与潜热。 |
 | 15.4 | 扩散与吸附 · Transport | 溴蒸气随机游走和连续扩散、钯吸放氢及反射光路。 |
 | 15.5 | 电荷输运与半导体 · Charge transport | In 薄膜除雾、Se 光电导和 Ta 充放电。方向、曲线、粒子追踪与同刻对照联动。 |
+| 15.6 | 热电效应与能量转换 · Thermoelectrics | Te 温差发电、Re 钨铼热电偶。比较热驱动与电响应、冷热互换、负载功率、合金配对和参考温度。 |
 | 15.x | 扩展展线 · Further studies | 按选题表逐项核实发光、结晶、输运、载流、探测记录等模型，分别发布覆盖情况。 |
 | 16.0 | 自由探索 · Open exploration | 跨实验比较、可重复观察、开放的证据与模型对照。 |
 
 每个阶段都要验证中英文、深浅主题、移动布局、离线启动、重播与科学误解风险。现象与模型按事件对齐，教学时间不得冒充实测。标本外观保持独立，轨道、核子或光谱模型只在明确选择的观察视图中展示。
+
+## 15.6.0 · 温差、电压与电功率 / Temperature, voltage and power
+
+联动覆盖 **34 / 119**，余下 85 项。[模型、操作和来源](atomic-world/linked156.md) · [图版与导览](../press/linked156/README.md)。保留 15.5 电荷输运的查证任务。Te 需补同一装置从启动、换向到负载扫描的同步仪表记录与原声。Re 需补带有两端温度记录、参考接点说明和分度依据的实拍。
+
+下一阶段建议沿选题表第七组研究电磁感应。先用 Nd 磁铁慢落铜管做对照，比较静止、下落和反向运动时磁通的变化、涡流方向与受力，再考虑 Al 跳环。区分感应电流和机械运动的时间尺度。
+
+A proposed next study follows a magnet falling through a copper tube. Compare stationary, falling and reversed motion. Keep changes in magnetic flux, induced current and force separately observable. Reference footage with synchronised readings is still needed for the generator and thermocouple.
 
 ## 15.5.0 · 载流子的运动与电流 / Carrier motion and current
 

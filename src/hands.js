@@ -15,6 +15,7 @@ const portions = {
   34: 0.60,
   35: 0.002,
   47: 0.224,
+  52: 0.3,
   119: 0.231,
   57: 0.44,
   58: 0.18,
@@ -98,10 +99,16 @@ export function hands(v, fx, icon, commit, preview) {
         camera,
         rect,
       )
-    if (dir && !dest) dest = src.clone().addScaledVector(dir, Math.min(rect.height, rect.width) * 0.209)
+    if (dir && !dest) {
+      let span = Math.min(rect.height, rect.width) * 0.209
+      // Te's dial is on the right edge of the bench. Keep the target
+      // inside the canvas and the grip centred on the rotating dial.
+      if (z === 52) span = Math.max(30, Math.min(span, rect.right - src.x - 8))
+      dest = src.clone().addScaledVector(dir, span)
+    }
     if (drag && dir) {
       dest = drag.end
-      src = drag.anchor.clone().lerp(dest, drag.amount)
+      src = z === 52 ? drag.anchor : drag.anchor.clone().lerp(dest, drag.amount)
     }
     place(grip, src, host)
     if (dest) {
@@ -152,17 +159,15 @@ export function hands(v, fx, icon, commit, preview) {
     const hit = ray.ray.intersectPlane(plane, V())
     return hand.space.worldToLocal(hit || V())
   }
+  function gestureProgress(part) {
+    if (method === 'hold') return part * 0.16
+    if (!dir || (method === 'dial' && z !== 52)) return 0
+    return part * (portions[z] ?? 0.39)
+  }
   function activate() {
     const part = drag?.amount || 0
     if (z === 119 && part) m.depth = 1 - ((1 - T.MathUtils.smoothstep(part, 0, 1)) * 1.33) / 0.65
-    const progress =
-      z === 10
-        ? clamp((now() - holdStart) / 1730, 0.014, 0.32)
-        : method === 'hold'
-          ? part * 0.16
-          : dir && method !== 'dial'
-            ? part * (portions[z] ?? 0.39)
-            : 0
+    const progress = z === 10 ? clamp((now() - holdStart) / 1730, 0.014, 0.32) : gestureProgress(part)
     disengage()
     commit(z === 119 ? 0.231 : progress)
   }
@@ -283,9 +288,10 @@ export function hands(v, fx, icon, commit, preview) {
   function amount(n) {
     drag.amount = clamp(n, 0, 1)
     marker.style.setProperty('--turn', 360 * drag.amount + 'deg')
-    const progress = method === 'hold' ? 0.16 : method === 'dial' ? 0 : (portions[z] ?? 0.39)
-    preview(progress * drag.amount)
-    m.paint?.(drag.amount)
+    preview(gestureProgress(drag.amount))
+    // The Te preview already paints the dial from the live temperature
+    // difference. A linear override here would snap back on release.
+    if (z !== 52) m.paint?.(drag.amount)
     v.dirty = true
   }
   function move(e) {
@@ -300,7 +306,7 @@ export function hands(v, fx, icon, commit, preview) {
       amount(
         z === 119
           ? pt.clone().sub(drag.started).dot(span) / Math.max(1156, span.lengthSq())
-          : d / Math.max(34, span.length()),
+          : d / (z === 52 ? span.length() : Math.max(34, span.length())),
       )
     } else if (z === 10 || z === 44 || method === 'sky') touch(pt)
     v.dirty = true

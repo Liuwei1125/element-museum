@@ -6,6 +6,18 @@
 
 The [MIT licence](../LICENSE) covers original project code. The media and data have separate terms. Find an asset by its source path in the manifest, then keep its author credit, source links, licence and description of edits with your copy. Adaptations of ShareAlike works retain the stated licence. A file tagged `Project material` is a museum render or a generated effect. This provenance tag does not grant additional reuse rights.
 
+## 15.6 热电效应 / Thermoelectrics
+
+[热电展项的参数、公式及局限 / Models and limits](atomic-world/linked156.md) · [模拟图版与导览 / Rendered plates and tours](../press/linked156/README.md)
+
+**Te**　复用 Ning‐Ning Zhang 等的 [Movie S1](https://pmc.ncbi.nlm.nih.gov/articles/PMC12884802/)，沿用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[八秒实拍](../src/evidence/52.mp4)取自开头，裁切或缩放后静音转码。片头风轮已经转动。[同期录音节选](../src/evidence/take52.mp3)单独混音转码，含实验室底噪。完整作者、改动和文件校验值见[清单](media-manifest.json)。展项的启动、反转、仪表和功率均由程序计算。
+
+**Te** reuses the opening eight seconds of Movie S1 by Ning‐Ning Zhang and colleagues under CC BY 4.0. The cropped or resized MP4 is muted. The separate MP3 includes laboratory ambience. The wheel is already turning when the excerpt begins. Startup, reversal, meter readings and power are simulated. The manifest lists all authors and modifications.
+
+**Re**　C 型热电偶采用 [OMEGA 分度表](https://assets.omega.com/resources/thermocouple-ref-tables-c-c.pdf)第 1–2 页的 17 个数值节点，参考端为 0 °C。原表由来源站提供。插值和渲染由项目实现。两台仪器、粒子轨迹及本版热电导览均为程序生成，未新增实拍或录音。
+
+**Re** uses 17 numerical points from the OMEGA Type C reference table, pages 1–2, at a 0 °C reference. The project implements the interpolation and renders both instruments, the particle tracks and the thermoelectric tours. This update adds no new recordings.
+
 ## 15.5 电荷输运 / Charge transport
 
 透明导电膜、非晶硒光电导仪、钽电容回路、微观粒子、图版和短片均为项目生成内容。没有新增实拍、同期声或外部设备模型。[原始资料与局限](atomic-world/linked155.md) · [截图与短片](../press/linked155/README.md)。

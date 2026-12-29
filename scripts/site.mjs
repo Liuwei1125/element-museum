@@ -71,15 +71,17 @@ function home(ch) {
     `<a class="card ${l[1]}" href="${p + expLink(l, ch)}"><div class="crop"><img src="${p}media/${l[1]}.webp" width="1160" height="924" loading="lazy" alt=""><span class="index">${l[0].split('/')[0]}</span><span class="go">${arrow}</span></div><h3>${t(l[2], l[3])}</h3><p>${t(l[4], l[5])}</p></a>`
   const stop = ([route, symbol, name, label, question], spectral = false, crystal = false) => {
     const version =
-      crystal === 'charge'
-        ? 'linked155'
-        : crystal === 'transport'
-          ? 'linked154'
-          : crystal
-            ? 'linked153'
-            : spectral
-              ? 'linked152'
-              : 'linked151'
+      crystal === 'thermal'
+        ? 'linked156'
+        : crystal === 'charge'
+          ? 'linked155'
+          : crystal === 'transport'
+            ? 'linked154'
+            : crystal
+              ? 'linked153'
+              : spectral
+                ? 'linked152'
+                : 'linked151'
     const source = `press/${version}/${lang}/${name}.jpg`
     const dest = `media/${version}-${lang}-${name}.jpg`
     const hasImage = existsSync(source)
@@ -105,6 +107,30 @@ function home(ch) {
     return `<a class="linked-stop" href="${entry}#micro/${spectral ? 'spectra' : 'reaction'}/${route}"><span class="linked-view" aria-hidden="true">${visual}${strip}</span>
 <span class="linked-title"><span>${symbol}</span><b>${label}</b>${arrow}</span><small>${question}</small></a>`
   }
+  const thermal = [
+    [
+      52,
+      'Te',
+      'generator',
+      t('Power from heat', '碲化铋温差发电'),
+      t(
+        'Which load delivers the most power? Watch the wheel and trace the curve.',
+        '从短路到开路，哪一刻负载功率最大？对照风轮转速和功率曲线。',
+      ),
+    ],
+    [
+      75,
+      'Re',
+      'thermocouple',
+      t('A voltage thermometer', '钨铼热电偶'),
+      t(
+        'Move the reference point along the wires. What changes if both wires use the same alloy?',
+        '沿导线移动参考点，观察毫伏表。两根线换成同一种合金，读数还在吗？',
+      ),
+    ],
+  ]
+    .map((row) => stop(row, false, 'thermal'))
+    .join('')
   const charge = [
     [
       49,
@@ -317,8 +343,13 @@ function home(ch) {
 <a class="orbital" href="${entry}#micro/cloud"><img src="${p}media/hydrogen-cloud.jpg" width="1407" height="1236" loading="lazy" alt="${t('Blue and amber lobes of the hydrogen 2p orbital', '氢原子 2p 轨道的两瓣电子云')}">
 <small>H　2p<sub>z</sub>　 /　${t('Color shows wavefunction sign', '颜色区分波函数正负')}</small></a>
 </div>
+<div class="wrap linked-lab" id="thermal">
+<div class="tag">${t('34 linked experiments · Thermoelectricity', '34 组宏微联动 · 热电效应')}</div>
+<h3>${t('Can a temperature difference turn a wheel?', '一冷一热，风轮为什么会转？')}</h3>
+<p>${t('Follow an electron and a hole towards the cold side. Swap the plates and watch the current reverse. Then try measuring temperature with two alloy wires.', '沿着两条半导体腿，追踪电子与空穴。交换冷热端，看电流反向，再试试用两根合金丝读出温差。')}</p>
+<div class="linked-primary">${thermal}</div></div>
 <div class="wrap linked-lab" id="charge">
-<div class="tag">${t('32 linked experiments · Charge transport', '32 组宏微联动 · 电荷输运')}</div>
+<div class="tag">${t('Charge transport', '电荷输运')}</div>
 <h3>${t('Which way does a current flow?', '电子向左，电流向哪边？')}</h3>
 <p>${t('Pick a carrier. Pin its circuit’s current curve, then reverse the bias or change the light. Compare both runs at the same instant.', '选一颗载流子，锁定电流曲线。反接偏压或调暗光源，在同一时刻对照两次实验。')}</p>
 <div class="linked-primary">${charge}</div></div>

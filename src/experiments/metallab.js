@@ -1,3 +1,5 @@
+import { coupleInstrument } from './couple156.js'
+import { generatorInstrument } from './generator156.js'
 import { capacitorInstrument } from './capacitor155.js'
 import { conductionInstrument } from './conduction155.js'
 import { hydrogenSensor } from './transport154.js'
@@ -293,7 +295,7 @@ const recipes = `
 49|透明电极除雾|电热|73e3fe|雾滴满窗|透明膜发热|视野恢复|氧化铟锡薄膜透光又导电。通电产生的热让水滴蒸发，透过玻璃可以重新看清后方的彩纹。水滴尺寸经过放大。
 50|金属锡刺猬|结晶|beddfa|锌粒表面|锡针长出|梳齿成簇|锌与二价锡盐发生置换反应，金属锡在锌表面析出。放大看，细长的主轴两边还长出了密密的梳齿。演示压缩了生长时间。
 51|橙色硫化锑|沉淀|ff872f|透明液体|橙色云团|沉淀下落|三价锑形成的细小硫化锑沉淀呈橙色，悬浮时像浓云。晶型与颗粒大小会改变外观，天然辉锑矿常呈金属灰色。云团形态为示意。
-52|温差驱动的风轮|热电|ffae65|两端等温|建立温差|风轮加速|碲化铋热电模块的两面出现温差后可产生电压，带动小电机。红蓝色只表示冷热，电流路径和转速为定性演示。
+52|温差驱动的风轮|热电|ffae65|两端等温|温差发电|冷热反转|碲化铋基热电模块两面存在温差时可输出电压。互换冷热端，电流和风轮转向一起反转。风轮用来指示阻性负载的功率与电流方向。
 53|紫色碘蒸气凝华|升华|c481ff|灰黑碘片|紫烟翻卷|冷端生晶|加热时更多碘由固态直接变成紫色蒸气，在较冷的顶面又直接凝成深色晶片。凝华晶体被放大，升华与凝华可同时进行。
 54|氙灯蓝白电弧|放电|99ceff|电极暗场|弧光建立|光柱稳定|氙气在电极之间形成高亮等离子体，发出接近日光的白光。展品用蓝白色光晕表现电弧核心与外层的亮度差。
 57|含镧玻璃聚焦|折射|8ef0ff|平行光束|镜片移入|会聚成点|氧化镧能提高光学玻璃的折射率。凸透镜使平行光会聚，光线是辅助标记，焦距按展台大小调整。
@@ -313,7 +315,7 @@ const recipes = `
 71|成对的闪烁信号|探测|86e0ff|晶环待机|两侧闪光|符合定位|PET 探测环中的含镥闪烁晶体把伽马光子转成可见闪光。近同时触发的晶体给出一条响应线。闪烁与信号被大幅放慢。
 72|铪电极等离子弧|放电|80dfff|弧柱靠近|金属熔开|切缝冷却|铪可作等离子切割电极的嵌芯。蓝白色弧柱使工件局部熔化，橙色飞溅是被吹离的工件金属，颜色不代表铪的焰色。
 73|钽电容的余光|储能|ffd57a|电容充电|断路储荷|放电余光|钽表面的薄氧化层可作为电容器的介质。断开电路时电荷保留。接通负载后，电流换向，灯丝亮起后逐渐变暗。
-75|热电偶的指针|测温|ffae5a|冷端平衡|接点升温|电压上升|不同组成的钨铼合金可配成高温热电偶。热端与参考端存在温差时产生热电势。指针只显示相对变化。
+75|热电偶的指针|测温|ffae5a|两端等温|建立温差|稳态读数|C 型热电偶的两根钨铼合金线成分不同。表针显示测量接点与参考端对应热电势之差。这里使用分度表插值和理想开路读数。
 76|锇晶面的闪光|反射|bad9ff|蓝灰晶面|窄光扫过|亮点迁移|结晶锇表面有许多朝向不同的小平面。改变照明方向，满足镜面反射条件的晶面先后亮起。星芒模拟镜头里的高光。
 77|铱配合物发光屏|电致发光|b2ff83|像素暗场|逐行点亮|彩色矩阵|参考一款实际的有机发光屏，红蓝子像素使用不同的铱配合物，绿光来自另一种有机发光材料。图案在驱动电路控制下切换，子像素尺寸已放大。
 78|铂丝的自持红热|催化|ff8040|线圈暗红|表面放热|持续炽热|铂能加快气体在表面的氧化反应。反应放热维持铂丝红热，即使移去外部热源仍可继续发亮。示意图省略气路。
@@ -1216,77 +1218,6 @@ function pipes() {
     })
   })
 }
-function fan() {
-  const { root, cu, black, chrome, brass, show } = lib(52)
-  const base = group(root, -0.683, -0.14)
-  const hot = emiss(0x844630, 0xff3a04),
-    cold = emiss(0x354f6a, 0x416aff)
-  for (const k of [-1, 1]) {
-    const m = k === 1 ? cold : hot
-    box(base, m, 0.995, 0.129, 0.612, 0, 0.293 * k)
-    for (let i = 0; i < 9; i++) box(base, m, 0.047, 0.203, 0.56, (i - 4) * 0.116, 0.452 * k)
-  }
-  for (let i = 0; i < 5; i++)
-    for (let j = 0; j < 3; j++) {
-      box(base, i % 2 === 0 ? black : chrome, 0.129, 0.412, 0.126, (i - 2) * 0.184, 0, (j - 1) * 0.187)
-    }
-  const rotor = group(root, 0.699, 0.124)
-  const resin = surface(0xffb800, 0.047, 0.32)
-  const blade = new T.Shape()
-  blade.moveTo(0.08, -0.046)
-  blade.bezierCurveTo(0.24, -0.01, 0.52, -0.21, 0.616, -0.066)
-  blade.bezierCurveTo(0.693, 0.107, 0.35, 0.213, 0.08, 0.054)
-  blade.closePath()
-  const foil = new T.ExtrudeGeometry(blade, {
-    depth: 0.013,
-    bevelSize: 0.006,
-    bevelThickness: 0.006,
-    bevelSegments: 2,
-  })
-  const trails = seq(7, (f, j) => {
-    const pass = group(rotor)
-    const finish = j === 0 ? resin : basic(0xffb103, 0)
-    for (let k = 0; k < 3; k++) mesh(pass, foil, finish).rotation.set(0.35, 0, (k * TAU) / 3, 'ZXY')
-    return { f, pass, finish }
-  })
-  cyl(root, chrome, 0.159, 0.349, 0.699, 0.124, -0.233).rotation.x = PI / 2
-  cyl(root, brass, 0.026, 0.748, 0.699, -0.315, -0.296)
-  box(root, black, 0.63, 0.071, 0.483, 0.699, -0.705, -0.29)
-  cyl(rotor, black, 0.14, 0.26).rotation.x = PI / 2
-  cyl(rotor, brass, 0.083, 0.283).rotation.x = PI / 2
-  const leads = []
-  for (let k of [-1, 1]) {
-    const pts = [
-      v(-0.24, 0.064 * k - 0.14, 0),
-      v(0.005, 0.64 * k - 0.09, -0.2),
-      v(0.614, 0.557 * k, -0.194),
-      v(0.681, 0.12, -0.21),
-    ]
-    tubing(root, k > 0 ? cu : black, pts, 0.027)
-    leads.push([new T.CatmullRomCurve3(pts), halo(root, 0x4ad7ff, 0.34, 0, 0, 0, true)])
-  }
-  const red = halo(base, 0xff430a, 1.59, 0, -0.422, 0.223),
-    blue = halo(base, 0x4a88ff, 1.38, 0, 0.44, 0.253)
-  root.rotation.set(0.17, -0.17, 0.046)
-  return show((p) => {
-    const k = s(p, 0.031, 0.511)
-    hot.emissiveIntensity = k * 0.45
-    cold.emissiveIntensity = k * 0.226
-    red.gain(k * 0.648)
-    blue.gain(k * 0.82)
-    const t = max(0, p - 0.136)
-    const speed = 1 - exp(-4.4 * t)
-    rotor.rotation.z = (t - speed / 4.4) * 69
-    for (const { f, pass, finish } of trails) {
-      pass.rotation.z = -f * speed * 0.59
-      if (f) finish.opacity = speed * (0.161 - f * 0.13)
-    }
-    for (const [line, spot] of leads) {
-      spot.position.copy(line.getPoint(frac(p * 4)))
-      spot.gain(k * 0.79)
-    }
-  })
-}
 function magneticPendulum() {
   const { root, chrome, dark, cu, black, brass, show } = lib(64)
   const pivot = group(root, 0, 1.002)
@@ -1678,64 +1609,6 @@ function pet() {
     ring.rotation.z = -0.312 * p
   })
 }
-function thermocouple() {
-  const { root, chrome, white, black, cu, dark, show } = lib(75)
-  const dial = group(root, 0.53, 0.155, 0)
-  cyl(dial, dark, 0.788, 0.36).rotation.x = PI / 2
-  cyl(dial, white, 0.724, 0.044, 0, 0, 0.186).rotation.x = PI / 2
-  tor(dial, chrome, 0.741, 0.043, 0, 0, 0.195)
-  const red = surface(0xcf2714, 0.22, 0.216)
-  for (let i = -20; i <= 20; i++) {
-    const a = i * 0.063
-    box(
-      dial,
-      i > 12 ? red : black,
-      0.014,
-      i % 5 ? 0.057 : 0.11,
-      0.008,
-      0.598 * sin(a),
-      0.598 * cos(a) - 0.108,
-      0.217,
-    ).rotation.z = -a
-  }
-  const needle = group(dial, 0, -0.102, 0.227)
-  box(needle, red, 0.027, 0.668, 0.019, 0, 0.236, 0)
-  ball(needle, black, 0.067)
-  const tip = emiss(0x40332c, 0xff4c0c),
-    hot = halo(root, 0xff8438, 1.242, -0.842, 0.344, 0, true)
-  for (const k of [-1, 1]) {
-    const x = -0.842 + k * 0.126
-    tubing(
-      root,
-      k < 0 ? cu : chrome,
-      [
-        v(0.476 + k * 0.224, -0.551, 0),
-        v(0.208 + k * 0.24, -0.835, k * 0.151),
-        v(x, -0.692, 0),
-        v(x, -0.211, 0),
-        v(x, 0.128, 0),
-      ],
-      0.024,
-    )
-    rod(root, tip, v(x, 0.128, 0), v(-0.842, 0.344, 0), 0.03)
-  }
-  ball(root, tip, 0.079, -0.842, 0.344, 0)
-  const loop = emiss(0x622c13, 0xff5f11)
-  tubing(
-    root,
-    loop,
-    seq(211, (f) => v(-0.842 + 0.301 * sin(f * TAU * 5), 0.063 + f * 0.517, 0.301 * cos(f * TAU * 5))),
-    0.03,
-  )
-  root.rotation.set(0.124, 0.193, -0.069)
-  return show((p) => {
-    const k = s(p, 0.095, 0.642)
-    needle.rotation.z = 1.193 - 2.318 * s(p, 0.231, 0.724)
-    hot.gain(k * 1.45)
-    tip.emissiveIntensity = k * 9
-    loop.emissiveIntensity = 4 * s(p, 0.065, 0.385)
-  })
-}
 function osmium() {
   const { root, dark, r, show } = lib(76)
   const disk = group(root)
@@ -1778,7 +1651,7 @@ const builders = {
   49: conductionInstrument,
   50: tin,
   51: antimony,
-  52: fan,
+  52: generatorInstrument,
   53: iodine,
   54: xenon,
   57: optics,
@@ -1798,7 +1671,7 @@ const builders = {
   71: pet,
   72: sparks,
   73: capacitorInstrument,
-  75: thermocouple,
+  75: coupleInstrument,
   76: osmium,
   77: pixelMatrix,
   78: hotWire,

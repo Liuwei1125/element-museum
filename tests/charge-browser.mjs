@@ -62,7 +62,7 @@ try {
   await p.goto(url.href)
   await at('.mc-readout').waitFor()
   await wait()
-  assert.equal(await at('[data-link-id]').count(), 32)
+  assert.equal(await at('[data-link-id]').count(), 34)
   const dirs = () => p.locator('.ec-directions b').evaluateAll((els) => els.map((el) => Number(el.dataset.dir)))
   const current = async () => Number(await at('.mc-readout strong').first().innerText())
   for (const [id, alt, sample, q] of [

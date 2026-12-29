@@ -17,8 +17,22 @@ export const luminous = Object.keys(lightLabs).map(Number)
 export const crystals = [14, 31, 7]
 export const transport = [35, 46]
 export const charge = [49, 34, 73]
-export const choices = [...linked, 119, 47, 50, ...extended, ...luminous, ...crystals, ...transport, ...charge]
+export const thermal = [52, 75]
+export const choices = [
+  ...linked,
+  119,
+  47,
+  50,
+  ...extended,
+  ...luminous,
+  ...crystals,
+  ...transport,
+  ...charge,
+  ...thermal,
+]
 export const symbols = {
+  52: 'Te',
+  75: 'Re',
   49: 'In',
   34: 'Se',
   73: 'Ta',
@@ -53,6 +67,8 @@ export const symbols = {
   50: 'Sn',
 }
 export const titles = {
+  52: ['温差发电', 'Generator'],
+  75: ['钨铼热电偶', 'Thermocouple'],
   49: ['透明电热膜', 'Heated film'],
   34: ['硒光电导', 'Photoconductor'],
   73: ['钽电容', 'Capacitor'],

@@ -1,5 +1,12 @@
 # Museum history · 版本记录
 
+## 15.6.0 · Thermoelectrics and energy conversion / 热电效应与能量转换
+
+- Two new links bring the total to 34 of 119 demonstrations. Te 温差发电和 Re 钨铼热电偶可在剧场与微观世界之间往返。
+- **Te** · Reverse the temperature gradient, track electrons and holes and find the load that delivers peak power. 比较短路、开路和匹配负载，核对电流、转向、取热、排热及电功率。
+- **Re** · Move the reference, compare two temperature intervals and probe the wires. 锁定分度表读数，平移温区或换成相同合金，观察指针如何响应。
+- [Principles and limits / 原理与边界](docs/atomic-world/linked156.md) · [Plates and tours / 图版与导览](press/linked156/README.md) · [Evidence / 影像与数据来源](docs/ASSETS.md)
+
 ## 15.5.0 · Charge transport and semiconductors / 电荷输运与半导体
 
 - Three more linked experiments bring the total to 32. In 透明电热膜、Se 光电导、Ta 钽电容共用可逆教学时钟。

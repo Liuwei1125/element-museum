@@ -17,6 +17,20 @@
 
 **观看提示**　宣传片和部分演示含短暂强光。短片无声，手动播放。馆内音量可调。所有操作仅供虚拟观察，请勿在现实中尝试。
 
+## 15.6 · 风轮停了两次，哪次还有电流？
+
+进入 **微观世界 → 实验联动 → Te**，选「稳态」。切换「开路」和「短路」，风轮两次都停了。一次有 5.08 V 的电压，另一次有 2.54 A 的电流。打开「输运分解」，看看电子和空穴的净运动有什么不同。再选「匹配负载」，播放到 70% 以后。风轮转向变了，电阻收到的功率呢？
+
+| Te · 接入 2 Ω 电阻 | Te · 开路 | Re · C 型热电偶 |
+| --- | --- | --- |
+| [![温差 100 K 时转动的风轮](press/linked156/zh/generator.jpg)](press/linked156/zh/generator.jpg) | [![两条热电腿中方向相反的输运贡献相互抵消](press/linked156/zh/balance.jpg)](press/linked156/zh/balance.jpg) | [![两根钨铼合金丝和毫伏表](press/linked156/zh/thermocouple.jpg)](press/linked156/zh/thermocouple.jpg) |
+
+切到 **Re**，依次选「读数」「锁定对照」「平移温区」。温差仍为 1300 K，指针读数从 23.704 mV 降到 23.520 mV。试着在「沿程电势」里拖动游标，观察电压怎样沿着合金丝逐段累积。
+
+共 **34 组宏微联动**。[官网热电展区](https://liuwei1125.github.io/element-museum/zh/#thermal) · [无声导览](press/linked156/zh/tour.mp4) · [双语图版](press/linked156/README.md) · [公式与模型边界](docs/atomic-world/linked156.md)
+
+用 15.6 源码执行 `npm run dev`，可直达[温差发电](http://127.0.0.1:5482/?lang=zh#micro/reaction/52)和[钨铼热电偶](http://127.0.0.1:5482/?lang=zh#micro/reaction/75)。公开站点和下载页可能仍是较早版本。
+
 ## 15.5 · 电子向左，电流向哪边？
 
 在 **微观世界 → 实验联动 → Se** 中按「发射光脉冲」。用 ¼ 倍速看光斑扫过，再选「空穴接力」。邻近的价电子向左填补空位，空位却向右移动。锁定电流曲线，改成零偏压，同样的一束光还能产生电子和空穴吗？
@@ -25,7 +39,7 @@
 | --- | --- | --- |
 | [![群体位移分布](press/linked155/zh/drift.jpg)](press/linked155/zh/drift.jpg) | [![指针表和两类载流子](press/linked155/zh/selenium.jpg)](press/linked155/zh/selenium.jpg) | [![灯丝亮起，电流换向](press/linked155/zh/discharge.jpg)](press/linked155/zh/discharge.jpg) |
 
-共 **32 组宏微联动**。[28 秒导览](press/linked155/zh/tour.mp4) · [双语图版](press/linked155/README.md) · [模型与原理](docs/atomic-world/linked155.md)
+15.5 版共 **32 组宏微联动**。[28 秒导览](press/linked155/zh/tour.mp4) · [双语图版](press/linked155/README.md) · [模型与原理](docs/atomic-world/linked155.md)
 
 用 15.5 源码执行 `npm run dev`，可直达 [In](http://127.0.0.1:5482/?lang=zh#micro/reaction/49)、[Se](http://127.0.0.1:5482/?lang=zh#micro/reaction/34)、[Ta](http://127.0.0.1:5482/?lang=zh#micro/reaction/73)。公开站点和下载页可能仍是较早版本。
 

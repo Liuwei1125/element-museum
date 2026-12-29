@@ -359,8 +359,8 @@
   {
     "title": "A fan powered by heat flow",
     "kind": "Thermoelectricity",
-    "note": "A temperature difference across a bismuth telluride module generates voltage to drive a small motor. Red and blue mark the hot and cold sides. The current path and fan speed are illustrative.",
-    "stages": ["Equal temps", "Thermal gap", "Fan speeds up"],
+    "note": "A temperature difference across a bismuth telluride module produces a voltage. Swapping the hot and cold sides reverses the current. The fan indicates resistive load power and current direction.",
+    "stages": ["Equal ends", "Generate", "Swap ends"],
     "gesture": "Turn right to widen the gap"
   },
   {
@@ -520,8 +520,8 @@
   {
     "title": "Reading a thermocouple",
     "kind": "Thermometry",
-    "note": "Two tungsten–rhenium alloys of different compositions can form a high-temperature thermocouple. A temperature difference between the hot and reference junctions generates a voltage. The needle shows relative changes only.",
-    "stages": ["Equal temps", "Junction heats", "Voltage rises"],
+    "note": "Two tungsten–rhenium alloys form a Type C thermocouple. Its open-circuit reading is the difference between tabulated voltages at the measuring and reference temperatures. The values are interpolated.",
+    "stages": ["Equal ends", "Gradient", "Reading"],
     "gesture": "Hold to warm the hot junction"
   },
   {

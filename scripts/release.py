@@ -5,6 +5,7 @@ from subprocess import check_output
 from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 import json
 import os
+import re
 import sys
 
 os.chdir(Path(__file__).resolve().parents[1])
@@ -24,7 +25,7 @@ assert len([p for p in press if p.parts[1] == 'atomic' and p.suffix == '.jpg']) 
 press += [Path('site/media/hydrogen-cloud.jpg')]
 press += [p for p in source if p.parts[:2] == ('docs', 'atomic-world')]
 assert len([p for p in press if p.suffix == '.mp4' and p.parts[1] == 'video']) == 4
-for version_id in ['linked151', 'linked152', 'linked153', 'linked154', 'linked155']:
+for version_id in ['linked151', 'linked152', 'linked153', 'linked154', 'linked155', 'linked156']:
     for lang in ['zh', 'en']:
         folder = Path('press', version_id, lang)
         assert folder / 'tour.mp4' in press
@@ -47,13 +48,26 @@ def archive(name, files):
     if target.exists():
         sys.exit('Archive already exists. Preserve it or move it to another directory first.')
     assert len(set(files.values())) == len(files)
-    with ZipFile(temp, 'x', ZIP_DEFLATED, compresslevel=6) as z:
-        for path, arc in files.items():
-            assert not path.is_symlink() and '..' not in Path(arc).parts and not Path(arc).is_absolute()
-            method = ZIP_STORED if path.suffix in {'.mp4','.mp3','.webp','.woff2','.jpg','.png'} else ZIP_DEFLATED
-            z.write(path, arc, compress_type=method)
+    entries = {}
+    for path, arc in files.items():
+        assert not path.is_symlink() and '..' not in Path(arc).parts and not Path(arc).is_absolute()
+        method = ZIP_STORED if path.suffix in {'.mp4','.mp3','.webp','.woff2','.jpg','.png'} else ZIP_DEFLATED
+        entries[arc] = (path, method)
+    previous = os.environ.get('MUSEUM_CLONE_FROM')
+    if previous:
+        if sys.platform != 'darwin' or not re.fullmatch(r'\d+\.\d+\.\d+', previous) or previous == version:
+            sys.exit('MUSEUM_CLONE_FROM requires macOS and a distinct release number.')
+        from zipblocks import overlay
+        base = root / ('Element-Museum-' + name + previous + '.zip')
+        if base.is_symlink() or not base.is_file():
+            sys.exit('Missing local base archive: ' + str(base))
+        overlay(base, temp, entries, 'Element-Museum-' + previous + '/', 'Element-Museum-' + version + '/')
+    else:
+        with ZipFile(temp, 'x', ZIP_DEFLATED, compresslevel=6) as z:
+            for arc, (path, method) in entries.items():
+                z.write(path, arc, compress_type=method)
     with ZipFile(temp) as z:
-        assert z.namelist() == list(files.values())
+        assert sorted(z.namelist()) == sorted(entries)
         for path, arc in files.items():
             with z.open(arc) as stored, path.open('rb') as original:
                 if digest(stored) != digest(original):

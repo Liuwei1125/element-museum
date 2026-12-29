@@ -1,3 +1,22 @@
+# 15.6.0 · 热电效应与能量转换 / Thermoelectrics
+
+[操作、参考值和模型边界](atomic-world/linked156.md) · [图版与短片](../press/linked156/README.md) · [归档要求](ARCHIVING.md)
+
+以下为验收方法。生产构建后运行 `npm test`、`npm run test:browser` 和 `python3 tests/archive.py`。可用 `MW_URL` 指定 Web 版的 museum/ 地址或解压后单文件的 file URL，单独运行 `node tests/thermal-browser.mjs`。
+
+| 范围 / Scope | 核对项 / Checks |
+| --- | --- |
+| `node tests/energy156.mjs` | 54,054 帧。检查极性、开路和短路边界、匹配功率、热平衡、卡诺上限、转角积分和双曲线范围。 / Check polarity, energy balance, peak power and the Carnot bound. |
+| `node tests/legs156.mjs` | 6,015 帧、962,400 个示踪位置。逐腿核对净位移、开路抵消、边界与倒拖复现。 / Compare mean displacements and replay in both legs. |
+| `node tests/generator156.mjs` | 40 条展示腿、39 片铜桥。检查连接、叶片间隙、冷热灯、正反转与停转。 / Check stack geometry, terminal colours and rotor motion. |
+| `node tests/couple156.mjs` | C 型分度抽样、单调性、换向、同材与等温归零、虚拟测点、两支路平均零漂移、回放和指针。 / Check Type C interpolation, tap values and open-circuit behaviour. |
+| 浏览器 / Browser | Te 46% 和 Re 71% 默认入口，锁定、切换、追踪、回剧场后再进入。验证中英、深浅主题、320、390、812 像素视口。Te 独立片段在支持 AVC 的环境下核对播放，跳过解码需单独记录。 / Check both routes, comparisons, picks, return to lab, language, theme and emulated viewports. |
+| 交付 / Delivery | 核对两种语言各 14 幅图版和各 28 秒无声导览。独立解压、断网启动，再逐件回下载验证。 / Inspect the plates and tours, launch offline and verify each downloaded file. |
+
+数值检查针对教学模型。浏览器模拟视口、真机测试和同装置实测需分别记录。归档完成以独立回下载的校验结果为准。
+
+These are acceptance checks. Record emulated layouts, physical devices, measurements and archive verification separately.
+
 # 15.5.0 · 电荷输运与半导体 / Charge transport
 
 [模型与资料](atomic-world/linked155.md) · [图版与短片](../press/linked155/README.md) · [归档要求](ARCHIVING.md)

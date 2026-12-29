@@ -149,6 +149,32 @@ for (const locale of ['', 'zh/']) {
     }
   }
   check('press/linked155/' + lang + '/tour.mp4')
+  for (const id of [52, 75]) assert(landing.includes('lang=' + lang + '#micro/reaction/' + id + '"'))
+  for (const name of [
+    'generator',
+    'equal',
+    'balance',
+    'short',
+    'electron',
+    'hole',
+    'zero',
+    'reverse',
+    'thermocouple',
+    'heating',
+    'profile',
+    'wire',
+    'invert',
+    'same',
+  ]) {
+    const path = 'press/linked156/' + lang + '/' + name + '.jpg'
+    check(path)
+    if (['generator', 'thermocouple'].includes(name)) {
+      const rel = 'media/linked156-' + lang + '-' + name + '.jpg'
+      assert(landing.includes(rel))
+      assert(readFileSync(site + rel).equals(readFileSync(path)))
+    }
+  }
+  check('press/linked156/' + lang + '/tour.mp4')
   for (const z of [1, 26, 39, 44, 48, 53, 79])
     assert(landing.includes('lang=' + lang + '#micro/reaction/' + z + '"'))
   for (const name of [
@@ -225,6 +251,8 @@ for (const file of [
   'press/linked151/README.md',
   'press/linked152/README.md',
   'press/linked153/README.md',
+  'press/linked156/README.md',
+  'docs/atomic-world/linked156.md',
   'press/linked155/README.md',
   'docs/atomic-world/linked155.md',
   'docs/atomic-world/conduction155.md',

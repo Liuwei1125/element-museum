@@ -17,6 +17,20 @@
 
 **Light and sound** · The film and some demonstrations contain bright flashes. The film is silent and starts on request. The museum has sound controls. These are educational simulations for virtual observation only. Do not attempt the reactions.
 
+## 15.6 · Why does the rotor stop twice?
+
+Open **Atomic world → Lab link → Te**. Choose **Steady**, then switch between **Open** and **Short**. The rotor stops in both cases. One gives 5.08 V and the other carries 2.54 A. Watch the electrons and holes in **Balance** to see which is which. Choose **Match** and play past 70%. The rotor reverses. How much power reaches the load?
+
+| Te · 2 Ω load | Te · Open circuit | Re · Type C thermocouple |
+| --- | --- | --- |
+| [![Rotor turning under a 100 K temperature difference](press/linked156/en/generator.jpg)](press/linked156/en/generator.jpg) | [![Opposing contributions cancel in both thermoelectric legs](press/linked156/en/balance.jpg)](press/linked156/en/balance.jpg) | [![Two tungsten–rhenium wires and a millivolt meter](press/linked156/en/thermocouple.jpg)](press/linked156/en/thermocouple.jpg) |
+
+In **Re**, choose **Read → Pin curve → Shift both**. The temperature difference stays at 1300 K. The reading falls from 23.704 to 23.520 mV. Drag the probe in **Profile** to explore how the voltage builds up along the wires.
+
+**34 linked exhibits** · [Thermoelectrics](https://liuwei1125.github.io/element-museum/?lang=en#thermal) · [Silent tour](press/linked156/en/tour.mp4) · [Plates](press/linked156/README.md) · [Equations and limits](docs/atomic-world/linked156.md)
+
+Run `npm run dev` on 15.6 to open the [generator](http://127.0.0.1:5482/?lang=en#micro/reaction/52) or the [thermocouple](http://127.0.0.1:5482/?lang=en#micro/reaction/75). The public site and downloads may still show earlier builds.
+
 ## 15.5 · Which way does the current flow?
 
 Open **Atomic world → Lab link → Se**. Pulse the light at ¼ speed and switch to **Vacancy**. As one electron fills a vacancy to its left, the hole steps right. Pin the curve and set the bias to zero. Does light still create pairs?
@@ -25,7 +39,7 @@ Open **Atomic world → Lab link → Se**. Pulse the light at ¼ speed and switc
 | --- | --- | --- |
 | [![The distribution of electron displacements](press/linked155/en/drift.jpg)](press/linked155/en/drift.jpg) | [![Selenium and its two kinds of mobile charge](press/linked155/en/selenium.jpg)](press/linked155/en/selenium.jpg) | [![A lamp glows as current reverses](press/linked155/en/discharge.jpg)](press/linked155/en/discharge.jpg) |
 
-**32 linked exhibits** · [28 s tour](press/linked155/en/tour.mp4) · [Bilingual plates](press/linked155/README.md) · [Models and limits](docs/atomic-world/linked155.md)
+**32 linked exhibits in 15.5** · [28 s tour](press/linked155/en/tour.mp4) · [Bilingual plates](press/linked155/README.md) · [Models and limits](docs/atomic-world/linked155.md)
 
 Run `npm run dev` on 15.5 to open [In](http://127.0.0.1:5482/?lang=en#micro/reaction/49), [Se](http://127.0.0.1:5482/?lang=en#micro/reaction/34) or [Ta](http://127.0.0.1:5482/?lang=en#micro/reaction/73). Public downloads and the live site may lag behind.
 
